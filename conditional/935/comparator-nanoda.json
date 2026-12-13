@@ -1,0 +1,12 @@
+{
+  "challenge_module": "AbcCond.Release935.Challenge",
+  "solution_module": "AbcCond.Release935.Solution",
+  "theorem_names": [
+    "AbcCond.Release935.erdos_935_parts_i_of_abc",
+    "AbcCond.Release935.erdos_935_parts_iii_of_abc",
+    "AbcCond.Release935.erdos_935_parts_i_of_statement",
+    "AbcCond.Release935.erdos_935_parts_iii_of_statement"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 324"
+  description: "A Lean 4 proof of Erdős Problem 324 in its formal-conjectures form: there is a polynomial f ∈ ℤ[x] such that the sums f(a) + f(b) with a < b nonnegative integers are pairwise distinct. The witness is f = (x + 1)^n for one large odd n. A collision a' ^ n + b' ^ n = c' ^ n + d' ^ n of shifted values is a solution Y of a four-term equation with no cancelling pair. The four-term theorem of openai/math (commit 0a7d702) and the product formula give n·h(Y) ≤ 4c·h(Y) + C with c and C independent of n, while h(Y) ≥ log 2; one odd n with (n − 4c)·log 2 > C rules out every collision. Version 1 of this entry proved the same statement from L. Alpöge's released four-term equation statement, taken as a hypothesis; this version has no hypothesis."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D41"
+    - "11G50"
+sources:
+  - title: "Stockage diophantien et hypothèse abc généralisée"
+    authors:
+      - "G. Cornelissen"
+    type: "article"
+    id: "C. R. Acad. Sci. Paris Sér. I Math. 328 (1999), 3-8"
+    location: "Remarque 10"
+    relationship: "adapts"
+    note: "Under the generalized abc conjecture, x^n + 3y^n is injective on pairs of rationals; the proof here uses the same pattern, a height bound for a four-term equation that excludes collisions."
+  - title: "Multivariable polynomial injections on rational numbers"
+    authors:
+      - "B. Poonen"
+    type: "article"
+    id: "Acta Arith. 145 (2010), 123-127; arXiv:0902.3961"
+    relationship: "adapts"
+    note: "The same argument (remark after the theorem), with the Bombieri-Lang conjecture as an alternative hypothesis."
+  - title: "Lean statements of announced results (statements_only release), file FourTermEquation.lean"
+    authors:
+      - "Levent Alpöge"
+    type: "Lean statement file"
+    id: "https://alpo.ge/statements_only.tar.gz"
+    location: "FourTermEquation.lean, SHA-256 d3f2dd28ba65e089b505f5f7b7d706464e4b41dcfa8828cb2b170cd33820ca2e, released 7 December 2026"
+    relationship: "other"
+    note: "The hypothesis of version 1 of this entry. Version 2 does not use it."
+  - title: "Erdős Problem 324"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/324"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): `OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception`, a theorem on the four-term equation off its exceptional locus. Its import closure (850 files under OAI/, Apache-2.0) is copied with the Mathlib-rename changes listed in OAI/PATCHES.md and built from source; OAI/SHA256SUMS lists the files."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/324.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `Erdos324.erdos_324`. The compared statement is copied verbatim from it."
+  - id: "https://github.com/dannyadkins/vibemath"
+    relationship: "independent"
+    note: "D. Adkins, notes/erdos-324: a Lean proof that FourTermEquation.Statement implies erdos_324, with the witness (MX + 1)^7 (8 December 2026). The Lean here was written without its code."
+status:
+  scope: "Erdős Problem 324 (formal-conjectures erdos_324), with no hypothesis. The input is the openai/math theorem above; its import closure is copied under OAI/, with the changes listed in OAI/PATCHES.md, and built from source. erdos_324.variants.quintic is not addressed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos324.erdos_324"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5-5"
+      framework: "Codex CLI and Claude Code"
+      tool_setup: "The proof and the Lean development were written by AI systems (Codex, OpenAI, and Claude, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proof."
+fidelity:
+  divergences: "None: the statement is formal-conjectures `Erdos324.erdos_324`, verbatim, without its attributes."
+review:
+  status: "agent-reviewed"
+  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: `Erdos324.erdos_324` depends only on propext, Classical.choice and Quot.sound. The files under OAI/ match openai/math commit 0a7d702 except the changes listed in OAI/PATCHES.md. Independent AI readers checked the mathematics and the statement match. Palomar's Comparator check follows submission. No human referee has reviewed the proof."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

@@ -1,0 +1,83 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 145"
+  description: "A Lean 4 proof of Erdős Problem 145 in its formal-conjectures form: if s_1 < s_2 < … are the squarefree numbers, then for every real α ≥ 0 the limit of (1/x) Σ_{s_n ≤ x} (s_{n+1} - s_n)^α as x → ∞ exists. The arithmetic input is the openai/math theorem OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound (commit 0a7d702). The Lean here follows Granville's argument: the bound puts a squarefree number in every interval (y, y + y^δ] for large y, the frequency of each fixed gap converges by a periodic approximation, and a sieve over prime squares bounds the frequency of a gap t by C/t^B."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N25"
+    - "11N36"
+sources:
+  - title: "ABC allows us to count squarefrees"
+    authors:
+      - "A. Granville"
+    type: "article"
+    id: "Internat. Math. Res. Notices 1998, no. 19, 991-1009"
+    relationship: "adapts"
+    note: "Theorem 4: under the abc conjecture, (1/x) Σ_{s_n ≤ x} (s_{n+1} - s_n)^A tends to a limit for every fixed A > 0. The Lean argument follows Theorem 3, the bound (2) of Section 6 and the deduction on page 994, with the joint radical bound in place of the abc conjecture."
+  - title: "openai/math release of 12 December 2026, family 383 (Diophantine problems)"
+    authors:
+      - "OpenAI"
+    type: "formalization"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1"
+    relationship: "adapts"
+    note: "`OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound`, the joint radical bound on products of marked lines over number fields. `Erdos145.granville_short_intervals` applies it to bound the integers in a short window that have a square factor p^2 with p large."
+  - title: "Some problems and results in elementary number theory"
+    authors:
+      - "P. Erdős"
+    type: "article"
+    id: "Publ. Math. Debrecen (1951), 103-109"
+    relationship: "background"
+    note: "Convergence for 0 ≤ α ≤ 2."
+  - title: "Erdős Problem 145"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/145"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702), family 383: `OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound`. The import closure of the six OAI modules that Moments.lean imports (646 files under OAI/, Apache-2.0) is built from source; OAI/PATCHES.md lists four proof-only changes for Mathlib renames and OAI/SHA256SUMS lists the SHA-256 of each of the 646 files as shipped."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/145.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf; the file is unchanged at 80b5e12): `Erdos145.erdos_145` and the definitions `Erdos145.s` and `Erdos145.A`, with `Nat.squarefree_infinite` from FormalConjecturesForMathlib/Data/Nat/Squarefree.lean. The compared statement and the definitions are copied verbatim."
+status:
+  scope: "Erdős Problem 145 (formal-conjectures erdos_145) for every real α ≥ 0, with no hypothesis. The input is the openai/math theorem above, built from source."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos145.erdos_145"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+        - "gpt-6.3-astra"
+      framework: "Codex CLI and Claude Code"
+      tool_setup: "The Lean argument was written by AI systems (Codex, OpenAI, and Claude, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs. The joint radical bound is OpenAI's openai/math theorem; the route is Granville's."
+fidelity:
+  divergences: "None: the statement is formal-conjectures `Erdos145.erdos_145`, verbatim, without its attributes. Challenge.lean also copies `Nat.squarefree_infinite`, which the definition of `A` uses, from FormalConjecturesForMathlib."
+review:
+  status: "agent-reviewed"
+  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: `Erdos145.erdos_145` depends only on propext, Classical.choice and Quot.sound. An independent AI review matched the source hashes and the import closure, and checked the statement against formal-conjectures 80b5e12. The files under OAI/ match openai/math commit 0a7d702 except the four changes in OAI/PATCHES.md. Palomar's Comparator check follows submission. No human referee has reviewed the Lean argument."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

@@ -1,0 +1,35 @@
+name = "Erdos212"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "OAI"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Distances"
+
+[[lean_lib]]
+name = "DistanceArithmetic"
+
+[[lean_lib]]
+name = "DistanceLocal"
+
+[[lean_lib]]
+name = "DistanceHeight"
+
+[[lean_lib]]
+name = "DistanceSquare"
+
+[[lean_lib]]
+name = "DistanceCosts"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

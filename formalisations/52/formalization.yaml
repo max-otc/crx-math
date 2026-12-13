@@ -1,0 +1,78 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 52 from L. Alpöge's Erdős-Szemerédi statement"
+  description: "A Lean 4 proof that the sum-product statement released by L. Alpöge on 7 December 2026 (ErdosSzemeredi.Statement, announced without proof) implies Erdős Problem 52 in its formal-conjectures form: for every 0 < ε < 1 there is C > 0 with max(|A + A|, |A·A|) ≥ C·|A|^(2 - ε) for every finite set A of integers. The proof specialises the many-fold bound of the statement to the field ℚ, two summands and degree 1, and maps A into ℚ. The result is conditional on the released statement."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "11B30"
+    - "11B13"
+sources:
+  - title: "Lean statements of announced results (statements_only release), file ErdosSzemeredi.lean"
+    authors:
+      - "Levent Alpöge"
+    type: "Lean statement file"
+    id: "https://alpo.ge/statements_only.tar.gz"
+    location: "ErdosSzemeredi.lean, SHA-256 2d5088decf56c641885be63a178bd882cf7690d654696a39921437ce50d12384, released 7 December 2026"
+    relationship: "adapts"
+    note: "The hypothesis of every compared theorem; Challenge.lean imports it from Alpoge/ErdosSzemeredi.lean, which fetch-alpoge.sh downloads and checks against its SHA-256; this repository does not contain the file. The compared theorem is the special case h = 2, F = ℚ, d = 1 of its ManyTerms bound, restricted to sets of integers; the Lean proof derives it. The proofs of the announced results have not been released."
+  - title: "On sums and products of integers"
+    authors:
+      - "P. Erdős"
+      - "E. Szemerédi"
+    type: "article"
+    id: "Studies in Pure Mathematics, Birkhäuser, Basel (1983), 213-218"
+    relationship: "background"
+    note: "The sum-product conjecture."
+  - title: "Erdős Problem 52"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/52"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/52.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `Erdos52.erdos_52`. The conclusions of the compared theorems are copied verbatim from these statements."
+  - id: "https://github.com/riccardobrasca/statements_12_07"
+    relationship: "independent"
+    note: "R. Brasca, `Comparison.Erdos52.erdos_52`: a Lean proof that ErdosSzemeredi.Statement implies erdos_52 (7 December 2026). The Lean here was written without its code."
+status:
+  scope: "Erdős Problem 52 (formal-conjectures erdos_52), conditional on ErdosSzemeredi.Statement. The released statement files in Alpoge/ end with `theorem statement : Statement := sorry` (their proofs are not released); the compared theorems do not use them, and no other sorry occurs."
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos52.erdos_52_of_statement"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs."
+fidelity:
+  divergences: "None in the conclusion: it is the formal-conjectures statement, verbatim. The hypothesis is L. Alpöge's Erdős-Szemerédi statement."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build on Lean v4.37.0-rc1 with Mathlib 31ce06ea, axiom check of every compared theorem (propext, Classical.choice, Quot.sound), and a local Challenge/Solution comparison. The mathematics and the copied statements were checked by independent AI readers. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

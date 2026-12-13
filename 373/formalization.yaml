@@ -1,0 +1,79 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 373"
+  description: "A Lean 4 proof of Erdős Problem 373 in its formal-conjectures form: the equation n! = a₁! ⋯ aₖ! with n − 1 > a₁ ≥ ⋯ ≥ aₖ ≥ 2 has only finitely many solutions. F. Luca (2007) proved that the abc conjecture implies this. The Lean proof bounds n − a₁ by 4 (log a₁)² with a 2-adic count, then applies abc to the consecutive pairs in (a₁, n] to bound a₁. The abc input is the abc theorem of openai/math (commit 0a7d702, 12 December 2026), in its constant form."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D85"
+    - "11B65"
+sources:
+  - title: "On factorials which are products of factorials"
+    authors:
+      - "F. Luca"
+    type: "article"
+    id: "Math. Proc. Cambridge Philos. Soc. 143 (2007), 533-542"
+    relationship: "formalizes"
+    note: "Under abc, n! = a₁! ⋯ aₖ! with n − 1 > a₁ ≥ ⋯ ≥ aₖ ≥ 2 has only finitely many solutions. The averaging of radicals over consecutive pairs in the Lean proof follows Luca, Saradha and Shorey."
+  - title: "The abc conjecture (Masser-Oesterlé), constant form, as stated in formal-conjectures `ABC.abc.variants.lt_constant_mul`"
+    authors:
+      - "D. W. Masser"
+      - "J. Oesterlé"
+    type: "conjecture"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Wikipedia/ABC.lean"
+    relationship: "background"
+    note: "`AbcCond.MasserOesterle` in Derivations.lean is this statement. The abc theorem of openai/math proves it."
+  - title: "Erdős Problem 373"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/373"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`, the abc theorem in constant form. Its import closure (505 files under OAI/, Apache-2.0) is copied verbatim and built from source; OAI/SHA256SUMS lists the files."
+  - id: "https://github.com/synsis/CanonLeanBridge"
+    relationship: "builds-on"
+    note: "The list and finiteness helpers of Derivations.lean are adapted from `proofs/Erdos373_MaxPrimeFac_PaperLib/Bridge_Erdos373_MaxPrimeFac.lean` (Apache-2.0)."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/373.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `Erdos373.erdos_373`, with the set `Erdos373.S`. The compared theorem and the set are copied verbatim from this file."
+status:
+  scope: "Erdős Problem 373 (`Erdos373.erdos_373`), with no hypothesis. The abc input is the abc theorem of openai/math at commit 0a7d702; its import closure is copied verbatim under OAI/ and built from source."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos373.erdos_373"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic; the port to Lean v4.34.1 with Codex, OpenAI) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs."
+fidelity:
+  divergences: "None: the statement is formal-conjectures `Erdos373.erdos_373`, verbatim, with the set `Erdos373.S` verbatim."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build of the same derivation, in a combined development, on Lean v4.34.1 with Mathlib d13f23b7 against openai/math at commit 0a7d702; axiom check of the theorem (propext, Classical.choice, Quot.sound). This package cuts that development to Erdős Problem 373; Palomar's Comparator check builds it. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

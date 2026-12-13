@@ -1,0 +1,82 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 887, part (ii)"
+  description: "A Lean 4 proof of part (ii) of Erdős Problem 887 in its formal-conjectures form: there is K such that, for every C > 0 and all large n, at most K divisors of n lie in (n^(1/2), n^(1/2) + C n^(1/4)). The proof bounds the divisors in (n^(1/2), n^(1/2) + n^(3/10)), which contains the interval once n ≥ C^20. That bound applies the joint radical bound of openai/math (commit 0a7d702, 12 December 2026) to the ratios d_i/d_0 of k = ⌈4/ε⌉ + 1 such divisors to the least one; the exceptional polynomial of the bound excludes at most its degree in values of each coordinate."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N25"
+    - "11J97"
+sources:
+  - title: "The factor-difference set of integers"
+    authors:
+      - "P. Erdős"
+      - "M. Rosenfeld"
+    type: "article"
+    id: "Acta Arith. 79 (1997), 353-359"
+    relationship: "background"
+    note: "Source of the question."
+  - title: "openai/math release of 12 December 2026, Theorem A (joint radical bound)"
+    authors:
+      - "OpenAI"
+    type: "formalization"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1"
+    relationship: "adapts"
+    note: "Theorem A, the joint radical bound (`OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound`), is the arithmetic input. The proof here applies it to the ratios d_i/d_0 of k divisors to the least one."
+  - title: "Erdős Problem 887"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/887"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): `OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound`, the joint radical bound. Its import closure (646 files under OAI/, Apache-2.0) is copied and built from source; OAI/PATCHES.md lists the changes for Lean v4.35.0-rc2 (Mathlib renames, no statement changes) and OAI/SHA256SUMS lists the files."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/887.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `Erdos887.erdos_887.parts.ii`. The compared statement is copied verbatim."
+  - id: "https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/ErdosLean/Erdos887.lean#L538"
+    relationship: "independent"
+    note: "Lean 4 proof of the variant `erdos_887.variants.rosenfeld_4`; it does not state part (ii). The Lean here does not use it."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000050"
+    relationship: "other"
+    note: "Palomar entry PALOMAR-2026-12-04-000050 (ChironTheCentaur/formal-conjectures-proofs): the Rosenfeld variant of Erdős Problem 887 (variants.rosenfeld_infinite), among other problems. This repository proves part (ii), Erdos887.erdos_887.parts.ii."
+status:
+  scope: "Part (ii) of Erdős Problem 887 (formal-conjectures `Erdos887.erdos_887.parts.ii`), with no hypothesis. Part (i) asks for the value of K and is not proved here. The input is `jointRadicalBound` of openai/math at commit 0a7d702; its import closure is copied under OAI/ and built from source."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos887.erdos_887.parts.ii"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: "The proof and the Lean development were written by AI systems (Claude models, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proof."
+fidelity:
+  divergences: "None: the statement is formal-conjectures `Erdos887.erdos_887.parts.ii`, verbatim."
+review:
+  status: "agent-reviewed"
+  notes: "CRX Lean build against the openai/math files at commit 0a7d702 (Lean v4.35.0-rc2, Mathlib 0653561), 12 Dec 2026: the theorem depends only on propext, Classical.choice and Quot.sound. An independent AI reader checked a paper proof of the same statement from Theorem A of the same release; the Lean follows the joint radical bound route. Palomar's Comparator check follows submission. No human referee has reviewed the proof."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

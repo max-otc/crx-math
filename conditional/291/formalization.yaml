@@ -1,0 +1,111 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 291, two variants, from Schanuel's conjecture"
+  description: "A Lean 4 proof of two variants of Erdős Problem 291 in their formal-conjectures form. With L(n) the least common multiple of 1, ..., n and a(n)/L(n) the n-th harmonic number, the proof shows: (1) the Wu-Yan variant: if the numbers 1/log p over the primes p are linearly independent over ℚ, the set of n with gcd(a(n), L(n)) > 1 has upper density 1; (2) the same conclusion from Schanuel's conjecture over ℂ; (3) from Schanuel's conjecture, the number of n ≤ x with gcd(a(n), L(n)) = 1 is not of order x / log x, the negation of the Shiu heuristic asymptotic. Bad intervals of Wolstenholme type are stacked end to end by Kronecker's theorem. The independence of 1/log p is derived from Schanuel's conjecture through the rational independence of prime logarithms in openai/math. Results (2) and (3) are conditional on Schanuel's conjecture, which is a hypothesis of the theorems."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11B75"
+    - "11J81"
+    - "11J72"
+sources:
+  - title: "On the denominators of harmonic numbers. IV"
+    authors:
+      - "Bing-Ling Wu"
+      - "Xiao-Hui Yan"
+    type: "article"
+    id: "C. R. Math. Acad. Sci. Paris 360 (2022), 53-57"
+    relationship: "adapts"
+    note: "Wu and Yan prove the upper density 1 statement conditional on the linear independence of 1/log p over ℚ. The Lean proof stacks bad intervals by Kronecker's theorem in the same way."
+  - title: "Shiu's harmonic denominators"
+    authors:
+      - "Cinna Davis"
+    type: "web page"
+    id: "https://itsdavis.com/solved-conjectures/results/shiu-harmonic-denominators/proof/"
+    relationship: "other"
+    note: "A different written proof that disproves the Shiu order estimate, through Emsalem's hyperplane bound. It is not formalized and the Lean proof does not use it."
+  - title: "OpenAI math, Schanuel's conjecture (family 382)"
+    authors:
+      - "OpenAI"
+    type: "web page"
+    id: "https://github.com/openai/math/tree/0a7d702"
+    relationship: "background"
+    note: "OpenAI's paper proof of Schanuel's conjecture. The Lean theorems here keep Schanuel's conjecture as a hypothesis."
+  - title: "The denominators of harmonic numbers"
+    authors:
+      - "P. Shiu"
+    type: "preprint"
+    id: "arXiv:1607.02863"
+    relationship: "background"
+    note: "The heuristic prediction of order x / log x for the number of n ≤ x with gcd(a(n), L(n)) = 1."
+  - title: "Erdős Problem 291"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/291"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/291.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `L`, `a`, `Erdos291.erdos_291.variants.wu_yan` and `Erdos291.erdos_291.variants.shiu_heuristic_asymptotic`. The definitions and the compared statements are copied from this file."
+  - id: "https://github.com/openai/math/tree/0a7d702/lean/OAI/NumberTheory/Transcendence"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): the rational independence of prime logarithms. The five files of its import closure are under `OAI/`, unchanged, with their SHA256SUMS and license."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000053"
+    relationship: "other"
+    note: "Palomar entry PALOMAR-2026-11-28-000053 (8xp4jtb47i5h/erdos291-lean): a different variant of Erdős Problem 291, Steinerberger's criterion (Erdos291.erdos_291.variants.steinerberger_generalization). Not formalized here."
+status:
+  scope: "Two variants of Erdős Problem 291 (formal-conjectures erdos_291.variants.wu_yan, and the negation of erdos_291.variants.shiu_heuristic_asymptotic), conditional on Schanuel's conjecture."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos291.erdos_291.variants.wu_yan"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos291.wu_yan_of_schanuel"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos291.not_shiu_of_schanuel"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+        - "gpt-6.3-astra"
+      framework: "Claude Code and Codex"
+      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic; GPT models, OpenAI) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs."
+fidelity:
+  divergences: "`erdos_291.variants.wu_yan` is the formal-conjectures statement, verbatim. `wu_yan_of_schanuel` has the same conclusion with `ComplexSchanuel` as its hypothesis. `not_shiu_of_schanuel` is the negation of the formal-conjectures statement `erdos_291.variants.shiu_heuristic_asymptotic`, with `ComplexSchanuel` as its hypothesis. `ComplexSchanuel` is defined in Challenge.lean. The main question of Problem 291 (are there infinitely many n with gcd(a(n), L(n)) = 1) stays open."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build on Lean v4.35.0-rc2 with Mathlib 06535612, and an axiom check of every compared theorem (propext, Classical.choice, Quot.sound). The mathematics and the copied statements were checked by independent AI readers. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

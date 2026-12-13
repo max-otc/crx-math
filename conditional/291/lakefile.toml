@@ -1,0 +1,44 @@
+name = "Erdos291"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "OAI"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Digit"
+
+[[lean_lib]]
+name = "Flow"
+
+[[lean_lib]]
+name = "Stack"
+
+[[lean_lib]]
+name = "Band"
+
+[[lean_lib]]
+name = "Place"
+
+[[lean_lib]]
+name = "Gap"
+
+[[lean_lib]]
+name = "Results"
+
+[[lean_lib]]
+name = "Targets"
+
+[[lean_lib]]
+name = "PrimeReciprocals"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

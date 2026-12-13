@@ -1,0 +1,92 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 212, negative answer"
+  description: "A Lean 4 proof that no dense subset of the plane has all pairwise distances rational: the negation of Erdős Problem 212 in its formal-conjectures form (`Erdos212.erdos_212`, with the plane as ℂ). The arithmetic inputs are the openai/math theorems OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound and OAI.NumberTheory.Vojta.Unbounded.exists_belyi (commit 0a7d702). The Lean here follows Pasten's reduction: the points of a dense rational-distance set lie in one quadratic field, and the squared distances to five fixed points are products of linear forms in z and its conjugate. A Belyi polynomial and the joint radical bound then bound the height of every point off a proper algebraic subset, and Northcott's theorem contradicts density."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.NT"
+  msc2020:
+    - "52C10"
+    - "11G50"
+    - "11J97"
+sources:
+  - title: "Definability of Frobenius orbits and a result on rational distance sets"
+    authors:
+      - "H. Pasten"
+    type: "preprint"
+    id: "https://people.math.harvard.edu/~hpasten/preprints/DefUlam.pdf"
+    relationship: "adapts"
+    note: "Theorem 8.1: the abc conjecture for number fields gives the negative answer. The Lean argument follows its reduction (a quadratic field, the coordinates x + iy and x - iy, squared distances to fixed points as products of linear forms, a height bound and Northcott's theorem) and replaces the abc step with the joint radical bound and a Belyi polynomial."
+  - title: "openai/math release of 12 December 2026, family 383 (Diophantine problems)"
+    authors:
+      - "OpenAI"
+    type: "formalization"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1"
+    relationship: "adapts"
+    note: "`OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound` and `OAI.NumberTheory.Vojta.Unbounded.exists_belyi`. The Lean here applies the joint radical bound with ε = 1/(4d) to the values of a Belyi polynomial of degree d, which bounds the height of every point off an exceptional polynomial. Family 383 also proves the abc conjecture over every number field."
+  - title: "A solution of the Erdős-Ulam problem on rational distance sets assuming the Bombieri-Lang conjecture"
+    authors:
+      - "J. Shaffaf"
+    type: "preprint"
+    id: "arXiv:1501.00159"
+    relationship: "background"
+    note: "The negative answer from the Bombieri-Lang conjecture for surfaces. The Lean proof does not use it."
+  - title: "The Erdős-Ulam problem, varieties of general type, and the Bombieri-Lang conjecture"
+    authors:
+      - "T. Tao"
+    type: "web page"
+    id: "https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/"
+    relationship: "background"
+    note: "The negative answer from the Bombieri-Lang conjecture for surfaces. The Lean proof does not use it."
+  - title: "Erdős Problem 212"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/212"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702), family 383: `OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound` and `OAI.NumberTheory.Vojta.Unbounded.exists_belyi`. The import closure of the eight OAI modules that DistanceArithmetic.lean and DistanceLocal.lean import (647 files under OAI/, Apache-2.0) is built from source; OAI/PATCHES.md lists four proof-only changes for Mathlib renames and OAI/SHA256SUMS lists the SHA-256 of each of the 647 files as shipped."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/212.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf; the file is unchanged at 80b5e12): `Erdos212.erdos_212`. The compared statement is its negation, with the body copied verbatim."
+status:
+  scope: "The negative answer to Erdős Problem 212: the negation of formal-conjectures erdos_212, with no hypothesis. The inputs are the openai/math theorems above, built from source."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos212.not_erdos_212"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+        - "gpt-6.3-astra"
+      framework: "Codex CLI and Claude Code"
+      tool_setup: "The Lean argument was written by AI systems (Codex, OpenAI, and Claude, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs. The joint radical bound and the Belyi polynomials are OpenAI's openai/math theorems; the reduction is Pasten's."
+fidelity:
+  divergences: "`Erdos212.not_erdos_212` is the negation of formal-conjectures `Erdos212.erdos_212`, with the body verbatim and without its attributes. formal-conjectures states the problem as an existence question; the theorem answers it in the negative."
+review:
+  status: "agent-reviewed"
+  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: `Erdos212.not_erdos_212` depends only on propext, Classical.choice and Quot.sound. An independent AI review matched the source hashes and the import closure, and checked the statement against formal-conjectures 80b5e12. The files under OAI/ match openai/math commit 0a7d702 except the four changes in OAI/PATCHES.md. Palomar's Comparator check follows submission. No human referee has reviewed the Lean argument."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

@@ -1,0 +1,108 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 936 (four variants) from L. Alpöge's explicit abc inequality"
+  description: "A Lean 4 proof that the explicit abc inequality released by L. Alpöge on 7 December 2026 (AbcInequalityRationals.Statement, announced without proof) implies the four variants of Erdős Problem 936 in formal-conjectures: each of 2^n + 1, 2^n - 1, n! + 1 and n! - 1 is powerful for only finitely many n. The proof derives the abc conjecture from the released statement and applies it to the triples (1, 2^n, 2^n + 1), (1, 2^n - 1, 2^n), (1, n!, n! + 1) and (1, n! - 1, n!): a powerful m has rad(m) ≤ m^(1/2), while rad(2^n) ≤ 2 and rad(n!) ≤ 4^n. The results are conditional on the released statement."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N25"
+    - "11D75"
+sources:
+  - title: "Lean statements of announced results (statements_only release), file AbcInequalityRationals.lean"
+    authors:
+      - "Levent Alpöge"
+    type: "Lean statement file"
+    id: "https://alpo.ge/statements_only.tar.gz"
+    location: "AbcInequalityRationals.lean, SHA-256 3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af, released 7 December 2026"
+    relationship: "other"
+    note: "The hypothesis of every compared theorem; Challenge.lean imports it from Alpoge/AbcInequalityRationals.lean, which fetch-alpoge.sh downloads and checks against its SHA-256; this repository does not contain the file. The proof derives from it the abc conjecture in the form of formal-conjectures `ABC.abc.variants.lt_constant_mul` (`AbcCond.masserOesterle_of_statement`). The proofs of the announced results have not been released."
+  - title: "Applications of the abc conjecture to powerful numbers"
+    authors:
+      - "P. A. CrowdMath"
+    type: "article"
+    id: "arXiv:2005.07321"
+    relationship: "formalizes"
+    note: "Under abc, 2^n + 1 and 2^n - 1 are powerful for only finitely many n."
+  - title: "Powerful numbers and the ABC-conjecture"
+    authors:
+      - "D. Cushing"
+      - "J. E. Pascoe"
+    type: "article"
+    id: "arXiv:1611.01192"
+    relationship: "formalizes"
+    note: "Under abc, n! + 1 and n! - 1 are powerful for only finitely many n."
+  - title: "Erdős Problem 936"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/936"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/936.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): the four `Erdos936.erdos_936.variants`, with `Erdos936.EventuallyNotPowerful`; `Nat.Full` and `Nat.Powerful` from FormalConjecturesForMathlib/Data/Nat/Full.lean. The conclusions of the compared theorems are copied verbatim from these statements."
+  - id: "https://github.com/senamakel/conjectures-lean"
+    relationship: "independent"
+    note: "senamakel, Implications/ABC/Erdos936.lean: Lean proofs of the four variants from the formal-conjectures abc statement (26 November 2026). The Lean here was written without its code."
+status:
+  scope: "The four variants of Erdős Problem 936 in formal-conjectures, conditional on AbcInequalityRationals.Statement. The released statement files in Alpoge/ end with `theorem statement : Statement := sorry` (their proofs are not released); the compared theorems do not use them, and no other sorry occurs."
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos936.erdos_936.variants.two_pow_add_one_of_statement"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos936.erdos_936.variants.two_pow_sub_one_of_statement"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos936.erdos_936.variants.factorial_add_one_of_statement"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos936.erdos_936.variants.factorial_sub_one_of_statement"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs."
+fidelity:
+  divergences: "None in the conclusions: they are the formal-conjectures statements, verbatim. The hypothesis is L. Alpöge's explicit abc inequality, which is stronger than the abc conjecture."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build on Lean v4.37.0-rc1 with Mathlib 31ce06ea, axiom check of every compared theorem (propext, Classical.choice, Quot.sound), and a local Challenge/Solution comparison. The mathematics and the copied statements were checked by independent AI readers. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

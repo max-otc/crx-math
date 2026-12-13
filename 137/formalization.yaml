@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 137 (variant: multiple_powerful_factors)"
+  description: "A Lean 4 proof of the formal-conjectures variant erdos_137.variants.multiple_powerful_factors: for every fixed k, for all sufficiently large n and all positive integers m, at least k distinct primes divide (m+1)(m+2)⋯(m+n) exactly once. The input for m > n² is the openai/math theorem OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound (commit 0a7d702); the input for small m is the Chebyshev estimate θ(x) ~ x, adapted from PrimeNumberTheoremAnd."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N25"
+    - "11N05"
+sources:
+  - title: "openai/math release of 12 December 2026, family 383 (Diophantine problems)"
+    authors:
+      - "OpenAI"
+    type: "formalization"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1"
+    relationship: "adapts"
+    note: "`OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound`, the joint radical bound on products of marked lines over number fields. `Erdos145.sparse_large_squares` (Moments.lean) applies it: in a window of length W above a large u, at most D integers have a square factor p² with p ≥ u^δ. `Erdos137.sparse` uses this count for m > n²."
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "A. Kontorovich"
+      - "T. Tao"
+      - "PrimeNumberTheoremAnd contributors"
+    type: "formalization"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea"
+    relationship: "adapts"
+    note: "AuxPNT.lean and Pnt137.lean adapt the Wiener-Ikehara route to `WeakPNT` and `chebyshev_asymptotic` (θ(x) ~ x) from commit 127b50e. `Erdos137.smallLinear` uses `chebyshev_asymptotic` for m ≤ 256 n."
+  - title: "Miscellaneous problems in number theory"
+    authors:
+      - "P. Erdős"
+    type: "article"
+    id: "Congr. Numer. 34 (1982), 25-45"
+    relationship: "background"
+    note: "[Er82c]: the conjecture stated by the variant."
+  - title: "Erdős Problem 137"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/137"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702), family 383: `OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound`. The import closure of the six OAI modules that Moments.lean imports (646 files under OAI/, Apache-2.0) is built from source; OAI/PATCHES.md lists four proof-only changes for Mathlib renames and OAI/SHA256SUMS lists the SHA-256 of each of the 646 files as shipped."
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea"
+    relationship: "builds-on"
+    note: "PrimeNumberTheoremAnd (commit 127b50e), Apache-2.0: `WeakPNT` and `chebyshev_asymptotic`, adapted in AuxPNT.lean and Pnt137.lean."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/137.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 80b5e12): `Erdos137.erdos_137.variants.multiple_powerful_factors`. The compared statement is copied verbatim."
+status:
+  scope: "The formal-conjectures variant erdos_137.variants.multiple_powerful_factors, for every k, with no hypothesis. The main problem erdos_137 and the variant perfect_power are not covered."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos137.erdos_137.variants.multiple_powerful_factors"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+        - "gpt-6.3-astra"
+      framework: "Codex CLI and Claude Code"
+      tool_setup: "The Lean argument was written by AI systems (Codex, OpenAI, and Claude, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs. The joint radical bound is OpenAI's openai/math theorem; the Chebyshev estimate is from PrimeNumberTheoremAnd."
+fidelity:
+  divergences: "None: the statement is formal-conjectures `Erdos137.erdos_137.variants.multiple_powerful_factors`, verbatim, without its attributes."
+review:
+  status: "agent-reviewed"
+  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: `Erdos137.erdos_137.variants.multiple_powerful_factors` depends only on propext, Classical.choice and Quot.sound. The statement was checked against formal-conjectures 80b5e12. The files under OAI/ match openai/math commit 0a7d702 except the four changes in OAI/PATCHES.md. Palomar's Comparator check follows submission. No human referee has reviewed the Lean argument."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

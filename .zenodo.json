@@ -1,0 +1,31 @@
+{
+  "title": "CRX mathematics: Erdős problem results",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "description": "Lean 4 proofs of results on Erdős problems, one folder per result, with the files lake build needs. Statements, hypotheses and credits: the source repository named in README.md.",
+  "creators": [
+    {
+      "name": "Guillabert, Max",
+      "affiliation": "CRX"
+    },
+    {
+      "name": "Camelo, C.",
+      "affiliation": "University of Warwick"
+    }
+  ],
+  "keywords": [
+    "Erdős problems",
+    "Lean 4",
+    "formal proof",
+    "combinatorics",
+    "number theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/max-otc/crx-math",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Rows #137, #145, #174, #208, #212, #291, #324, #373, #782, #802, #885, #886, #887, #977 build on OpenAI's openai/math Lean library (https://github.com/openai/math, Apache-2.0). Credit: OpenAI."
+}

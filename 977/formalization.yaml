@@ -1,0 +1,87 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 977, factorial variant"
+  description: "A Lean 4 proof of the factorial variant of Erdős Problem 977 in its formal-conjectures form: P(n! + 1)/n → ∞, where P(m) is the greatest prime factor of m. R. Murty and S. Wong (2002) proved that the abc conjecture implies P(n! + 1) > (1 + o(1)) n log n. The Lean proof bounds radical(m) by 4^P(m) and applies abc to 1 + n! = n! + 1. The abc input is the abc theorem of openai/math (commit 0a7d702, 12 December 2026), in its constant form."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A41"
+    - "11B65"
+sources:
+  - title: "The ABC conjecture and prime divisors of the Lucas and Lehmer sequences"
+    authors:
+      - "R. Murty"
+      - "S. Wong"
+    type: "article"
+    id: "(2002), 43-54; reference [MuWo02] of formal-conjectures ErdosProblems/977.lean"
+    relationship: "formalizes"
+    note: "Under abc, P(n! + 1) > (1 + o(1)) n log n. The Lean proof derives the weaker P(n! + 1)/n → ∞ with the same use of abc on n! + 1."
+  - title: "On divisors of Lucas and Lehmer numbers"
+    authors:
+      - "C. L. Stewart"
+    type: "article"
+    id: "Acta Math. (2013), 291-314"
+    relationship: "background"
+    note: "Proves the main statement of Problem 977, for 2^n - 1. Not used by the Lean proof."
+  - title: "The abc conjecture (Masser-Oesterlé), constant form, as stated in formal-conjectures `ABC.abc.variants.lt_constant_mul`"
+    authors:
+      - "D. W. Masser"
+      - "J. Oesterlé"
+    type: "conjecture"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Wikipedia/ABC.lean"
+    relationship: "background"
+    note: "`AbcCond.MasserOesterle` in Derivations.lean is this statement. The abc theorem of openai/math proves it."
+  - title: "Erdős Problem 977"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/977"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`, the abc theorem in constant form. Its import closure (505 files under OAI/, Apache-2.0) is copied verbatim and built from source; OAI/SHA256SUMS lists the files."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/977.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `Erdos977.erdos_977.variants.factorial`. The compared theorem is copied verbatim from this file."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjecturesForMathlib/Data/Nat/MaxPrimeFac.lean"
+    relationship: "other"
+    note: "formal-conjectures `Nat.maxPrimeFac`, copied verbatim as `AbcCond.Erdos977.fcMaxPrimeFac`; `fcMaxPrimeFac_eq` proves that it equals the Mathlib `Nat.maxPrimeFac`."
+status:
+  scope: "The factorial variant of Erdős Problem 977 (`Erdos977.erdos_977.variants.factorial`), with no hypothesis. The abc input is the abc theorem of openai/math at commit 0a7d702; its import closure is copied verbatim under OAI/ and built from source. Derivations.lean also proves four variants of Erdős Problem 936 from the constant form of abc (method of CrowdMath 2020, arXiv:2005.07321, and Cushing-Pascoe 2016, arXiv:1611.01192); the proof uses its lemmas, and they are not compared here."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos977.erdos_977.variants.factorial"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic; the port to Lean v4.34.1 with Codex, OpenAI) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs."
+fidelity:
+  divergences: "The statement text is formal-conjectures `Erdos977.erdos_977.variants.factorial`, verbatim. `Nat.maxPrimeFac` resolves to the Mathlib definition; `AbcCond.Erdos977.fcMaxPrimeFac_eq` proves that it equals the formal-conjectures definition at every n."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build of the same derivation, in a combined development, on Lean v4.34.1 with Mathlib d13f23b7 against openai/math at commit 0a7d702; axiom check of the theorem (propext, Classical.choice, Quot.sound). This package cuts that development to Erdős Problem 977; Palomar's Comparator check builds it. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

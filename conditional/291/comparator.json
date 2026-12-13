@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos291.erdos_291.variants.wu_yan",
+    "Erdos291.wu_yan_of_schanuel",
+    "Erdos291.not_shiu_of_schanuel"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

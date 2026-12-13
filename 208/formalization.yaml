@@ -1,0 +1,68 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 208, part (i)"
+  description: "A Lean 4 proof of part (i) of Erdős Problem 208 in its formal-conjectures form: if s_1 < s_2 < … are the squarefree numbers, then for every ε > 0, s_{n+1} - s_n = O(s_n^ε). The arithmetic input is the openai/math theorem OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound (commit 0a7d702). The Lean here follows Granville's argument: the bound limits the integers in a short window that have a square factor p^2 with p large, a small-prime sieve removes the rest, and every interval (y, y + y^δ] contains a squarefree number for all large y."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N25"
+sources:
+  - title: "ABC allows us to count squarefrees"
+    authors:
+      - "A. Granville"
+    type: "article"
+    id: "Internat. Math. Res. Notices 1998, no. 19, 991-1009"
+    relationship: "adapts"
+    note: "Theorem 3: under the abc conjecture, every interval (x, x + x^ε] contains a squarefree number for large x. The Lean argument follows this route."
+  - title: "Erdős Problem 208"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/208"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): `OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound`, the joint radical bound on products of marked lines over number fields. The import closure of the six OAI modules that Solution.lean imports (646 files under OAI/, Apache-2.0) is built from source; OAI/PATCHES.md lists four changes for Mathlib renames and OAI/SHA256SUMS lists the files."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/208.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `Erdos208.erdos_208.parts.i` and the definition `erdos208.s`. The compared statement and the definition are copied verbatim."
+status:
+  scope: "Erdős Problem 208, part (i) (formal-conjectures erdos_208.parts.i), with no hypothesis. The input is the openai/math theorem above, built from source. Part (ii) and the variant erdos_208.variants.log_bound are not addressed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos208.erdos_208.parts.i"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5-5"
+      framework: "Codex CLI and Claude Code"
+      tool_setup: "The Lean argument was written by AI systems (Codex, OpenAI, and Claude, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the Lean argument. The joint radical bound is OpenAI's openai/math theorem; the route is Granville's."
+fidelity:
+  divergences: "None: the statement is formal-conjectures `Erdos208.erdos_208.parts.i`, verbatim, without its attributes."
+review:
+  status: "agent-reviewed"
+  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: `Erdos208.erdos_208.parts.i` depends only on propext, Classical.choice and Quot.sound. The files under OAI/ match openai/math commit 0a7d702 except the four changes in OAI/PATCHES.md. Palomar's Comparator check follows submission. No human referee has reviewed the Lean argument."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

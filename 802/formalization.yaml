@@ -1,0 +1,86 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 802"
+  description: "A Lean 4 proof of Erdős Problem 802 in its formal-conjectures form: for every r there is c > 0 such that every K_r-free graph on n vertices with average degree t has an independent set of size at least c·(log t / t)·n. The bound is the openai/math theorem OAI.CliqueFreeLog.logarithmic_independence_bound (family 184, commit 0a7d702) for r ≥ 4 and average degree at least 2. The Lean here transfers it: it applies the theorem with max(r, 4), identifies the rational and real average degrees, and handles average degree below 2 by Turán's theorem on the complement (an independent set of size at least n/3)."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C69"
+    - "05C35"
+sources:
+  - title: "On Turán's theorem for sparse graphs"
+    authors:
+      - "M. Ajtai"
+      - "P. Erdős"
+      - "J. Komlós"
+      - "E. Szemerédi"
+    type: "article"
+    id: "Combinatorica 1 (1981), 313-317"
+    relationship: "background"
+    note: "The conjecture, and the log log bound."
+  - title: "On the independence number of sparse graphs"
+    authors:
+      - "J. B. Shearer"
+    type: "article"
+    id: "Random Structures Algorithms 7 (1995), 269-271"
+    relationship: "background"
+    note: "The bound with an extra log log factor."
+  - title: "openai/math release of 12 December 2026, family 184 (independence number of K_r-free graphs)"
+    authors:
+      - "OpenAI"
+    type: "formalization"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1"
+    relationship: "adapts"
+    note: "`OAI.CliqueFreeLog.logarithmic_independence_bound` gives the log t / t bound for r ≥ 4 and average degree at least 2. The Lean here transfers it to the formal-conjectures statement."
+  - title: "Erdős Problem 802"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/802"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702), family 184: `OAI.CliqueFreeLog.logarithmic_independence_bound`, the log t / t independence bound for K_r-free graphs with r ≥ 4 and average degree at least 2. Its import closure (31 files under OAI/, Apache-2.0) is ported to the Lean module system with bodies unchanged and built from source; OAI/PATCHES.md lists the header changes, OAI/SHA256SUMS and OAI/SHA256SUMS.upstream list the hashes."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/802.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf): `Erdos802.erdos_802`, with `SimpleGraph.averageDegree` from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Degrees.lean. The compared statement and the definition are copied verbatim."
+status:
+  scope: "Erdős Problem 802 (formal-conjectures erdos_802), with no hypothesis. The input is the openai/math theorem above, built from source. The variants erdos_802.variants.aeks and erdos_802.variants.shearer are not addressed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos802.erdos_802"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5-5"
+      framework: "Codex CLI and Claude Code"
+      tool_setup: "The Lean transfer was written by AI systems (Codex, OpenAI, and Claude, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the transfer. The bound itself is OpenAI's openai/math theorem."
+fidelity:
+  divergences: "None: the statement is formal-conjectures `Erdos802.erdos_802`, verbatim, without its attributes."
+review:
+  status: "agent-reviewed"
+  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: `Erdos802.erdos_802` depends only on propext, Classical.choice and Quot.sound. The 31 files under OAI/ match openai/math commit 0a7d702 except the header changes in OAI/PATCHES.md. Palomar's Comparator check follows submission. No human referee has reviewed the transfer."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

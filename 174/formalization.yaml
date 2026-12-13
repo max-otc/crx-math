@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 174"
+  description: "A Lean 4 proof of Erdős Problem 174 in its formal-conjectures form: the set of Ramsey sets in ℝⁿ equals `erdos_174.answer n`, which consists of the empty set, single points, and the finite sets with an injective congruent copy of full affine span that satisfies the field criterion of OpenAI's classification. The input is the openai/math theorem OAI.EuclideanRamsey.classification_nonempty (family 172, commit 0a7d702). The Lean here enumerates finite sets by Fin s, adds the empty set, and reduces the formal-conjectures Ramsey definition, which allows dimension 0, to the openai/math definition."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "05D10"
+    - "52C10"
+sources:
+  - title: "A classification of finite Euclidean Ramsey configurations"
+    authors:
+      - "OpenAI"
+    type: "preprint"
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/A-classification-of-finite-Euclidean-Ramsey-configurations-September-23-2026/paper.pdf"
+    relationship: "adapts"
+    note: "OpenAI Math Release, family 172, 23 Sep 2026. The classification by the field criterion and its Lean proof, `OAI.EuclideanRamsey.classification_nonempty`, are OpenAI's. The Lean here applies that theorem to the formal-conjectures statement."
+  - title: "Euclidean Ramsey theorems. I"
+    authors:
+      - "P. Erdős"
+      - "R. L. Graham"
+      - "P. Montgomery"
+      - "B. L. Rothschild"
+      - "J. Spencer"
+      - "E. G. Straus"
+    type: "article"
+    id: "J. Combin. Theory Ser. A 14 (1973), 341-363"
+    relationship: "background"
+    note: "Defines Ramsey sets and poses the question. OpenAI's necessity proof uses its invariant-and-colouring strategy (Theorem 13, Lemma 15) and its compactness principle (Proposition 4)."
+  - title: "Erdős Problem 174"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/174"
+    relationship: "background"
+    note: "Source of the problem."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/174.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 599cfdf; the file is identical at 80b5e12): `Erdos174.IsRamsey` and `Erdos174.erdos_174`, copied verbatim. The answer `erdos_174.answer` is `sorry` there; Challenge.lean defines it."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702), family 172: `OAI.EuclideanRamsey.classification_nonempty` and `OAI.EuclideanRamsey.FieldCriterion`. The 29 files under OAI/ (the import closure) (Apache-2.0) are ported to the Lean module system with bodies unchanged; OAI/PATCHES.md lists the header changes, OAI/SHA256SUMS and OAI/SHA256SUMS.upstream list the hashes."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-08-000001&version=1"
+    relationship: "other"
+    note: "Carlos Toledo: a Lean proof that formal-conjectures `erdos_174.variants.graham` is false, from Pálvölgyi's cyclic heptagon and OpenAI's classification. This package does not address that variant."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-07-000011&version=1"
+    relationship: "other"
+    note: "JD Jones: Lean results on the field criterion of OpenAI's classification (six concyclic points, algebraic spherical sets), with Ramsey conclusions conditional on the classification's sufficiency half."
+status:
+  scope: "Erdős Problem 174 (formal-conjectures erdos_174), with the answer erdos_174.answer given by the openai/math field criterion. No hypothesis. The input is the openai/math theorem above, built from source. The variants in the formal-conjectures file are not addressed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos174.erdos_174"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5-5"
+      framework: "Codex CLI and Claude Code"
+      tool_setup: "The Lean transfer was written by AI systems (Codex, OpenAI, and Claude, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs. The classification is OpenAI's openai/math theorem."
+fidelity:
+  divergences: "`IsRamsey` and the statement of `erdos_174` are the formal-conjectures text, verbatim, without attributes. formal-conjectures leaves `erdos_174.answer` as `sorry`; Challenge.lean defines it with the openai/math field criterion (`OAI.EuclideanRamsey.FieldCriterion`, `Space`, `Congruent`) and so imports `OAI.Combinatorics.EuclideanRamsey.Model`."
+review:
+  status: "agent-reviewed"
+  notes: "CRX Lean check on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026, of the proof bodies shipped here: `Erdos174.erdos_174` and `Erdos174.transfer` depend only on propext, Classical.choice and Quot.sound. An independent AI review matched the copied statements to formal-conjectures and the OAI files to their source hashes. The files under OAI/ match openai/math commit 0a7d702 except the header changes in OAI/PATCHES.md. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."
