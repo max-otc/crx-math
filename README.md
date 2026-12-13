@@ -2,7 +2,7 @@
 
 Max Guillabert (CRX) and C. Camelo (University of Warwick).
 
-Each folder holds our Lean 4 proof of one result and the files `lake build` needs. Folders under `conditional/` prove the result from the hypothesis named in the source repository. Statements, hypotheses, credits and prior work: the source repository.
+Each folder holds our Lean 4 proof of one result and the files `lake build` needs. Folders under `conditional/` prove the result from the hypothesis named in the source repository. Folders under `partial/` prove part of a route; the problem statement is not proved, and the source repository names the open parts. Statements, hypotheses, credits and prior work: the source repository.
 
 Third-party Lean files are not copied. `fetch-alpoge.sh` downloads L. Alpöge's statement files, pinned in `Alpoge/SHA256SUMS`. OpenAI's openai/math library (Apache-2.0) is pinned in `OAI/SHA256SUMS`, with `OAI/PATCHES.md` where the source repository patches it.
 
@@ -14,6 +14,7 @@ Third-party Lean files are not copied. `fetch-alpoge.sh` downloads L. Alpöge's 
 | [#174](https://www.erdosproblems.com/174) | [`174/`](174/) | [max-otc/crx-erdos-174](https://github.com/max-otc/crx-erdos-174) |
 | [#208](https://www.erdosproblems.com/208) | [`208/`](208/) | [max-otc/crx-erdos-208](https://github.com/max-otc/crx-erdos-208) |
 | [#212](https://www.erdosproblems.com/212) | [`212/`](212/) | [max-otc/crx-erdos-212](https://github.com/max-otc/crx-erdos-212) |
+| [#213](https://www.erdosproblems.com/213) | [`partial/213/`](partial/213/) | [max-otc/crx-erdos-213](https://github.com/max-otc/crx-erdos-213) |
 | [#291](https://www.erdosproblems.com/291) | [`conditional/291/`](conditional/291/) | [max-otc/crx-erdos-291](https://github.com/max-otc/crx-erdos-291) |
 | [#324](https://www.erdosproblems.com/324) | [`conditional/324/`](conditional/324/) | [max-otc/crx-erdos-324](https://github.com/max-otc/crx-erdos-324) |
 | [#367](https://www.erdosproblems.com/367) | [`conditional/367/`](conditional/367/) | [max-otc/crx-erdos-367](https://github.com/max-otc/crx-erdos-367) |
