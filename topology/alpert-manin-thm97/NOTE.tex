@@ -1,0 +1,181 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=1.5em}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\ucell}{ucell}
+\DeclareMathOperator{\im}{im}
+
+\title{\vspace{-1.2em}A Counterexample to Alpert--Manin Theorem~9.7 for Odd Primes}
+\author{Max Guillabert, CRX\thanks{Found and checked with AI tools; the $(6,4,3)$ case checks by hand. Repository: \url{https://github.com/max-otc/alpert-manin-thm97-note}.}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+Alpert and Manin (\emph{Geom.\ Topol.}\ 28 (2024) 641--699, \S9.2, Theorem~9.7) state a discrete Morse basis for $H_*(\ucell(n, w); \mathbb{F}_p)$, where $\ucell(n, w)$ models the unordered configuration space of $n$ unit disks in an infinite strip of width~$w$. We show that Theorem~9.7 is false for every odd prime~$p$. The first counterexample is $(n, w, p) = (6, 4, 3)$, where $\beta_4(\ucell(6, 4); \mathbb{F}_3) = 1$ (realized by $\circ^2 \mid \circ^4 + \circ^4 \mid \circ^2$), whereas Theorem~9.7 predicts~$0$. The informal left-to-right rule sends both $\circ^2 \mid \circ^4$ and $\circ^4 \mid \circ^2$ to $\circ^2 \mid \circ^2 \mid \circ^2$; under the formal ordering, $\circ^2 \mid \circ^2 \mid \circ^2$ pairs with $\circ^4 \mid \circ^2$ only, so $\circ^2 \mid \circ^4$ is critical and absent from the stated list. For every odd prime~$p$ and every $w \ge 2p - 2$, the integral Bockstein cycle $\beta_{p,1} = \frac{1}{p}\partial(\circ^{2p})$ defines a nonzero class in $H_{2p-2}(\ucell(2p, w); \mathbb{F}_p)$ where Theorem~9.7 predicts~$0$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\ucell(n, w)$ denote the cellular complex introduced by Alpert and Manin~\cite{AM24} (building on Alpert--Kahle--MacPherson~\cite{AKM21}) for the unordered configuration space of $n$ open unit-diameter disks in an infinite strip of width~$w$. In~\cite[\S9.1]{AM24}, the authors construct a discrete gradient vector field giving a basis for $H_*(\ucell(n, w); \mathbb{Q})$ (Theorem~9.3). In~\cite[\S9.2, pp.~690--691]{AM24}, they state an analogous characteristic-$p$ discrete Morse basis for $H_*(\ucell(n, w); \mathbb{F}_p)$ (Theorem~9.7).
+
+\paragraph{Proof overview.} The refutation combines two facts. First, for every odd prime~$p$, the integral boundary $\partial(\circ^{2p})$ in $\ucell(2p, \infty)$ is divisible by~$p$, so $\beta_{p,1} := \frac{1}{p}\partial(\circ^{2p})$ is an integral cycle supported on blocks of weight at most $2p-2$ whose mod-$p$ reduction is nonzero; since $\im(\partial_{2p-1}) = 0 \pmod p$ for all $w \ge 2p-2$, $[\beta_{p,1}] \neq 0$ in $H_{2p-2}(\ucell(2p, w); \mathbb{F}_p)$. Second, Theorem~9.7's leader--follower rule excludes every 2-block cell of total weight~$2p$, predicting~$0$ critical cells in degree $2p-2$ (and contradicting the Universal Coefficient Theorem against Theorem~9.3 at $w \in \{2p-2, 2p-1\}$). At the level of the proof, the informal left-to-right rule sends both $\circ^2 \mid \circ^4$ and $\circ^4 \mid \circ^2$ to $\circ^2 \mid \circ^2 \mid \circ^2$; under the formal ordering, $\circ^2 \mid \circ^2 \mid \circ^2$ pairs with $\circ^4 \mid \circ^2$ only, so $\circ^2 \mid \circ^4$ is critical and absent from the stated list.
+
+\paragraph{Novelty check and credits.} Novelty check (2026-12-13 10:22~ET): targeted search of \texttt{arXiv:2107.04574} (v1 and v2 TeX sources), the published \emph{Geometry \& Topology} 28 (2024) 641--699 page and PDF (MSP), zbMATH Open (Zbl~1554.55005), OpenAlex, Semantic Scholar, arXiv, and the TeX sources of 18 citing preprints from 2023--2026 found no published erratum or prior report that Theorem~9.7 fails for odd primes~$p$. We credit Hannah Alpert and Fedor Manin~\cite{AM24} for $\ucell(n, w)$, Lemma~9.1, and Theorem~9.3, and Nicholas Wawrykow~\cite{Waw24}, whose paper~\cite{Waw26} cites Theorems~9.3 and~9.7. This note was found and checked with AI tools; the $(6, 4, 3)$ case checks by hand, and \texttt{verify.py} reproduces all homology ranks from scratch.
+
+\section{Setup and Statement of Alpert--Manin Theorem~9.7}
+
+For integers $n, w \ge 1$, the complex $\ucell(n, w)$ has one cell for each composition $(b_1, \dots, b_r)$ of $n$ with $1 \le b_i \le w$, written $\circ^{b_1} \mid \cdots \mid \circ^{b_r}$, of homological degree $\sum_{i=1}^r (b_i - 1) = n - r$. By~\cite[Lemma~9.1]{AM24}, the cellular boundary acts on a single block $\circ^m$ by
+\begin{equation}\label{eq:boundary}
+  \partial(\circ^m) \;=\; \sum_{k=1}^{m-1} c(m, k)\,(\circ^k \mid \circ^{m-k}), \qquad
+  c(m, k) \;=\;
+  \begin{cases}
+    0 & \text{if } k,\ m-k \text{ are both odd,}\\
+    \binom{m'}{k'} & \text{if } m = 2m',\ k = 2k',\\
+    \binom{m'}{k'} & \text{if } m = 2m'+1,\ k = 2k',\\
+    -\binom{m'}{k'} & \text{if } m = 2m'+1,\ k = 2k'+1,
+  \end{cases}
+\end{equation}
+and extends to multi-block cells by the graded Leibniz rule
+\[
+  \partial(\circ^{b_1} \mid \cdots \mid \circ^{b_r}) \;=\;
+  \sum_{i=1}^r (-1)^{\sum_{s < i} (b_s - 1)}\,
+  \circ^{b_1} \mid \cdots \mid \partial(\circ^{b_i}) \mid \cdots \mid \circ^{b_r}.
+\]
+
+In~\cite[\S9.2, Definition, p.~690]{AM24}, two consecutive blocks form a \emph{leader--follower pair in characteristic~$p$} if they have the form $\circ^1 \mid \circ^{2k'}$ for some $k'$ ($k' \ge 1$, nonempty follower) or $\circ^{2p^k} \mid \circ^{2p^k(a-1)}$ for some $k \ge 0$ and $a$ not divisible by~$p$ ($a \ge 2$, nonempty follower), assigned disjointly from left to right. Theorem~9.7~\cite[p.~691, first two sentences]{AM24} states:
+\begin{quote}\small
+\emph{For each prime $p$, there is a discrete gradient vector field on $\ucell(n, w)$ with $\mathbb{F}_p$ coefficients such that the critical cells are in bijection with a basis for $H_*(\ucell(n, w); \mathbb{F}_p)$. The critical cells are those with the properties that every leader--follower pair has total weight greater than~$w$, and every block that is not a follower is either $\circ^1$ or has the form $\circ^{2p^k}$ for some $k \ge 0$. [\dots]}
+\end{quote}
+In its proof~\cite[p.~691]{AM24}, the authors write: \emph{``If the least multiple of $2p^k$ greater than $w$ is divisible by $2p^{k+1}$, there is no leader--follower pair beginning with $2p^k$ that may appear in a critical cell.''}
+
+\section{Hand-Checkable Counterexample: $(n, w, p) = (6, 4, 3)$}
+
+To exhibit the failure using only single-digit arithmetic, inspect $\ucell(6, w)$ for $w \in \{4, 5, 6\}$ in degree $j = 4$ over $\mathbb{F}_3$.
+
+\paragraph{True $\mathbb{F}_3$-homology.} A 4-cell of $\ucell(6, 4)$ has $6 - 4 = 2$ blocks of weight at most~$4$, so the 4-cells are $(\circ^2 \mid \circ^4)$, $(\circ^4 \mid \circ^2)$, and $(\circ^3 \mid \circ^3)$. By~\eqref{eq:boundary}, $\partial(\circ^2) = 0$ and $\partial(\circ^4) = \binom{2}{1}(\circ^2 \mid \circ^2) = 2(\circ^2 \mid \circ^2)$. Since $|\circ^2| = 1$ and $|\circ^4| = 3$ are odd, the graded Leibniz rule gives
+\[
+  \partial(\circ^2 \mid \circ^4) = (-1)^1 \cdot 2(\circ^2 \mid \circ^2 \mid \circ^2) = -2(\circ^2 \mid \circ^2 \mid \circ^2), \qquad
+  \partial(\circ^4 \mid \circ^2) = +2(\circ^2 \mid \circ^2 \mid \circ^2).
+\]
+Hence $\beta_{3,1} := (\circ^2 \mid \circ^4) + (\circ^4 \mid \circ^2)$ satisfies $\partial(\beta_{3,1}) = (-2 + 2)(\circ^2 \mid \circ^2 \mid \circ^2) = 0$ over $\mathbb{Z}$ and over $\mathbb{F}_3$.
+
+For boundaries into degree~$4$, the only possible 5-cell of $\ucell(6, \infty)$ is the single block $\circ^6$.
+\begin{itemize}
+  \item For $w \in \{4, 5\}$, $C_5(\ucell(6, w)) = 0$.
+  \item For $w \ge 6$, $C_5(\ucell(6, w)) = \mathbb{F}_3 \cdot \circ^6$ and $\partial(\circ^6) = \binom{3}{1}(\circ^2 \mid \circ^4) + \binom{3}{2}(\circ^4 \mid \circ^2) = 3\beta_{3,1} \equiv 0 \pmod{3}$.
+\end{itemize}
+Thus $\im(\partial_5) = 0$ over $\mathbb{F}_3$ for $w \in \{4, 5, 6\}$, while $\beta_{3,1} \neq 0$ is a cycle. (Meanwhile $\partial(\circ^3 \mid \circ^3) = (-\circ^1\mid\circ^2 + \circ^2\mid\circ^1)\mid\circ^3 + \circ^3\mid(-\circ^1\mid\circ^2 + \circ^2\mid\circ^1) \neq 0$ in $\mathbb{F}_3$, and for $w \in \{5, 6\}$ the extra 4-cells $\circ^1\mid\circ^5$ and $\circ^5\mid\circ^1$ have linearly independent boundaries.) Therefore
+\[
+  \beta_4(\ucell(6, w); \mathbb{F}_3) \;=\; 1 \qquad \text{for } w \in \{4, 5, 6\}.
+\]
+
+\paragraph{Prediction of Theorem~9.7 and root cause.} A critical 4-cell of $\ucell(6, w)$ for $p = 3$ has two blocks summing to~$6$.
+\begin{itemize}
+  \item Non-follower blocks lie in $\{\circ^1, \circ^2, \circ^6, \dots\}$; no two of them sum to~$6$.
+  \item A leader--follower pair $(a, b)$ with $a + b = 6 > w$ cannot have $a = 1$ (since $b = 5$ is odd), and for $(a, b) = (2, 4)$ the sum $6 = 2 \cdot 3^0 \cdot 3$ has multiplier $a_{\text{mult}} = 3$ divisible by $p = 3$, which is excluded.
+\end{itemize}
+Hence Theorem~9.7 predicts $0$ critical cells in degree~$4$ for $w \in \{4, 5, 6\}$, contradicting $\beta_4(\ucell(6, w); \mathbb{F}_3) = 1$. At $w \in \{4, 5\}$, Theorem~9.3 over $\mathbb{Q}$ counts the critical cell $(\circ^2 \mid \circ^4)$ and gives $\beta_4(\ucell(6, w); \mathbb{Q}) = 1$, so predicting $\beta_4(\mathbb{F}_3) = 0$ also contradicts the Universal Coefficient Theorem ($\beta_j(\mathbb{F}_p) \ge \beta_j(\mathbb{Q})$).
+
+In the proof of Theorem~9.7~\cite[p.~691]{AM24}, the informal left-to-right rule sends both $(\circ^2 \mid \circ^4)$ and $(\circ^4 \mid \circ^2)$ to $(\circ^2 \mid \circ^2 \mid \circ^2)$: $(\circ^4 \mid \circ^2)$ breaks its first block $\circ^4$, while $(\circ^2 \mid \circ^4)$ is not a leader--follower pair (since $3 \mid 3$), so the scan accepts $\circ^2$ and breaks $\circ^4$. Under the formal greatest-face / least-coface ordering, $(\circ^2 \mid \circ^2 \mid \circ^2)$ is the greatest face of both 4-cells, but it pairs with $(\circ^4 \mid \circ^2)$ only (the lesser cell under the decreasing non-follower order, since $\circ^4 < \circ^2$). Thus $(\circ^2 \mid \circ^4)$ is critical and absent from the stated list.
+
+\section{Refutation for Every Odd Prime $p$}
+
+We now generalize the Bockstein construction to every odd prime~$p$.
+
+\begin{theorem}\label{thm:main}
+Let $p$ be an odd prime and $k \ge 0$. Define
+\[
+  \beta_{p, k+1} \;:=\;
+  \sum_{j=1}^{p-1} \frac{1}{p}\binom{p}{j}
+  \left(\circ^{2p^k j} \;\middle|\; \circ^{2p^k(p-j)}\right)
+  \;\in\; C_{2p^{k+1}-2}\!\left(\ucell(2p^{k+1}, w);\, \mathbb{F}_p\right).
+\]
+Then:
+\begin{enumerate}
+  \item \emph{(Cycle property, all $k \ge 0$.)} For every $w \ge 2p^k(p-1)$, $\beta_{p, k+1}$ is a nonzero $\mathbb{F}_p$-cycle: $\partial(\beta_{p, k+1}) \equiv 0 \pmod p$.
+  \item \emph{(Homology survival at $k = 0$.)} For every odd prime~$p$ and every $w \ge 2p - 2$, $[\beta_{p,1}] \in H_{2p-2}(\ucell(2p, w); \mathbb{F}_p)$ is nonzero, so $\beta_{2p-2}(\ucell(2p, w); \mathbb{F}_p) \ge 1$.
+  \item \emph{(Refutation of Theorem~9.7.)} For every odd prime~$p$ and every $w \ge 2p - 2$, Theorem~9.7 of~\cite{AM24} predicts $0$ critical cells in degree $2p - 2$ of $\ucell(2p, w; \mathbb{F}_p)$. At $w \in \{2p-2, 2p-1\}$, this contradicts the Universal Coefficient Theorem against Theorem~9.3 of~\cite{AM24}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Over $\mathbb{Z}$, formula~\eqref{eq:boundary} gives $\partial(\circ^{2p^{k+1}}) = \sum_{r=1}^{p^{k+1}-1} \binom{p^{k+1}}{r} (\circ^{2r} \mid \circ^{2(p^{k+1}-r)})$. By Kummer's theorem, $v_p\!\left(\binom{p^{k+1}}{r}\right) \ge 1$ for all $1 \le r < p^{k+1}$, with equality if and only if $r = j p^k$ ($1 \le j \le p-1$). Iterating the Babbage--Jacobsthal congruence $\binom{pa}{pb} \equiv \binom{a}{b} \pmod{p^2}$ (valid for every odd prime~$p$) yields $\binom{p^{k+1}}{j p^k} \equiv \binom{p}{j} \pmod{p^2}$, hence $\frac{1}{p}\binom{p^{k+1}}{j p^k} \equiv \frac{1}{p}\binom{p}{j} \not\equiv 0 \pmod p$. Thus $\frac{1}{p}\partial(\circ^{2p^{k+1}})$ is an integral cycle in $\ucell(2p^{k+1}, \infty)$ (by $\partial^2 = 0$ over $\mathbb{Z}$). For $k \ge 1$, this integral cycle carries blocks of weight up to $2p^{k+1}-2$, but only terms with $r = j p^k$ survive modulo~$p$; its mod-$p$ reduction is $\beta_{p, k+1}$, supported on blocks of weight at most $2p^k(p-1) \le w$. Since $\ucell(2p^{k+1}, w)$ is a subcomplex of $\ucell(2p^{k+1}, \infty)$, $\beta_{p, k+1}$ is a nonzero $\mathbb{F}_p$-cycle in $\ucell(2p^{k+1}, w)$.
+
+(2) For $k = 0$ ($n = 2p$, degree $2p-2$), the sole $(2p-1)$-cell in $\ucell(2p, \infty)$ is $\circ^{2p}$. If $w < 2p$, then $C_{2p-1}(\ucell(2p, w)) = 0$. If $w \ge 2p$, then $C_{2p-1}(\ucell(2p, w); \mathbb{F}_p) = \mathbb{F}_p \cdot \circ^{2p}$ with $\partial(\circ^{2p}) = \sum_{j=1}^{p-1} \binom{p}{j}(\circ^{2j} \mid \circ^{2(p-j)}) \equiv 0 \pmod p$ since $p \mid \binom{p}{j}$. Hence $\im(\partial_{2p-1}) = 0$ mod~$p$ for all $w \ge 2p-2$. Because the coefficient of $(\circ^2 \mid \circ^{2p-2})$ in $\beta_{p,1}$ is $\frac{1}{p}\binom{p}{1} = 1 \not\equiv 0 \pmod p$, $[\beta_{p,1}] \neq 0$.
+
+(3) A critical 2-block cell of weight $2p$ cannot consist of two non-follower blocks in $\{1, 2, 2p, \dots\}$ because $p \ge 3$ implies $2 + 2 = 4 < 2p$. Nor can it be a leader--follower pair $(a, b)$: $a = 1$ forces $b = 2p-1$ odd, while $a = 2p^r$ with $b > 0$ forces $r = 0$ and merged weight $2p = 2 \cdot p$, which is excluded since $p \mid p$. Thus Theorem~9.7 predicts $0$ critical cells in degree $2p-2$. At $w \in \{2p-2, 2p-1\}$, Theorem~9.3 over $\mathbb{Q}$ counts $(\circ^2 \mid \circ^{2p-2})$, giving $\beta_{2p-2}(\mathbb{Q}) \ge 1$ and contradicting the Universal Coefficient Theorem.
+\end{proof}
+
+\begin{remark}[Scope]
+Theorem~\ref{thm:main} reopens $H_*(\ucell(n, w); \mathbb{F}_p)$ for odd primes~$p$ rather than solving it in general. For $k \ge 1$, homology survival of $\beta_{p, k+1}$ beyond computed cases remains open. For $p = 2$, weakly decreasing non-follower blocks allow $(\circ^2 \mid \circ^2)$, so $p = 2$ is unaffected.
+\end{remark}
+
+\section{Verification Script and Lean~4 Scope}
+
+The standalone script \texttt{verify.py} (Python~3.9+, standard library only; run \texttt{python3 verify.py}) builds $\ucell(n, w)$ and computes exact $\mathbb{Q}$- and $\mathbb{F}_p$-boundary-matrix ranks from scratch. It confirms: (1) $\partial^2 = 0$ on all $128$ cells of $\ucell(8, 8)$; (2) integral Bockstein cycles $\partial(\beta_{p,1}) = 0$ for $p \in \{3, 5, 7, 11\}$; (3) six explicit refutations of Theorem~9.7 at $(6, 4, 3)$, $(6, 5, 3)$, $(6, 6, 3)$ ($\beta_4 = 1$ vs.\ $0$) and $(10, 8, 5)$, $(10, 9, 5)$, $(10, 10, 5)$ ($\beta_8 = 1$ vs.\ $0$); (4) a closed-form rational Poincar\'e series (a counting corollary of Theorem~9.3) matching direct $\mathbb{Q}$-homology on $70/70$ pairs ($2 \le w \le 8$, $1 \le n \le 10$); and (5) an Anick resolution upper bound~\cite{Ani86,Sko06} for $A_{w,p} = \mathbb{F}_p[e, u_0, \dots, u_\ell]/(e^2, u_k^p, \operatorname{wt} > w)$ matching direct $\mathbb{F}_p$-homology empirically on $396/396$ triples ($p \in \{2,3,5,7\}$, $2 \le w \le 10$, $n \le 12$ for $p=2,3$ and $n \le 10$ for $p=5,7$).
+
+The accompanying Lean~4 file \texttt{HardDisksStrip.lean} (\texttt{Init} only, zero \texttt{sorry}, standard axioms only, checked on Lean~4.35.0) formalizes \textbf{coefficient arithmetic only}. It does not formalize $\ucell(n, w)$, homology groups, or Alpert--Manin's discrete Morse matching.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Arithmetic claim & Lean declaration (\texttt{HardDisksStrip.lean}) & Formalized scope \\
+\midrule
+$p \mid c(2p, k)$ and $c(2p, 2) = p$ & \texttt{del\_o2p\_zero\_mod\_p} & All primes $p \ge 2$ (Euclid hypothesis) \\
+Sign cancellation, signs as in \S3 & \texttt{bockstein\_3\_1\_is\_cycle}, \texttt{del\_o6\_zero\_mod\_3} & $-x + x = 0$ and mod-3 coefficients \\
+Sign cancellation at $p = 5$ & \texttt{bockstein\_5\_1\_is\_cycle}, \texttt{del\_o10\_zero\_mod\_5} & Scalar arithmetic at $p = 5$ \\
+Even-$w$ denominator cancellation & \texttt{even\_poincare\_denominator\_cancel} & Polynomial identity over $\mathbb{Z}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact scope of \texttt{HardDisksStrip.lean} (coefficient arithmetic only).}\label{tab:lean}
+\end{table}
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{2pt}
+
+\bibitem{AKM21}
+H.~Alpert, M.~Kahle, and R.~MacPherson,
+\emph{Configuration spaces of disks in an infinite strip},
+J.~Appl.\ Comput.\ Topol.\ \textbf{5} (2021), 357--390, \texttt{arXiv:1908.04241}.
+
+\bibitem{AM24}
+H.~Alpert and F.~Manin,
+\emph{Configuration spaces of disks in a strip, twisted algebras, persistence, and other stories},
+Geom.\ Topol.\ \textbf{28} (2024), 641--699, \texttt{arXiv:2107.04574v2}.
+
+\bibitem{Ani86}
+D.~J.~Anick,
+\emph{On the homology of associative algebras},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{296} (1986), 641--659.
+
+\bibitem{Sko06}
+E.~Sk\"oldberg,
+\emph{Morse theory from an algebraic viewpoint},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{358} (2006), 115--129.
+
+\bibitem{Waw24}
+N.~Wawrykow,
+\emph{Representation stability for disks in a strip},
+J.~Topol.\ Anal.\ \textbf{18} (2026), no.~1, 139--205, \texttt{doi:10.1142/S1793525324500250}, \texttt{arXiv:2301.04678}.
+
+\bibitem{Waw26}
+N.~Wawrykow,
+\emph{The sequential (distributional) topological complexity of the ordered configuration space of disks in a strip},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), \texttt{doi:10.1112/blms.70421}, \texttt{arXiv:2412.19943}.
+
+\end{thebibliography}
+
+\end{document}

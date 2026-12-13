@@ -1,8 +1,8 @@
 {
-  "title": "CRX mathematics: Erdős problem results",
+  "title": "CRX mathematics: results and proofs",
   "upload_type": "software",
   "license": "Apache-2.0",
-  "description": "Lean 4 proofs of results on Erdős problems, one folder per result, with the files lake build needs. Statements, hypotheses and credits: the source repository named in README.md.",
+  "description": "Mathematics results, one folder per result. erdos/: Lean 4 proofs of results on Erdős problems, with the files lake build needs, and one written proof with its computational appendix (#1160). topology/: notes with a Python verifier and Lean 4 checks. Statements, hypotheses and credits: the source repository named in README.md.",
   "creators": [
     {
       "name": "Guillabert, Max",
@@ -15,6 +15,7 @@
   ],
   "keywords": [
     "Erdős problems",
+    "topology",
     "Lean 4",
     "formal proof",
     "combinatorics",
