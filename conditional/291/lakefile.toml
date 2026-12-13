@@ -35,6 +35,9 @@ name = "Results"
 name = "Targets"
 
 [[lean_lib]]
+name = "Schanuel"
+
+[[lean_lib]]
 name = "PrimeReciprocals"
 
 [[lean_lib]]

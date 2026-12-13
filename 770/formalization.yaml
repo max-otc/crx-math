@@ -1,0 +1,86 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 770 (iii)"
+  description: "A Lean 4 proof of the formal-conjectures statement erdos_770.parts.iii: for every ε > 0 and all large n, if the greatest prime p with p - 1 | n satisfies p > n^ε, then h(n) = p, where h(n) is the least m > 2 such that 2^n - 1, ..., m^n - 1 have greatest common divisor 1. The analytic input is OpenAI's Lean zero-free half-plane Re s > 23/24 for Dirichlet L-functions (openai/math, commit 0a7d702), which uses Adam Benenson's Rellich–Kondrachov formalization (commit 70f85d4). The Lean here derives #770 (iii) from that half-plane."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A07"
+    - "11M20"
+sources:
+  - title: "openai/math release of 12 December 2026, NumberTheory/DirichletL and NumberTheory/PrimeGaps"
+    authors:
+      - "OpenAI"
+    type: "formalization"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "`OAI.ShortDraft.dirichlet_LFunction_ne_zero` (lean/OAI/NumberTheory/DirichletL/RowCompletion/ZeroFreeRegion.lean): L(s, χ) ≠ 0 for Re s > 23/24, except at the pole s = 1 of the principal character. Row770_000.lean to Row770_070.lean and ActiveReindexing_a.lean to ActiveReindexing_f.lean hold 328 openai/math modules of its import closure in import order, adjusted for Lean v4.35.0-rc2; imports-original.json lists the original imports."
+  - title: "The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re s > 7/8"
+    authors:
+      - "OpenAI"
+    type: "preprint"
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf"
+    relationship: "background"
+    note: "The zero-free half-plane for Dirichlet L-functions that the openai/math Lean formalizes. Unrefereed."
+  - title: "rellich-kondrachov"
+    authors:
+      - "Adam Benenson"
+    type: "formalization"
+    id: "https://github.com/abenenson/rellich-kondrachov/tree/70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "Rellich–Kondrachov compactness in Lean, imported by openai/math. 15 modules are in the Row770 files, with OpenAI's patch applied; LICENSE-Rellich."
+  - title: "formal-conjectures, ErdosProblems/770.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: "formalization"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/770.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "`Erdos770.h` and `Erdos770.erdos_770.parts.iii`, copied verbatim into Challenge.lean; `h` is repeated in Defs770.lean."
+  - title: "Erdős Problem 770"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/770"
+    relationship: "background"
+    note: "Source of the problem."
+status:
+  scope: "The formal-conjectures statement erdos_770.parts.iii, with no hypothesis. Parts (i), (ii) and the variants of Erdős Problem 770 are not covered."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos770.erdos_770.parts.iii"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+        - "gpt-6.3-astra"
+      framework: "Codex CLI and Claude Code"
+      tool_setup: "The Lean argument was written by AI systems (Codex, OpenAI, and Claude, Anthropic) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs. The zero-free half-plane and its Lean proof are OpenAI's; the Lean here derives #770 (iii) from it."
+fidelity:
+  divergences: "The statement and the definition `h` are formal-conjectures text, verbatim, without attributes. Challenge.lean imports only Mathlib instead of FormalConjecturesUtil."
+review:
+  status: "agent-reviewed"
+  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: the theorem depends only on propext, Classical.choice and Quot.sound. The statement was checked against formal-conjectures 80b5e12. A local check compares every constant of Challenge.lean with the Solution side. No human referee has reviewed the Lean argument."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

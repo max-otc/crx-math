@@ -1,0 +1,340 @@
+name = "Erdos770"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "Tail770"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_000"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_001"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_002"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_003"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_004"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_005"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_006"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Disk770"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_007"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_008"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_009"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_010"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_011"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_012"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_013"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_014"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_015"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_016"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_017"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_018"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_019"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_020"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_021"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_022"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_023"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_024"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_025"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_026"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_027"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_028"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_029"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_030"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_031"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_032"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_033"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_034"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_035"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_036"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_037"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_038"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_039"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_040"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_041"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_042"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_043"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_044"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_045"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_046"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_047"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_048"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_049"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_050"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_051"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_052"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_053"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_054"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_055"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_056"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_057"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_058"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_059"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_060"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_061"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_062"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_063"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_064"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_065"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_066"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "ActiveReindexing_a"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "ActiveReindexing_b"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "ActiveReindexing_d"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "ActiveReindexing_f"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "ActiveReindexing_e"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "ActiveReindexing_c"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_067"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_068"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_069"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Row770_070"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Agreement770"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Transfer770"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Defs770"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

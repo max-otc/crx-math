@@ -23,6 +23,7 @@ Third-party Lean files are not copied. `fetch-alpoge.sh` downloads L. Alpöge's 
 | [#507](https://www.erdosproblems.com/507) | [`507/`](507/) | [max-otc/crx-erdos-507](https://github.com/max-otc/crx-erdos-507) |
 | [#600](https://www.erdosproblems.com/600) | [`formalisations/600/`](formalisations/600/) | [max-otc/crx-erdos-600](https://github.com/max-otc/crx-erdos-600) |
 | [#655](https://www.erdosproblems.com/655) | [`655/`](655/) | [max-otc/crx-erdos-655](https://github.com/max-otc/crx-erdos-655) |
+| [#770](https://www.erdosproblems.com/770) | [`770/`](770/) | [max-otc/crx-erdos-770](https://github.com/max-otc/crx-erdos-770) |
 | [#782](https://www.erdosproblems.com/782) | [`conditional/782/`](conditional/782/) | [max-otc/crx-erdos-782](https://github.com/max-otc/crx-erdos-782) |
 | [#802](https://www.erdosproblems.com/802) | [`802/`](802/) | [max-otc/crx-erdos-802](https://github.com/max-otc/crx-erdos-802) |
 | [#881](https://www.erdosproblems.com/881) | [`881/`](881/) | [max-otc/crx-erdos-881](https://github.com/max-otc/crx-erdos-881) |
