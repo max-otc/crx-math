@@ -27,5 +27,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "Rows #137, #145, #174, #208, #212, #291, #324, #373, #782, #802, #885, #886, #887, #977 build on OpenAI's openai/math Lean library (https://github.com/openai/math, Apache-2.0). Credit: OpenAI."
+  "notes": "Rows #137, #145, #174, #208, #212, #213, #291, #324, #373, #770, #782, #802, #885, #886, #887, #977 build on OpenAI's openai/math Lean library (https://github.com/openai/math, Apache-2.0). Credit: OpenAI."
 }
