@@ -44,11 +44,6 @@ sources:
     id: "https://www.erdosproblems.com/324"
     relationship: "background"
     note: "Source of the problem."
-  - title: "Sidon polynomials and four-term relations in residue classes"
-    type: "note"
-    id: "https://github.com/peilinliu66-dev/number-theory-notes/blob/7e08ca563cb5517b44c1d5cb47b8271d484c16f1/JSP-000270.md"
-    relationship: "independently-proves"
-    note: "GitHub user peilinliu66-dev, number-theory-notes commit 7e08ca5 (12 December 2026): a written proof of Erdős Problem 324, public before this Lean proof. Not used here."
 related_formalizations:
   - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
     relationship: "builds-on"
