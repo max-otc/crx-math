@@ -1,0 +1,138 @@
+# comparator.log: hard-spheres-cylinder
+date_utc: 2026-12-14T06:08:21Z
+uname -a: Linux colima 6.8.0-117-generic #117-Ubuntu SMP PREEMPT_DYNAMIC Thu May  7 17:26:37 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+lean --version: Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lake --version: Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+bwrap --version: bubblewrap 0.9.0
+user: max uid=502 (not root)
+limits: LEAN_NUM_THREADS=1; cgroup /user.slice/user-502.slice/user@502.service/app.slice/run-r2694a619d111423691f2b85cd26f5b82.scope memory.max=8589934592 memory.swap.max=0 (systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0)
+sandbox: Ubuntu 24.04 restricts unprivileged user namespaces; /etc/apparmor.d/bwrap grants userns to /usr/bin/bwrap only
+
+$ cat /etc/apparmor.d/bwrap
+abi <abi/4.0>,
+include <tunables/global>
+
+profile bwrap /usr/bin/bwrap flags=(unconfined) {
+  userns,
+
+  include if exists <local/bwrap>
+}
+rc=0
+
+$ sha256sum Challenge.lean HardSpheresCylinder.lean lakefile.toml lean-toolchain comparator.json
+cc71ebc4eaf5f3667eb8c416dc2f0c90cae2064a6d11ecd8c1717348410e040a  Challenge.lean
+4068ad0b12cca8821d3e6719cd0f90df746c1964287309dc54cab68364c3b78c  HardSpheresCylinder.lean
+f5235e9369df8bccc650ff44232ab82e0d03bae204a079e0c7c3f61b75de6579  lakefile.toml
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+38aba7830d82045f09d96fd5cfc99e431a9ccbf06f29e07e4e2d2d5cd83ed052  comparator.json
+rc=0
+
+$ lake build Challenge
+⚠ [2/3] Built Challenge (125ms)
+warning: Challenge.lean:10:8: declaration uses `sorry`
+warning: Challenge.lean:18:8: declaration uses `sorry`
+warning: Challenge.lean:56:8: declaration uses `sorry`
+warning: Challenge.lean:65:8: declaration uses `sorry`
+warning: Challenge.lean:75:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+rc=0
+
+$ cat lake-manifest.json
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "hard_spheres_cylinder",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
+rc=0
+
+$ lake comparator --config=comparator.json
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Replayed Challenge
+warning: Challenge.lean:10:8: declaration uses `sorry`
+warning: Challenge.lean:18:8: declaration uses `sorry`
+warning: Challenge.lean:56:8: declaration uses `sorry`
+warning: Challenge.lean:65:8: declaration uses `sorry`
+warning: Challenge.lean:75:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HardSpheresCylinder.jung_three_points_sq_sum, HardSpheresCylinder.three_spheres_z_gap_sq, HardSpheresCylinder.d_sq_zero, HardSpheresCylinder.homotopy_eq_two_id, HardSpheresCylinder.jacobsthal_closed_form, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building HardSpheresCylinder
+✔ [2/3] Built HardSpheresCylinder (320ms)
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HardSpheresCylinder.jung_three_points_sq_sum, HardSpheresCylinder.three_spheres_z_gap_sq, HardSpheresCylinder.d_sq_zero, HardSpheresCylinder.homotopy_eq_two_id, HardSpheresCylinder.jacobsthal_closed_form, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from HardSpheresCylinder
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+rc=0
+
+$ lean --trust=0 -DwarningAsError=true HardSpheresCylinder.lean
+rc=0
+
+$ cat /home/max.guest/topo-logs/hard-spheres-cylinder.axioms.lean
+import HardSpheresCylinder
+#print axioms HardSpheresCylinder.jung_three_points_sq_sum
+#print axioms HardSpheresCylinder.three_spheres_z_gap_sq
+#print axioms HardSpheresCylinder.d_sq_zero
+#print axioms HardSpheresCylinder.homotopy_eq_two_id
+#print axioms HardSpheresCylinder.jacobsthal_closed_form
+rc=0
+
+$ lake build HardSpheresCylinder
+Build completed successfully (3 jobs).
+rc=0
+
+$ lake env lean /home/max.guest/topo-logs/hard-spheres-cylinder.axioms.lean
+'HardSpheresCylinder.jung_three_points_sq_sum' depends on axioms: [propext, Quot.sound]
+'HardSpheresCylinder.three_spheres_z_gap_sq' depends on axioms: [propext, Quot.sound]
+'HardSpheresCylinder.d_sq_zero' depends on axioms: [propext, Quot.sound]
+'HardSpheresCylinder.homotopy_eq_two_id' depends on axioms: [propext, Quot.sound]
+'HardSpheresCylinder.jacobsthal_closed_form' depends on axioms: [propext, Quot.sound]
+rc=0
+
+## must-fail control: Challenge copy outside the folder (/home/max.guest/r2/control/hard-spheres-cylinder), one statement changed
+
+$ diff -u /home/max.guest/r2/runs/hard-spheres-cylinder/Challenge.lean Challenge.lean
+--- /home/max.guest/r2/runs/hard-spheres-cylinder/Challenge.lean	2026-12-14 01:08:05.165050546 -0500
++++ Challenge.lean	2026-12-14 01:08:24.114120795 -0500
+@@ -74,7 +74,7 @@
+ 
+ theorem jacobsthal_closed_form :
+     ∀ k : Nat,
+-      3 * jacobsthal (2 * k) = 2 ^ (2 * k + 1) + 1 ∧
++      3 * jacobsthal (3 * k) = 2 ^ (2 * k + 1) + 1 ∧
+       3 * jacobsthal (2 * k + 1) + 1 = 2 ^ (2 * k + 2) := by
+   sorry
+ 
+rc=1
+
+$ lake build Challenge
+⚠ [2/3] Built Challenge (127ms)
+warning: Challenge.lean:10:8: declaration uses `sorry`
+warning: Challenge.lean:18:8: declaration uses `sorry`
+warning: Challenge.lean:56:8: declaration uses `sorry`
+warning: Challenge.lean:65:8: declaration uses `sorry`
+warning: Challenge.lean:75:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+rc=0
+
+$ lake comparator --config=comparator.json
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Replayed Challenge
+warning: Challenge.lean:10:8: declaration uses `sorry`
+warning: Challenge.lean:18:8: declaration uses `sorry`
+warning: Challenge.lean:56:8: declaration uses `sorry`
+warning: Challenge.lean:65:8: declaration uses `sorry`
+warning: Challenge.lean:75:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HardSpheresCylinder.jung_three_points_sq_sum, HardSpheresCylinder.three_spheres_z_gap_sq, HardSpheresCylinder.d_sq_zero, HardSpheresCylinder.homotopy_eq_two_id, HardSpheresCylinder.jacobsthal_closed_form, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building HardSpheresCylinder
+✔ [2/3] Built HardSpheresCylinder (327ms)
+Build completed successfully (3 jobs).
+error: Challenge and solution theorem statement do not match: 'HardSpheresCylinder.jacobsthal_closed_form'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HardSpheresCylinder.jung_three_points_sq_sum, HardSpheresCylinder.three_spheres_z_gap_sq, HardSpheresCylinder.d_sq_zero, HardSpheresCylinder.homotopy_eq_two_id, HardSpheresCylinder.jacobsthal_closed_form, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from HardSpheresCylinder
+rc=1
+
+SUMMARY comparator_rc=0 strict_rc=0 axioms_rc=0 control_rc=1 control_rejected=yes
+end_utc: 2026-12-14T06:08:25Z

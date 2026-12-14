@@ -1,0 +1,247 @@
+\documentclass[9pt]{extarticle}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\linespread{0.98}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Conf}{Conf}
+\DeclareMathOperator{\UConf}{UConf}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\id}{id}
+
+\title{\vspace{-1.2em}Homology of Hard Spheres in a Narrow Cylinder, $2 \le D < 1 + 2/\sqrt{3}$}
+\author{Max Guillabert, CRX\thanks{Found and checked with AI tools.}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+Let $\Conf_n^{\mathrm{cyl}}(D)$ and $\UConf_n^{\mathrm{cyl}}(D)$ denote the ordered and unordered configuration spaces of $n$ unit-diameter hard spheres in an infinite three-dimensional cylinder $C(D) = \mathbb{R} \times B^2(D/2)$ of diameter~$D$. We determine the exact homology of both spaces for every $n \ge 0$ throughout the solid regime $1 \le D < 2$ and the passing regime $2 \le D < 1 + 2/\sqrt{3}$. In the solid regime, $\Conf_n^{\mathrm{cyl}}(D) \simeq S_n$ ($n!$ contractible components) and $\UConf_n^{\mathrm{cyl}}(D)$ is contractible. Throughout $2 \le D < 1 + 2/\sqrt{3}$, $\Conf_n^{\mathrm{cyl}}(D)$ is torsion-free with EGF $G(x,t)/(1 - \frac{1}{2} t^2 x^2 G(x,t))$ in terms of the Bj\"orner--Welker no-$3$-equal series $G(x,t)$, while $\UConf_n^{\mathrm{cyl}}(D)$ is modeled integrally by the weight-$n$ part of $(T(1, a, b), \partial(b) = 2a)$. An explicit contracting homotopy satisfying $\partial h + h\partial = 2\,\id$ on all words $w \neq 1^n$ shows that for every $n \ge 0$, $\UConf_n^{\mathrm{cyl}}(D)$ is acyclic over $\mathbb{Q}$ and every odd prime field $\mathbb{F}_p$, has pure $2$-torsion reduced integral homology $H_j(\UConf_n^{\mathrm{cyl}}(D); \mathbb{Z}) \cong (\mathbb{Z}/2)^{r_{n,j}}$ ($j \ge 1$) with generating function $\frac{x^2 t}{(1-x)(1-x-x^2 t - x^2 t^2)}$, and has $\mathbb{F}_2$-Poincar\'e series $(1 - x - x^2 t - x^2 t^2)^{-1}$ with total $\mathbb{F}_2$-Betti number $(2^{n+1}+(-1)^n)/3$. The same results hold in finite cylinders of length at least~$n$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+The topology of configuration spaces of hard spheres and hard disks in confined domains sits between configuration-space topology and hard-sphere statistical mechanics~\cite{BBK14,AKM21,EGM21,AM24,DK26}. In two dimensions, Alpert--Kahle--MacPherson~\cite{AKM21} and Alpert--Manin~\cite{AM24} constructed cellular models for $n$ unit disks in an infinite strip $\mathbb{R} \times [0, w]$. In~\cite[\S Open questions, item~1]{AM24}, Alpert and Manin ask what their methods say for configuration spaces of $n$ points in a locally trivial bundle $E \to B$ with at most $w$ points per fiber, predicting strip-like non-commutativity when $B$ is $1$-dimensional. In three dimensions, Ericok--Ganesan--Mason~\cite{EGM21} studied hard-sphere configuration spaces in the $3$-torus numerically via Morse theory. Here we treat the cylindrical bundle $C(D) = \mathbb{R} \times B^2(D/2)$ with base $B = \mathbb{R}$, disk fiber $B^2(D/2)$, and $w = 2$: sphere centers $(p_i, z_i) \in B^2(R) \times \mathbb{R}$ ($R = (D-1)/2$) satisfy $\|p_i - p_j\|^2 + (z_i - z_j)^2 \ge 1$ for all $i \neq j$. Unlike the $2$D strip at $w = 2$ (which has large rational unordered homology~\cite{AM24}), the $3$D cylinder is rationally acyclic for every $n$.
+
+The geometric threshold $D = 1 + 2/\sqrt{3} \approx 2.1547$, below which no three unit spheres can share the same cross-sectional plane, is classical in cylindrical sphere-packing geometry~\cite{FSZS15,DK26}. In this note we compute the complete ordered and unordered homology of $\Conf_n^{\mathrm{cyl}}(D)$ and $\UConf_n^{\mathrm{cyl}}(D)$ for every $n \ge 0$ across both regimes below $1 + 2/\sqrt{3}$. Corollary~\ref{cor:finite} extends both results to finite cylinders of length $\ell \ge n$ and to the half-infinite cylinder. This note does not treat the regime $D \ge 1 + 2/\sqrt{3}$, where three spheres can share a cross-section, or cylinders with other cross-sections.
+
+\begin{proposition}[Solid regime $1 \le D < 2$]\label{prop:solid}
+For every $1 \le D < 2$ ($0 \le R < \frac{1}{2}$) and every $n \ge 1$, $\Conf_n^{\mathrm{cyl}}(D)$ is homotopy equivalent to the discrete set $S_n$ ($n!$ contractible components), and $\UConf_n^{\mathrm{cyl}}(D)$ is contractible.
+\end{proposition}
+
+\begin{theorem}[Passing regime $2 \le D < 1 + 2/\sqrt{3}$]\label{thm:main}
+For every $D \in [2, 1 + 2/\sqrt{3})$ (equivalently $R \in [\frac{1}{2}, \frac{1}{\sqrt{3}})$) and every $n \ge 0$:
+\begin{enumerate}
+  \item \emph{(Ordered configuration space, torsion-free.)} The integral homology $H_*(\Conf_n^{\mathrm{cyl}}(D); \mathbb{Z})$ is torsion-free, with exact exponential generating function
+  \[
+    \sum_{n \ge 0} \sum_{j \ge 0} \beta_j\!\big(\Conf_n^{\mathrm{cyl}}(D)\big)\, t^j \frac{x^n}{n!}
+    \;=\; \frac{G(x, t)}{1 - \tfrac{1}{2} t^2 x^2\, G(x, t)},
+  \]
+  where $G(x, t) = \sum_{m \ge 0} P_t(\mathbb{R}^m \setminus \Delta_3)\frac{x^m}{m!}$ is the Bj\"orner--Welker exponential generating function of no-$3$-equal spaces~\cite{BW95}.
+  \item \emph{(Unordered cellular chain model.)} The integral cellular chain complex of $\UConf_n^{\mathrm{cyl}}(D)$ is quasi-isomorphic to the weight-$n$ graded piece of the free differential graded tensor algebra
+  \[
+    \mathcal{A}_{\mathrm{cyl}} \;=\; \big(T(1, a, b),\;\; \partial(1) = 0,\; \partial(a) = 0,\; \partial(b) = 2a\big),
+  \]
+  where $\wt(1) = 1$, $\wt(a) = \wt(b) = 2$, homological degrees are $|1| = 0$, $|a| = 1$, $|b| = 2$, and $\partial$ satisfies the graded Leibniz rule.
+  \item \emph{(Rational and odd-prime acyclicity.)} Over any field $\mathbb{F}$ of characteristic $\neq 2$ ($\mathbb{Q}$ and odd primes~$\mathbb{F}_p$), $\widetilde{H}_*(\UConf_n^{\mathrm{cyl}}(D); \mathbb{F}) = 0$.
+  \item \emph{(Pure $2$-torsion and Jacobsthal $\mathbb{F}_2$-growth.)} Over $\mathbb{F}_2$,
+  \[
+    \sum_{n, j \ge 0} \beta_j\!\big(\UConf_n^{\mathrm{cyl}}(D); \mathbb{F}_2\big)\, x^n t^j
+    \;=\; \frac{1}{1 - x - x^2 t - x^2 t^2},
+    \qquad
+    \beta_{\mathrm{tot}}\!\big(\UConf_n^{\mathrm{cyl}}(D); \mathbb{F}_2\big)
+    \;=\; \frac{2^{n+1} + (-1)^n}{3}.
+  \]
+  Integrally, for every $j \ge 1$, $H_j(\UConf_n^{\mathrm{cyl}}(D); \mathbb{Z}) \cong (\mathbb{Z}/2)^{r_{n,j}}$ (pure $2$-torsion, zero free part, zero higher $2^k$-torsion), with exact torsion-rank generating function
+  \[
+    \sum_{n \ge 0} \sum_{j \ge 1} r_{n,j}\, x^n t^j
+    \;=\; \frac{x^2 t}{(1 - x)(1 - x - x^2 t - x^2 t^2)}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Proof overview.}
+The proof combines three steps. First, a planar quadratic identity gives a uniform vertical gap $\max_{i<j}|z_i - z_j| \ge \sqrt{1 - 3R^2} > 0$ for every triple of spheres when $R < 1/\sqrt{3}$, forcing an $S_n$-equivariant open cover of $\Conf_n^{\mathrm{cyl}}(D)$ indexed by ordered partitions into blocks of sizes $1$ and $2$. Second, every cover piece is homotopy equivalent to a product of $2$-spheres $(S^2)^{r(\sigma)}$ (including the boundary $D = 2$, where $\Conf_2^{\mathrm{cyl}}(2) \simeq \Sigma S^1 \cong S^2$), producing an $S_n$-equivariant CW model whose free quotient has chain complex $\mathcal{A}_{\mathrm{cyl}}$. Third, a direct contracting homotopy $h$ on $\mathcal{A}_{\mathrm{cyl}}$ satisfies $\partial h + h\partial = 2\,\id$ on every basis word other than $1^n$, pinning down the integral, rational, and mod-$p$ homology for all $n$.
+
+\paragraph{Novelty check and credits.}
+Novelty check (2026-12-13 14:38~ET): a targeted search of arXiv TeX sources, OpenAlex forward citations of~\cite{AKM21} (24 works) and~\cite{AM24} (23 works), Semantic Scholar and web search found no prior theorem computing the exact ordered and unordered homology, rational/odd-prime acyclicity, pure $2$-torsion, or Jacobsthal $\mathbb{F}_2$-Betti growth of $n$ hard spheres in a narrow 3D cylinder for $2 \le D < 1 + 2/\sqrt{3}$ and all~$n$. We credit Alpert--Manin~\cite{AM24} (Open Question~1) for posing the $1$-dimensional-base bundle problem, Baryshnikov--Bubenik--Kahle~\cite{BBK14}, Alpert--Kahle--MacPherson~\cite{AKM21}, and Ericok--Ganesan--Mason~\cite{EGM21} (3-torus hard spheres) for the surrounding topological framework, Bj\"orner--Welker~\cite{BW95} for the no-$3$-equal series, and Fu--Steinhardt--Zhao--Socolar--Charbonneau~\cite{FSZS15} and Davis--Klotz~\cite{DK26} for the cylindrical packing threshold $1 + 2/\sqrt{3}$. This note was found and checked with AI tools.
+
+\section{Hand-Checkable Small Cases ($n = 2, 3, 4$)}
+
+Before giving the general proof, we check the unordered chain complex $\mathcal{A}_{\mathrm{cyl}}$ directly at $n = 2, 3, 4$ and compare against Theorem~\ref{thm:main}(4).
+
+\begin{itemize}
+  \item \textbf{$n = 2$ ($\UConf_2^{\mathrm{cyl}}(D) \simeq \mathbb{R}P^2$).} The weight-$2$ basis words are $11$ (deg~$0$), $a$ (deg~$1$), and $b$ (deg~$2$), with $\partial(b) = 2a$ and $\partial(a) = \partial(11) = 0$. Thus $H_*(\mathbb{Z}) = (\mathbb{Z}, \mathbb{Z}/2, 0)$ and $\beta(\mathbb{F}_2) = (1, 1, 1)$, summing to $3 = (2^3 + 1)/3$.
+  \item \textbf{$n = 3$.} The weight-$3$ words are $111$ (deg~$0$), $\{1a, a1\}$ (deg~$1$), and $\{1b, b1\}$ (deg~$2$), with $\partial(1b) = 2(1a)$ and $\partial(b1) = 2(a1)$. Hence $H_*(\mathbb{Z}) = (\mathbb{Z}, (\mathbb{Z}/2)^2, 0)$ and $\beta(\mathbb{F}_2) = (1, 2, 2)$, summing to $5 = (2^4 - 1)/3$.
+  \item \textbf{$n = 4$.} The weight-$4$ basis splits by homological degree as:
+  \[
+    C_0 = \mathbb{Z}\langle 1^4\rangle,\quad
+    C_1 = \mathbb{Z}\langle 1^2 a, 1a1, a1^2\rangle,\quad
+    C_2 = \mathbb{Z}\langle 1^2 b, 1b1, b1^2, aa\rangle,\quad
+    C_3 = \mathbb{Z}\langle ab, ba\rangle,\quad
+    C_4 = \mathbb{Z}\langle bb\rangle.
+  \]
+  Since $|a| = 1$ is odd and $|b| = 2$ is even, the graded Leibniz rule gives
+  \begin{align*}
+    \partial(1^2 b) &= 2(1^2 a), &
+    \partial(1b1) &= 2(1a1), &
+    \partial(b1^2) &= 2(a1^2), &
+    \partial(aa) &= 0,\\
+    \partial(ab) &= -2(aa), &
+    \partial(ba) &= +2(aa), &
+    \partial(bb) &= 2(ab + ba).
+  \end{align*}
+  Observe $\partial^2(bb) = 2(-2aa + 2aa) = 0$. Computing kernels modulo images by hand yields
+  \[
+    H_0 = \mathbb{Z},\qquad
+    H_1 = (\mathbb{Z}/2)^3,\qquad
+    H_2 = \mathbb{Z}/2\langle [aa]\rangle,\qquad
+    H_3 = \mathbb{Z}/2\langle [ab + ba]\rangle,\qquad
+    H_4 = 0.
+  \]
+  The torsion ranks $(r_{4,1}, r_{4,2}, r_{4,3}, r_{4,4}) = (3, 1, 1, 0)$ match the coefficient of $x^4$ in $\frac{x^2 t}{(1-x)(1-x-x^2 t - x^2 t^2)}$ and satisfy the Universal Coefficient relation $\beta_j(\mathbb{F}_2) = r_{4,j} + r_{4,j-1}$ against $\beta(\mathbb{F}_2) = (1, 3, 4, 2, 1)$ (total $11 = (2^5 + 1)/3$). For the ordered space, Theorem~\ref{thm:main}(1) gives $\beta(n=2) = (1, 0, 1)$, $\beta(n=3) = (1, 1, 6)$, $\beta(n=4) = (1, 7, 24, 0, 6)$, and $\beta(n=5) = (1, 31, 80, 20, 90)$.
+\end{itemize}
+
+\section{Proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:solid}]
+Since $\diam(B^2(R)) = 2R < 1$, no two sphere centers can satisfy $z_i = z_j$ (as $\|p_i - p_j\| \le 2R < 1$). The strict vertical ordering $z_{\pi(1)} < z_{\pi(2)} < \dots < z_{\pi(n)}$ is therefore locally constant, partitioning $\Conf_n^{\mathrm{cyl}}(D)$ into $n!$ clopen components $C_\pi$ indexed by $\pi \in S_n$. On each $C_\pi$, the straight-line homotopy $H_t((p_i, z_i)) = (p_i, z_i + t \cdot \pi^{-1}(i))$ ($t \in [0, 1]$) preserves $C_\pi$ and increases every pairwise separation $z_{\pi(b)} - z_{\pi(a)}$ ($a < b$) to $> 1$, giving a homotopy equivalence onto the open convex set $\{z_{\pi(a+1)} - z_{\pi(a)} > 1\} \cong \mathbb{R} \times (1, \infty)^{n-1} \times B^2(R)^n$, which is contractible. The $S_n$-action permutes the $n!$ components freely and transitively, so $\UConf_n^{\mathrm{cyl}}(D) \cong C_{\id}$ is contractible.
+\end{proof}
+
+We now isolate the geometric obstruction that prevents three spheres from passing simultaneously below $D = 1 + 2/\sqrt{3}$.
+
+\begin{lemma}[$3$-sphere vertical separation gap]\label{lem:gap}
+For every $R < \frac{1}{\sqrt{3}}$ (equivalently $D < 1 + \frac{2}{\sqrt{3}}$) and every triple of unit-diameter hard spheres $(p_1, z_1), (p_2, z_2), (p_3, z_3)$ in $C(D)$,
+\[
+  \max_{1 \le i < j \le 3} |z_i - z_j| \;\ge\; \sqrt{1 - 3R^2} \;>\; 0.
+\]
+\end{lemma}
+
+\begin{proof}
+For any three vectors $p_1, p_2, p_3 \in \mathbb{R}^2$, expanding the squared norms gives the exact identity
+\[
+  \|p_1 - p_2\|^2 + \|p_2 - p_3\|^2 + \|p_3 - p_1\|^2 + \|p_1 + p_2 + p_3\|^2
+  \;=\; 3\big(\|p_1\|^2 + \|p_2\|^2 + \|p_3\|^2\big) \;\le\; 9R^2.
+\]
+Dropping $\|p_1 + p_2 + p_3\|^2 \ge 0$ gives $\min_{i<j}\|p_i - p_j\|^2 \le 3R^2$. For a minimizing pair $(i, j)$, the hard-sphere condition yields $(z_i - z_j)^2 \ge 1 - \|p_i - p_j\|^2 \ge 1 - 3R^2 > 0$.
+\end{proof}
+
+Next we turn Lemma~\ref{lem:gap} into an $S_n$-equivariant cellular model of $\Conf_n^{\mathrm{cyl}}(D)$ valid throughout $2 \le D < 1 + 2/\sqrt{3}$, including the boundary $D = 2$.
+
+\begin{theorem}[$S_n$-equivariant cellular model]\label{thm:model}
+For every $n \ge 1$ and every $D \in [2, 1 + 2/\sqrt{3})$:
+\begin{enumerate}
+  \item Let $\epsilon = \frac{1}{2}\sqrt{1 - 3R^2} > 0$, and let $\mathcal{P}_n$ be the poset of ordered partitions $\sigma = (B_1 \mid \cdots \mid B_m)$ of $\{1, \dots, n\}$ into blocks of sizes $1$ and $2$, ordered by refinement. The open sets
+  \[
+    U_\sigma \;=\; \Big\{x \in \Conf_n^{\mathrm{cyl}}(D) : \forall a < b,\; \forall i \in B_a,\; \forall j \in B_b,\; z_j - z_i > \tfrac{\epsilon}{2}\Big\}
+  \]
+  cover $\Conf_n^{\mathrm{cyl}}(D)$ and satisfy $U_\sigma \cap U_\tau = U_{\sigma \wedge \tau}$ whenever the intersection is nonempty.
+  \item Each $U_\sigma$ is homotopy equivalent to $(S^2)^{r(\sigma)}$, where $r(\sigma)$ is the number of size-$2$ blocks of~$\sigma$, equivariantly with respect to the block-stabilizer action (each transposition swapping a size-$2$ block acts antipodally on its $S^2$ factor).
+  \item Equipping each size-$2$ block $\{i, j\}$ ($i < j$) with the free antipodal $S_2$-equivariant CW $2$-sphere $S^2 = \{N = (i \mid j),\; S = (j \mid i),\; I_+,\; I_-,\; E_+,\; E_-\}$ with $\partial I_\pm = S - N$, $\partial E_+ = I_+ - I_-$, $\partial E_- = I_- - I_+$, and $(i\,j)$ sending $N \leftrightarrow S$, $I_+ \mapsto -I_-$, $E_+ \mapsto -E_-$, the $S_n$-equivariant diagram $\{U_\sigma\}_{\sigma \in \mathcal{P}_n}$ compares naturally with the product CW complex $\mathcal{C}_3^{\mathrm{eq}}(n)$, yielding an $S_n$-equivariant homotopy equivalence $\Conf_n^{\mathrm{cyl}}(D) \simeq_{S_n} \mathcal{C}_3^{\mathrm{eq}}(n)$.
+  \item Its free quotient $\mathcal{U}_3(n) = \mathcal{C}_3^{\mathrm{eq}}(n)/S_n \simeq \UConf_n^{\mathrm{cyl}}(D)$ has integral cellular chain complex isomorphic to the weight-$n$ graded piece of $\mathcal{A}_{\mathrm{cyl}} = (T(1, a, b),\, \partial(1) = 0,\, \partial(a) = 0,\, \partial(b) = 2a)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Given any $x \in \Conf_n^{\mathrm{cyl}}(D)$, sort the heights $z_{\pi(1)} \le \dots \le z_{\pi(n)}$. By Lemma~\ref{lem:gap}, for every consecutive triple $z_{\pi(r)} \le z_{\pi(r+1)} \le z_{\pi(r+2)}$ we have $z_{\pi(r+2)} - z_{\pi(r)} \ge 2\epsilon$, so at least one of the two consecutive gaps exceeds~$\epsilon/2$. Cutting the sorted list at every gap $> \epsilon/2$ produces an ordered partition $\sigma \in \mathcal{P}_n$ with blocks of size $1$ or $2$ and $x \in U_\sigma$. Closure under nonempty intersections follows from the definition of~$U_\sigma$.
+
+(2) Let $W_\sigma \subset U_\sigma$ be the open subset defined by $z_j - z_i > 1$ for all $i \in B_a$, $j \in B_b$ with $a < b$. In $W_\sigma$, spheres in distinct blocks have vertical separation $> 1$, so their hard-sphere constraints are automatically satisfied and $W_\sigma$ splits (up to the contractible inter-block gap coordinates) as $\prod_{a=1}^m \Conf_{|B_a|}^{\mathrm{cyl}}(D)$. A size-$1$ block has $\Conf_1^{\mathrm{cyl}}(D) = B^2(R) \times \mathbb{R} \simeq \mathrm{pt}$. For a size-$2$ block:
+\begin{itemize}
+  \item If $D > 2$ ($2R > 1$), write $v = p_1 + p_2$ and $u = p_1 - p_2$. Linearly retracting the midpoint coordinate $v$ to $0$ (and $\frac{1}{2}(z_1 + z_2)$ to $0$) preserves $\|u\|^2 + (\Delta z)^2 \ge 1$ and maps into $\{(u, \Delta z) \in B^2(2R) \times \mathbb{R} : \|u\|^2 + (\Delta z)^2 \ge 1\}$, which deformation-retracts radially onto $S^2$ with the swap $(1, 2) \mapsto (2, 1)$ acting antipodally.
+  \item At the boundary $D = 2$ ($R = \frac{1}{2}$), the slice $\Delta z = 0$ forces $\|p_1 - p_2\| \ge 1$ inside $B^2(\frac{1}{2})$, which holds if and only if $p_1 = -p_2 \in \partial B^2(\frac{1}{2})$ (a circle $S^1$ of antipodal boundary pairs). The two half-spaces $\{\Delta z > 0\}$ and $\{\Delta z < 0\}$ are each contractible (increase $|\Delta z|$ to $\ge 1$, then contract $p_1, p_2 \to 0$) and meet symmetrically along their common equator $S^1 = \{\Delta z = 0\}$. Hence $\Conf_2^{\mathrm{cyl}}(2) \simeq \Sigma S^1 \cong S^2$ with the swap acting antipodally, giving $\UConf_2^{\mathrm{cyl}}(2) \simeq \mathbb{R}P^2$.
+\end{itemize}
+Thus $W_\sigma \simeq (S^2)^{r(\sigma)}$ for all $D \in [2, 1 + 2/\sqrt{3})$. The inclusion $\iota : W_\sigma \hookrightarrow U_\sigma$ is a homotopy equivalence with homotopy inverse $f : U_\sigma \to W_\sigma$ given by $f((p_i, z_i)) = (p_i, z_i + a)$ for $i \in B_a$: the finite-time straight-line homotopy $H_t((p_i, z_i)) = (p_i, z_i + t \cdot a)$ ($t \in [0, 1]$) preserves intra-block differences $z_i - z_j$ identically and strictly increases every inter-block separation $z_j - z_i$ ($a < b$), so $H_t$ stays inside $U_\sigma$ (and inside $W_\sigma$ when starting in $W_\sigma$), yielding $\iota \circ f \simeq \id_{U_\sigma}$ and $f \circ \iota \simeq \id_{W_\sigma}$.
+
+(3)--(4) For the natural comparison of cover diagrams, define the $S_n$-equivariant map $\Psi = (\psi_{ij})_{i<j} : \Conf_n^{\mathrm{cyl}}(D) \to \prod_{i<j} S^2$ by $\psi_{ij}(x) = (p_i - p_j, z_i - z_j)/\|(p_i - p_j, z_i - z_j)\|$ (well-defined since every pairwise distance is $\ge 1$). For each $\sigma \in \mathcal{P}_n$, let $K'_\sigma \subset \prod_{i<j} S^2$ be the product subspace in which each intra-block pair ranges over $S^2$ and each cross-block pair $(i \in B_a, j \in B_b, a < b)$ lies in the closed polar cap with last coordinate $\le -1/\sqrt{1 + 4R^2}$ (or $\ge 1/\sqrt{1 + 4R^2}$ for $j < i$). On $W_\sigma$, every cross-block pair has $|z_j - z_i| > 1$ and $\|p_i - p_j\| \le 2R$, so $\Psi(W_\sigma) \subset K'_\sigma$, and $\Psi|_{W_\sigma} : W_\sigma \to K'_\sigma$ is an objectwise homotopy equivalence (strictly natural in $\sigma \in \mathcal{P}_n$). Because $\{U_\sigma\}$ is an open cover closed under nonempty finite intersections, $\Conf_n^{\mathrm{cyl}}(D) \simeq \operatorname{hocolim}_{\sigma \in \mathcal{P}_n} U_\sigma$~\cite{DI04}; combining the natural equivalences $W_\sigma \hookrightarrow U_\sigma$ and $\Psi|_{W_\sigma} : W_\sigma \to K'_\sigma$ and equivariantly collapsing each contractible polar cap to its pole yields an $S_n$-equivariant homotopy equivalence $\Conf_n^{\mathrm{cyl}}(D) \simeq_{S_n} \mathcal{C}_3^{\mathrm{eq}}(n)$. Quotienting by the free $S_n$-action identifies each single-sphere block with $1$ (weight~$1$, degree~$0$) and each antipodal $S^2/S_2 = \mathbb{R}P^2$ block with $\{11, a, b\}$ of weight~$2$ and degrees $0, 1, 2$ with $\partial(11) = 0$, $\partial(a) = 0$ ($N$ and $S$ identify to $11$), and $\partial(b) = 2a$ ($I_+$ and $-I_-$ identify to $a$, and $\partial E_+ = I_+ - I_- \mapsto 2a$). Concatenation of blocks gives the weight-$n$ piece of $\mathcal{A}_{\mathrm{cyl}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+(1) For the ordered complex, replace the $S_2$-equivariant $6$-cell $S^2$ on each size-$2$ block by the minimal $4$-cell CW structure $S^2 = \{N, S, I, E\}$ with $\partial I = S - N$ and $\partial E = 0$. Because $\partial E = 0$, the chain complex splits as a direct sum over placements of $q$ unordered degree-$2$ blocks $E$ (each of weight~$2$, choosing $2$ labels in $\binom{2}{2} = 1$ unordered way, i.e.\ factor $\frac{1}{2} t^2 x^2$ in the EGF). Between consecutive $E$-blocks sit arbitrary chains of $1$-blocks and $I$-blocks, whose subcomplex is precisely the standard cellular model of the no-$3$-equal space $\mathbb{R}^m \setminus \Delta_3$ (which is torsion-free by Bj\"orner--Welker~\cite{BW95}). Summing over $q \ge 0$ yields the exact EGF $\sum_{q \ge 0} G(x,t) \big(\frac{1}{2} t^2 x^2 G(x,t)\big)^q = \frac{G(x,t)}{1 - \frac{1}{2} t^2 x^2 G(x,t)}$.
+
+(2)--(4) Part~(2) is Theorem~\ref{thm:model}(4). Define the degree-$+1$ $\mathbb{Z}$-linear map $h : C_*(\mathcal{U}_3(n); \mathbb{Z}) \to C_{*+1}(\mathcal{U}_3(n); \mathbb{Z})$ on basis words by
+\[
+  h(1^n) = 0, \qquad h(1^k a w) = 1^k b w, \qquad h(1^k b w) = 0.
+\]
+We verify $(\partial h + h \partial)(u) = 2u$ for every basis word $u \neq 1^n$:
+\begin{itemize}
+  \item If $u = 1^k a w$, then $h(u) = 1^k b w$, so $\partial h(u) = 2(1^k a w) + 1^k b\,\partial w$ (since $|1^k| = 0$ and $|b| = 2$ are even), while $\partial(u) = -1^k a\,\partial w$ (since $|a| = 1$ is odd), so $h(\partial u) = -1^k b\,\partial w$. Adding gives $(\partial h + h\partial)(u) = 2u$.
+  \item If $u = 1^k b w$, then $h(u) = 0$, while $\partial(u) = 2(1^k a w) + 1^k b\,\partial w$, so $h(\partial u) = 2(1^k b w) + 0 = 2u$.
+\end{itemize}
+Thus multiplication by $2$ is null-homotopic on the reduced chain complex $\widetilde{C}_*(\mathcal{U}_3(n); \mathbb{Z})$. Over any field $\mathbb{F}$ of characteristic $\neq 2$, $2$ is invertible, so $\widetilde{H}_*(\UConf_n^{\mathrm{cyl}}(D); \mathbb{F}) = 0$. Over $\mathbb{Z}$, $2 \cdot \widetilde{H}_j(\UConf_n^{\mathrm{cyl}}(D); \mathbb{Z}) = 0$ for every $j \ge 1$, so every reduced integral homology group is a finite-dimensional $\mathbb{F}_2$-vector space $(\mathbb{Z}/2)^{r_{n,j}}$ (pure $2$-torsion, zero free part, zero higher $2^k$-torsion). Over $\mathbb{F}_2$, $\partial \equiv 0 \pmod 2$, so $\beta_j(\UConf_n^{\mathrm{cyl}}(D); \mathbb{F}_2)$ equals the number of $\{1, a, b\}$-words of weight~$n$ and degree~$j$, giving generating function $(1 - x - x^2 t - x^2 t^2)^{-1}$. Setting $t = 1$ gives $(1 - x - 2x^2)^{-1} = \sum_{n \ge 0} \frac{2^{n+1} + (-1)^n}{3} x^n$. Finally, by the Universal Coefficient Theorem for pure $2$-torsion, $\beta_j(\mathbb{F}_2) = r_{n,j} + r_{n,j-1}$ for $j \ge 1$ (with $r_{n,0} = 0$ and $\beta_0 = 1$), so $(1 + t)\sum_{n \ge 0, j \ge 1} r_{n,j} x^n t^j = \frac{1}{1 - x - x^2 t - x^2 t^2} - \frac{1}{1 - x} = \frac{x^2 t (1 + t)}{(1 - x)(1 - x - x^2 t - x^2 t^2)}$; dividing by $1 + t$ gives the torsion-rank generating function.
+\end{proof}
+
+\begin{corollary}[Finite and half-infinite cylinders]\label{cor:finite}
+Let $1 \le D < 1 + 2/\sqrt{3}$ and $n \ge 1$. In the finite cylinder $[0, \ell] \times B^2(D/2)$ with flat ends and $\ell \ge n$, and in the half-infinite cylinder $[0, \infty) \times B^2(D/2)$, the ordered configuration space of $n$ unit-diameter hard spheres is $S_n$-equivariantly homotopy equivalent to $\Conf_n^{\mathrm{cyl}}(D)$. Hence Proposition~\ref{prop:solid} and Theorem~\ref{thm:main} hold verbatim in these containers.
+\end{corollary}
+
+\begin{proof}
+A sphere lies in the container if and only if its centre $(z, p)$ has $z \in [\frac12, \ell - \frac12]$ and $\|p\| \le R$. After a translation, the axial coordinates lie in $[0, L]$ with $L = \ell - 1 \ge n - 1$ ($L = \infty$ for the half-infinite cylinder). Let $X_L \subset Y = \Conf_n^{\mathrm{cyl}}(D)$ be the subspace with every axial coordinate in $[0, L]$. For axial coordinates $z \in \mathbb{R}^n$ with order statistics $z_{(1)} \le \dots \le z_{(n)}$ and gaps $g_i = z_{(i+1)} - z_{(i)}$, put $F_z(s) = \sum_{i < n} \min(1, 1/g_i)\, \min(\max(s - z_{(i)}, 0), g_i)$ (a term with $g_i = 0$ is $0$) and $y_j = z_{\min} + F_z(z_j)$. Each term is at most $\min(g_i, 1)$, so $z \mapsto y$ is continuous and $S_n$-equivariant. If $z_k \le z_j$, then $y_j - y_k$ is the sum of $\min(g_i, 1)$ over the gaps between them: either $y_j - y_k = z_j - z_k$, or some gap exceeds $1$ and $y_j - y_k \ge 1$. Also $z_{\min} \le y_j \le z_j$ and $y_{\max} - z_{\min} \le n - 1$.
+
+The homotopy $H_\tau = (1 - \tau)z + \tau y$ on axial coordinates, with cross-section coordinates fixed, leaves each pair distance unchanged or gives the pair an axial separation of at least $1$. So $H_\tau$ preserves $Y$, and it preserves $X_L$ because $H_\tau(z)_j \in [z_{\min}, z_j]$. The translation $T_\tau$ of $y$ by $-\tau z_{\min}$ preserves both spaces. The map $r(z) = y - z_{\min}$ has axial coordinates in $[0, n - 1] \subset [0, L]$, so $r : Y \to X_L$, and $H$ followed by $T$ gives $i \circ r \simeq \id$ and $r \circ i \simeq \id$. Every map and homotopy is $S_n$-equivariant, so the equivalence descends to the unordered spaces.
+\end{proof}
+
+\section{Scope of Lean~4 Verification and Paper Proof}
+
+The accompanying Lean~4 file \texttt{HardSpheresCylinder.lean} (Lean~4.35, \texttt{Init} only, zero \texttt{sorry}, axioms \texttt{\{propext, Quot.sound\}} only) formalizes four algebraic results: (i)~the planar quadratic identity (\texttt{jung\_three\_points\_sq\_sum}) and $3$-sphere vertical gap (\texttt{three\_spheres\_z\_gap\_sq}) over~\texttt{Int}; (ii)~$\partial^2 = 0$ on formal words of $T(1, a, b)$ (\texttt{d\_sq\_zero}); (iii)~the contracting homotopy $(\partial h + h\partial)(f)(u) = 2 f(u)$ for every word $u \neq 1^n$ (\texttt{homotopy\_eq\_two\_id}); and (iv)~the Jacobsthal closed form $3 J(n) = 2^{n+1} + (-1)^n$ for all $n \ge 0$ (\texttt{jacobsthal\_closed\_form}). The script \texttt{verify.py} checks $\mathcal{C}_3^{\mathrm{eq}}(n)$ for $n = 2, 3, 4$ and $\mathcal{U}_3(n)$ for $n = 1, \dots, 8$. Proved on paper only (not in Lean): the real-valued scaling of Lemma~\ref{lem:gap}, the solid-regime contraction (Proposition~\ref{prop:solid}), the cellular homotopy equivalences $\Conf_n^{\mathrm{cyl}}(D) \simeq_{S_n} \mathcal{C}_3^{\mathrm{eq}}(n)$ and $\UConf_n^{\mathrm{cyl}}(D) \simeq \mathcal{U}_3(n)$ (Theorem~\ref{thm:model}), the ordered Bj\"orner--Welker generating function, and the Universal Coefficient deduction of the torsion-rank generating function.
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{1pt}
+
+\bibitem{AKM21}
+H.~Alpert, M.~Kahle, and R.~MacPherson,
+\emph{Configuration spaces of disks in an infinite strip},
+J.~Appl.\ Comput.\ Topol.\ \textbf{5} (2021), 357--390, \texttt{arXiv:1908.04241}.
+
+\bibitem{AM24}
+H.~Alpert and F.~Manin,
+\emph{Configuration spaces of disks in a strip, twisted algebras, persistence, and other stories},
+Geom.\ Topol.\ \textbf{28} (2024), 641--699, \texttt{arXiv:2107.04574v2}.
+
+\bibitem{BBK14}
+Y.~Baryshnikov, P.~Bubenik, and M.~Kahle,
+\emph{Min-type Morse theory for configuration spaces of hard spheres},
+Int.\ Math.\ Res.\ Not.\ IMRN (2014), no.~9, 2577--2592, \texttt{arXiv:1108.3061}.
+
+\bibitem{BW95}
+A.~Bj\"orner and V.~Welker,
+\emph{The homology of ``$k$-equal'' manifolds and related partition lattices},
+Adv.\ Math.\ \textbf{110} (1995), 277--313.
+
+\bibitem{DI04}
+D.~Dugger and D.~C.~Isaksen,
+\emph{Topological hypercovers and $\mathbb{A}^1$-realizations},
+Math.\ Z.\ \textbf{246} (2004), 667--689.
+
+\bibitem{DK26}
+L.~K.~Davis and A.~R.~Klotz,
+\emph{A solid-state theory for dense cylindrical packings of balls},
+preprint, \texttt{arXiv:2608.17850} (August 2026).
+
+\bibitem{EGM21}
+O.~B.~Ericok, K.~Ganesan, and J.~K.~Mason,
+\emph{Configuration spaces of hard spheres},
+Phys.\ Rev.\ E \textbf{104} (2021), 055304, \texttt{arXiv:2106.10315}.
+
+\bibitem{FSZS15}
+L.~Fu, W.~Steinhardt, H.~Zhao, J.~E.~S.~Socolar, and P.~Charbonneau,
+\emph{Hard sphere packings within cylinders},
+Soft Matter \textbf{12} (2016), 2505--2514, \texttt{arXiv:1511.08472}.
+
+\end{thebibliography}
+
+\end{document}

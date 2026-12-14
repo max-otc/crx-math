@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "hard_spheres_cylinder",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

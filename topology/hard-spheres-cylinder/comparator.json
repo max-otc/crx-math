@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "HardSpheresCylinder",
+  "theorem_names": [
+    "HardSpheresCylinder.jung_three_points_sq_sum",
+    "HardSpheresCylinder.three_spheres_z_gap_sq",
+    "HardSpheresCylinder.d_sq_zero",
+    "HardSpheresCylinder.homotopy_eq_two_id",
+    "HardSpheresCylinder.jacobsthal_closed_form"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,132 @@
+# comparator.log: unordered-graph-tc
+date_utc: 2026-12-14T06:08:25Z
+uname -a: Linux colima 6.8.0-117-generic #117-Ubuntu SMP PREEMPT_DYNAMIC Thu May  7 17:26:37 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+lean --version: Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lake --version: Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+bwrap --version: bubblewrap 0.9.0
+user: max uid=502 (not root)
+limits: LEAN_NUM_THREADS=1; cgroup /user.slice/user-502.slice/user@502.service/app.slice/run-r2694a619d111423691f2b85cd26f5b82.scope memory.max=8589934592 memory.swap.max=0 (systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0)
+sandbox: Ubuntu 24.04 restricts unprivileged user namespaces; /etc/apparmor.d/bwrap grants userns to /usr/bin/bwrap only
+
+$ cat /etc/apparmor.d/bwrap
+abi <abi/4.0>,
+include <tunables/global>
+
+profile bwrap /usr/bin/bwrap flags=(unconfined) {
+  userns,
+
+  include if exists <local/bwrap>
+}
+rc=0
+
+$ sha256sum Challenge.lean UnorderedGraphTC.lean lakefile.toml lean-toolchain comparator.json
+5bf2bbfbe5b1fb4ab9433909ad710b642e9a63c95c689c0a88d61ba79f8ee4c8  Challenge.lean
+9b6507ba293b17f56e48734aa931460b7bd3a030bac3f062ae5485b3343b31b7  UnorderedGraphTC.lean
+72a20b1d109eb183db6082a1fea5ef4fa6c8dc0e045145bc11e880dcb7691585  lakefile.toml
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+0f3bfbf053782972c8b736cce80ee5b78c223686793456d20ff98d93c6634f11  comparator.json
+rc=0
+
+$ lake build Challenge
+⚠ [2/3] Built Challenge (129ms)
+warning: Challenge.lean:79:8: declaration uses `sorry`
+warning: Challenge.lean:87:8: declaration uses `sorry`
+warning: Challenge.lean:96:8: declaration uses `sorry`
+warning: Challenge.lean:106:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+rc=0
+
+$ cat lake-manifest.json
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "unordered_graph_tc",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
+rc=0
+
+$ lake comparator --config=comparator.json
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Replayed Challenge
+warning: Challenge.lean:79:8: declaration uses `sorry`
+warning: Challenge.lean:87:8: declaration uses `sorry`
+warning: Challenge.lean:96:8: declaration uses `sorry`
+warning: Challenge.lean:106:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, UnorderedGraphTC.UD2_K4_collapses_1D, UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D, UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3, UnorderedGraphTC.codim1_isotropic_zd4_zero, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building UnorderedGraphTC
+✔ [2/3] Built UnorderedGraphTC (619ms)
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, UnorderedGraphTC.UD2_K4_collapses_1D, UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D, UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3, UnorderedGraphTC.codim1_isotropic_zd4_zero, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from UnorderedGraphTC
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+rc=0
+
+$ lean --trust=0 -DwarningAsError=true UnorderedGraphTC.lean
+rc=0
+
+$ cat /home/max.guest/topo-logs/unordered-graph-tc.axioms.lean
+import UnorderedGraphTC
+#print axioms UnorderedGraphTC.UD2_K4_collapses_1D
+#print axioms UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D
+#print axioms UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3
+#print axioms UnorderedGraphTC.codim1_isotropic_zd4_zero
+rc=0
+
+$ lake build UnorderedGraphTC
+Build completed successfully (3 jobs).
+rc=0
+
+$ lake env lean /home/max.guest/topo-logs/unordered-graph-tc.axioms.lean
+'UnorderedGraphTC.UD2_K4_collapses_1D' depends on axioms: [propext]
+'UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D' depends on axioms: [propext]
+'UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3' does not depend on any axioms
+'UnorderedGraphTC.codim1_isotropic_zd4_zero' depends on axioms: [propext, Quot.sound]
+rc=0
+
+## must-fail control: Challenge copy outside the folder (/home/max.guest/r2/control/unordered-graph-tc), one statement changed
+
+$ diff -u /home/max.guest/r2/runs/unordered-graph-tc/Challenge.lean Challenge.lean
+--- /home/max.guest/r2/runs/unordered-graph-tc/Challenge.lean	2026-12-14 01:08:05.166050549 -0500
++++ Challenge.lean	2026-12-14 01:08:28.667137501 -0500
+@@ -80,7 +80,7 @@
+     let v0 := ud0 4 2
+     let e1 := ud1 4 K4_edges 2
+     let q2 := ud2 4 K4_edges 2
+-    v0.length = 6 ∧ e1.length = 12 ∧ q2.length = 3 ∧
++    v0.length = 7 ∧ e1.length = 12 ∧ q2.length = 3 ∧
+     canCollapseAllSquares 5 q2 = true := by
+   sorry
+ 
+rc=1
+
+$ lake build Challenge
+⚠ [2/3] Built Challenge (139ms)
+warning: Challenge.lean:79:8: declaration uses `sorry`
+warning: Challenge.lean:87:8: declaration uses `sorry`
+warning: Challenge.lean:96:8: declaration uses `sorry`
+warning: Challenge.lean:106:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+rc=0
+
+$ lake comparator --config=comparator.json
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Replayed Challenge
+warning: Challenge.lean:79:8: declaration uses `sorry`
+warning: Challenge.lean:87:8: declaration uses `sorry`
+warning: Challenge.lean:96:8: declaration uses `sorry`
+warning: Challenge.lean:106:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, UnorderedGraphTC.UD2_K4_collapses_1D, UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D, UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3, UnorderedGraphTC.codim1_isotropic_zd4_zero, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building UnorderedGraphTC
+✔ [2/3] Built UnorderedGraphTC (538ms)
+Build completed successfully (3 jobs).
+error: Challenge and solution theorem statement do not match: 'UnorderedGraphTC.UD2_K4_collapses_1D'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, UnorderedGraphTC.UD2_K4_collapses_1D, UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D, UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3, UnorderedGraphTC.codim1_isotropic_zd4_zero, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from UnorderedGraphTC
+rc=1
+
+SUMMARY comparator_rc=0 strict_rc=0 axioms_rc=0 control_rc=1 control_rejected=yes
+end_utc: 2026-12-14T06:08:30Z

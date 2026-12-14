@@ -1,0 +1,240 @@
+\documentclass[9pt]{extarticle}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\linespread{0.98}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\TC}{TC}
+\DeclareMathOperator{\zcl}{zcl}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\UD}{UD}
+\DeclareMathOperator{\Conf}{Conf}
+
+\title{\vspace{-1.2em}Topological Complexity of Three Unordered Points on a Banana Graph:\\ $\TC(B_3(\Theta_m)) = 4$ for $m \ge 5$}
+\author{Max Guillabert, CRX\thanks{Found and checked with AI tools.}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+We use the reduced convention for topological complexity ($\TC(\mathrm{pt}) = 0$, $\TC(S^1 \vee S^1) = 2$, $\TC(X) \le 2\dim X$). For the banana graph $\Theta_m$ (two vertices joined by $m$ parallel edges) and $B_k(\Theta_m) = \Conf_k(\Theta_m)/S_k$, we show that $\TC(B_3(\Theta_m)) = 4$ for every $m \ge 5$ (the case $m = 4$ follows from Ko--Park's identification $\UD_3(\Theta_4) \cong \Sigma_3$ and Farber's theorem). Combined with $\TC(B_1(\Theta_m)) = \TC(B_2(\Theta_m)) = 2$ and Knudsen's stable bound ($k \ge 4$), this determines the exact unordered stable threshold $k_0(\Theta_m) = 3 < 2m(\Theta_m) = 4$ for every $m \ge 4$: $\TC(B_k(\Theta_m)) = 2$ for $k \le 2$ and $4$ for $k \ge 3$. This gives an infinite family of sharp data points for Problems~4 and~5 of Knudsen's survey (\texttt{arXiv:2402.03022}). We also record elementary small-$k$ collapses $\TC(B_3(\Theta_3)) = \TC(B_2(K_4)) = 2$, an algebraic codimension-$1$ isotropic obstruction forcing $\zcl_{\mathbb{F}} \le 3$, and computational $\zcl$ lower-bound data points on $\Theta_3$, $W_4 = K_4$, $W_5$, $K_5$, and $K_{3,3}$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $B_k(\Gamma) = \Conf_k(\Gamma)/S_k$ be the unordered configuration space of $k$ points on a finite connected graph $\Gamma$, and let $m(\Gamma)$ and $m_3(\Gamma)$ denote the numbers of essential vertices (degree $\ge 3$) and trivalent vertices of $\Gamma$, respectively. Knudsen~\cite{Knu26} proved that if $\Gamma$ has no non-separating trivalent vertices, then $\TC_r(B_k(\Gamma)) = r\,m(\Gamma)$ for all $k \ge 2m(\Gamma) + m_3(\Gamma)$. Jankiewicz and Schreve~\cite{JS25} removed the non-separating trivalent hypothesis for $r = 2$, establishing $\TC(B_k(\Gamma)) = 2m(\Gamma)$ for all connected $\Gamma$ with $m(\Gamma) > 0$ and $k \ge 2m(\Gamma) + m_3(\Gamma)$ (in particular, $\TC(B_k(\Theta_3)) = 4$ for all $k \ge 6$). In Knudsen's survey~\cite[\S6]{Knu24} (and~\cite[\S1.2]{Knu26}), two central open problems remain: \textbf{Problem~4} asks for the exact stable threshold $k_0(\Gamma)$ in terms of graph invariants, and \textbf{Problem~5} asks for unstable (small-$k$) values $\TC_r(B_k(\Gamma))$.
+
+For the \emph{ordered} configuration spaces $\Conf_k(\Theta_m)$ of banana graphs $\Theta_m$, L\"utgehetmann and Recio-Mitter~\cite[Thm.~B]{LRM21} proved $\TC(\Conf_k(\Theta_m)) = 4$ ($m \ge 4, k \ge 3$) and $2$ ($k \le 2$ or $m = k = 3$), establishing the ordered threshold $3 < 2m(\Theta_m)$ while noting that their methods do not extend to unordered spaces. In the unordered setting, Ko and Park~\cite[Ex.~4.3]{KP12} proved that $\UD_3(\Theta_4)$ is a closed orientable surface $\Sigma_3$ of genus~$3$ (see also~\cite{CL18,WG17,MS18,App24}, with $f$-vector $(20, 48, 24)$ in~\cite[\S5.1]{App24}), whence $\TC(B_3(\Theta_4)) = 4$ follows immediately from Farber~\cite{Far03}; the Betti numbers $\beta(B_3(\Theta_m); \mathbb{Q}) = \big(1, \binom{m}{2}, \binom{m-1}{3}\big)$ follow from An--Drummond-Cole--Knudsen~\cite[\S3]{ADK20} (and~\cite{MS18}), and $B_2(\Theta_m)$ is homotopy equivalent to a wedge of circles (cf.~\cite{Gen19}). Here we prove $\TC(B_3(\Theta_m)) = 4$ for every $m \ge 5$ via an explicit integral relative-cycle surjectivity argument, pinning down the sharp unordered stable threshold $k_0(\Theta_m) = 3$ for every $m \ge 4$, and we record small-$k$ and $\zcl$ data points for Problems~4 and~5.
+
+\begin{theorem}[Sharp unordered threshold $k_0(\Theta_m) = 3$ for all $m \ge 4$]\label{thm:banana}
+For the banana graph $\Theta_m$ (two essential vertices joined by $m$ parallel edges):
+\begin{enumerate}
+  \item For every $m \ge 3$, $B_2(\Theta_m) \simeq \bigvee_{\binom{m}{2}} S^1$, so $\TC(B_1(\Theta_m)) = \TC(B_2(\Theta_m)) = 2$.
+  \item For every $m \ge 4$, the Abrams model $\UD_3(\Theta_m^{\mathrm{sub}=2}) = \UD_3(K_{2,m})$ satisfies:
+  \begin{enumerate}
+    \item $\UD_3(K_{2,4})$ is a closed orientable surface $\Sigma_3$ of genus~$3$ with $f = (20, 48, 24)$, $\chi = -4$, $\beta(\mathbb{Q}) = (1, 6, 1)$, $\zcl_{\mathbb{F}_2}(B_3(\Theta_4)) = 3$, and $\zcl_{\mathbb{F}_3}(B_3(\Theta_4)) = \zcl_{\mathbb{Q}}(B_3(\Theta_4)) = 4$.
+    \item For every $m \ge 5$, setting $X = \UD_3(K_{2,m-1}) \subset Y = \UD_3(K_{2,m})$, the map $H_2(Y; \mathbb{Q}) \to H_2(Y, X; \mathbb{Q})$ is surjective. Hence $H_1(X; \mathbb{Q}) \hookrightarrow H_1(Y; \mathbb{Q})$ is injective and $\beta(B_3(\Theta_m); \mathbb{Q}) = \big(1, \binom{m}{2}, \binom{m-1}{3}\big)$.
+  \end{enumerate}
+  \item Consequently, $\TC(B_3(\Theta_m)) = 4$ for every $m \ge 4$. Combined with~(1) and Knudsen~\cite{Knu26} ($k \ge 4$), the exact unordered stable threshold is $k_0(\Theta_m) = 3 < 2m(\Theta_m) = 4$ for every $m \ge 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Small-$k$ collapses and $\zcl$ obstruction]\label{prop:smallk}
+\begin{enumerate}
+  \item \emph{(Collapses.)} The Abrams complexes $\UD_3(\Theta_3^{\mathrm{sub}=2})$ and $\UD_2(K_4)$ collapse via elementary cubical collapses onto connected $1$-dimensional graphs with $\chi = -2$ and $\chi = -3$, respectively. Hence $B_3(\Theta_3) \simeq \bigvee_3 S^1$, $B_2(K_4) \simeq \bigvee_4 S^1$, and $\TC(B_3(\Theta_3)) = \TC(B_2(K_4)) = 2$.
+  \item \emph{(Codimension-$1$ isotropic obstruction.)} Let $H^*$ be a graded-commutative algebra over any field $\mathbb{F}$ with $H^{\ge 3} = 0$, $x^2 = 0$ for all $x \in H^1$, and a codimension-$1$ subspace $W \subset H^1$ ($H^1 = \mathbb{F} e \oplus W$) satisfying $W \cup W = 0$. Then every $4$-fold zero-divisor cup product $\bar a_1 \bar a_2 \bar a_3 \bar a_4 \in H^2 \otimes H^2$ vanishes identically, so $\zcl_{\mathbb{F}}(H^*) \le 3$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Proof overview.}
+For $k = 2$, every square of $\UD_2(K_{2,m})$ carries a free $1$-cell at a degree-$2$ midpoint vertex, collapsing all squares simultaneously onto a graph. For $k = 3$ and $m \ge 5$, the relative boundary equations on four disjoint classes of $1$-cells incident to the new midpoint vertex $w^*$ force every relative $2$-cycle in $H_2(Y, X; \mathbb{Q})$ to correspond to a skew-symmetric zero-row-sum $(m-1) \times (m-1)$ matrix in $\mathfrak{so}_0(m-1)$ of dimension $\binom{m-2}{2}$; explicit closed integral genus-$3$ surface cycles $[\Sigma_3(\{2, a, b, w^*\})]$ ($3 \le a < b \le m$) map to a basis of $\mathfrak{so}_0(m-1)$, yielding $H_1(\Sigma_3; \mathbb{Q}) \hookrightarrow H_1(B_3(\Theta_m); \mathbb{Q})$ and lifting the $4$-fold zero-divisor cup product from $\Sigma_3$.
+
+\paragraph{Novelty check and credits.}
+Novelty check (2026-12-13 14:38~ET): a targeted search of arXiv TeX sources, arXiv listing and full-text queries, and web search found no prior proof of $\TC(B_3(\Theta_m)) = 4$ for $m \ge 5$ or of the sharp unordered threshold $k_0(\Theta_m) = 3$ for $\Theta_m$ ($m \ge 4$). Prior work explicitly credited: Ko--Park~\cite[Ex.~4.3]{KP12} ($\UD_3(\Theta_4) \cong \Sigma_3$, giving $\TC(B_3(\Theta_4)) = 4$ with Farber~\cite{Far03}), Chettih--L\"utgehetmann~\cite{CL18} and Wiltshire-Gordon~\cite{WG17} ($\Conf_3(\Theta_4) \simeq_{S_3} \Sigma_{13}$), Appiah et~al.~\cite[\S5.1]{App24} ($f$-vector), An--Drummond-Cole--Knudsen~\cite[\S3]{ADK20} and Maci\k{a}\.zek--Sawicki~\cite{MS18} (Betti numbers), Prue--Scrimshaw~\cite{PS14} (subdivision bound $k-1$), L\"utgehetmann--Recio-Mitter~\cite[Thm.~B]{LRM21} (ordered threshold $n = 3$), E.~Gonz\'alez--J.~Gonz\'alez~\cite{GG24} (cohomology ring of $\Conf_2(K_m)$; all its topological complexities maximal for $m \ge 4$), and Knudsen~\cite{Knu24,Knu26}, Scheirer~\cite{Sch20} and Jankiewicz--Schreve~\cite{JS25} (stable unordered theory). This note was found and checked with AI tools.
+
+\section{Hand-Checkable Small Cases ($m = 4, 5$)}
+
+Subdivide each of the $m$ edges of $\Theta_m$ once to form the bipartite graph $K_{2,m}$ with poles $0, 1$ and midpoint vertices $2, \dots, m+1$. Every path between distinct essential vertices has length $2 \ge k - 1$ and every cycle has length $4 \ge k + 1$ for $k \le 3$; by Prue--Scrimshaw's Stable Equivalence Theorem~\cite{PS14} (refining Abrams' $k + 1$ path bound~\cite{Abr00}, passing to unordered spaces by the free $S_k$-quotient), $\UD_k(K_{2,m}) \simeq B_k(\Theta_m)$ for $k \in \{2, 3\}$. Since $K_{2,m}$ is bipartite with parts of sizes $2$ and $m$, its maximum matching has size~$2$, so $\dim \UD_k(K_{2,m}) = 2$ and $\TC(B_k(\Theta_m)) \le 4$.
+
+\begin{itemize}
+  \item \textbf{$m = 4, k = 2$.} A square of $\UD_2(K_{2,4})$ has disjoint edges $(0, w_a)$ and $(1, w_b)$ ($w_a \neq w_b \in \{2, 3, 4, 5\}$), giving $12$ squares. Its boundary $1$-cell $((0, w_a); \{w_b\})$ has unique coface $((0, w_a), (1, w_b))$ because $\deg(w_b) = 2$ and $0$ is occupied. All $12$ squares collapse simultaneously onto a $1$-dimensional graph with $\chi = \binom{6}{2} - 8 \cdot 4 + 12 = -5$ ($\beta_1 = 6 = \binom{4}{2}$), so $\TC(B_2(\Theta_4)) = 2$.
+  \item \textbf{$m = 4, k = 3$.} Every square of $\UD_3(K_{2,4})$ is uniquely an ordered triple $(w_a, w_b; w_c)$ of distinct midpoints (active edges $(0, w_a), (1, w_b)$, stationary vertex $w_c$), giving $24$ squares, $f = (20, 48, 24)$, $\chi = -4$. Each of the $48$ edges lies in exactly $2$ squares, every vertex link is a single cycle, and $[\Sigma_3] = \sum_{\pi \in S_4} \sgn(\pi)(w_{\pi(0)}, w_{\pi(1)}; w_{\pi(2)})$ is a nowhere-zero integral $2$-cycle, so $\UD_3(K_{2,4}) \cong \Sigma_3$ and $\TC(B_3(\Theta_4)) = 4$.
+  \item \textbf{$m = 5, k = 3$.} Adding the fifth midpoint $w^* = 6$ attaches $60 - 24 = 36$ new squares. Setting $X = \UD_3(K_{2,4})$ and $Y = \UD_3(K_{2,5})$, any relative $2$-cycle in $H_2(Y, X; \mathbb{Q})$ is determined by the $4 \times 4$ matrix $M_{a,b} = c(w_a, w_b; 6)$ ($a, b \in \{2, 3, 4, 5\}$), which is skew-symmetric with zero row and column sums ($\dim \mathfrak{so}_0(4) = \binom{3}{2} = 3$). The three closed cycles $[\Sigma_3(\{2, 3, 4, 6\})]$, $[\Sigma_3(\{2, 3, 5, 6\})]$, and $[\Sigma_3(\{2, 4, 5, 6\})]$ map to a basis of $\mathfrak{so}_0(4)$ (isolated at entries $(3,4)$, $(3,5)$, $(4,5)$), so $H_2(Y; \mathbb{Q}) \to H_2(Y, X; \mathbb{Q})$ is surjective and $\beta(B_3(\Theta_5); \mathbb{Q}) = (1, 10, 4)$.
+\end{itemize}
+
+\section{Proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:banana}]
+(1) In $\UD_2(K_{2,m})$, every square has the form $((0, w_a), (1, w_b))$ with distinct midpoints $w_a, w_b \in \{2, \dots, m+1\}$. Its boundary $1$-cell $((0, w_a); \{w_b\})$ has $((0, w_a), (1, w_b))$ as its unique coface, because $w_b$ has degree~$2$ (incident only to $0$ and $1$) and $0$ is occupied by $(0, w_a)$. Hence all $m(m-1)$ squares have distinct free $1$-cells and collapse simultaneously onto a connected $1$-dimensional graph with $\chi = \binom{m+2}{2} - 2m^2 + m(m-1) = 1 - \binom{m}{2} \le -2$ for $m \ge 3$. Thus $B_2(\Theta_m) \simeq \bigvee_{\binom{m}{2}} S^1$, and Farber's theorem~\cite{Far03} gives $\TC(B_2(\Theta_m)) = 2$ (and $\TC(B_1(\Theta_m)) = \TC(\Theta_m) = 2$).
+
+(2a) For $k = 3$, every $2$-cell of $\UD_3(K_{2,m})$ is uniquely indexed by an ordered triple $(w_a, w_b; w_c)$ of distinct midpoints (active edges $(0, w_a)$, $(1, w_b)$, stationary vertex $w_c$), with integral cellular boundary
+\[
+  \partial(w_a, w_b; w_c)
+  \;=\; ((1, w_b); \{w_a, w_c\}) - ((1, w_b); \{0, w_c\}) - ((0, w_a); \{w_b, w_c\}) + ((0, w_a); \{1, w_c\}).
+\]
+For any $4$-element subset $S = \{w_0 < w_1 < w_2 < w_3\} \subset \{2, \dots, m+1\}$, define the integral $2$-chain
+\[
+  [\Sigma_3(S)] \;:=\; \sum_{\pi \in S_4} \sgn(\pi)\,\big(w_{\pi(0)}, w_{\pi(1)};\, w_{\pi(2)}\big) \;\in\; C_2(\UD_3(K_{2,m}); \mathbb{Z}).
+\]
+Writing $\{a,b,c,d\} = \{0,1,2,3\}$, every $1$-cell in $\partial[\Sigma_3(S)]$ lies in exactly two squares of $\UD_3(K_{2,S})$ with opposite permutation signs:
+\begin{itemize}
+  \item $((1, w_b); \{w_a, w_c\})$: $(w_a, w_b; w_c)$ has sign $+\sgn(a,b,c,d)$ and $(w_c, w_b; w_a)$ has $+\sgn(c,b,a,d) = -\sgn(a,b,c,d)$;
+  \item $((1, w_b); \{0, w_c\})$: $(w_a, w_b; w_c)$ has sign $-\sgn(a,b,c,d)$ and $(w_d, w_b; w_c)$ has $-\sgn(d,b,c,a) = +\sgn(a,b,c,d)$;
+  \item $((0, w_a); \{w_b, w_c\})$: $(w_a, w_b; w_c)$ has sign $-\sgn(a,b,c,d)$ and $(w_a, w_c; w_b)$ has $-\sgn(a,c,b,d) = +\sgn(a,b,c,d)$;
+  \item $((0, w_a); \{1, w_c\})$: $(w_a, w_b; w_c)$ has sign $+\sgn(a,b,c,d)$ and $(w_a, w_d; w_c)$ has $+\sgn(a,d,c,b) = -\sgn(a,b,c,d)$.
+\end{itemize}
+Hence $\partial[\Sigma_3(S)] = 0$ identically over $\mathbb{Z}$. At $m = 4$, $f = (20, 48, 24)$, $\chi = -4$, every edge lies in $2$ squares, all $20$ vertex links are single cycles, and $[\Sigma_3(\{2,3,4,5\})]$ orients $\UD_3(K_{2,4}) \cong \Sigma_3$. For $\Sigma_3$, standard symplectic cohomology gives $\zcl_{\mathbb{Q}} = \zcl_{\mathbb{F}_3} = 4$, whereas over $\mathbb{F}_2$ every $4$-fold zero-divisor product in $H^2 \otimes H^2$ has even coefficient $2(\omega_{12}\omega_{34} + \omega_{13}\omega_{24} + \omega_{14}\omega_{23}) \equiv 0 \pmod{2}$, giving $\zcl_{\mathbb{F}_2}(\Sigma_3) = 3$.
+
+(2b) For $m \ge 5$, set $X = \UD_3(K_{2,m-1}) \subset Y = \UD_3(K_{2,m})$ with new midpoint vertex $w^* = m + 1$. Since $\dim Y = 2$, $H_2(Y, X; \mathbb{Q}) = Z_2(Y, X; \mathbb{Q})$. Let $z = \sum c(w_a, w_b; w_c)(w_a, w_b; w_c) \in Z_2(Y, X; \mathbb{Q})$ be a relative $2$-cycle, so $\partial z$ vanishes on every $1$-cell of $Y \setminus X$ (i.e.\ every $1$-cell involving $w^*$). Define $M_{a,b} := c(w_a, w_b; w^*)$ for distinct $a, b \in \{2, \dots, m\}$, and $M_{a,a} := 0$. Inspecting four disjoint classes of $1$-cells in $Y \setminus X$:
+\begin{itemize}
+  \item \emph{Type~I:} $((1, w_b); \{w_a, w^*\})$ ($a \neq b \in \{2, \dots, m\}$). Its only cofaces in $Y \setminus X$ are $(w_a, w_b; w^*)$ (sign $+1$) and $(w^*, w_b; w_a)$ (sign $+1$), forcing $c(w^*, w_b; w_a) = -M_{a,b}$.
+  \item \emph{Type~II:} $((0, w_a); \{w_b, w^*\})$ ($a \neq b \in \{2, \dots, m\}$). Its only cofaces in $Y \setminus X$ are $(w_a, w_b; w^*)$ (sign $-1$) and $(w_a, w^*; w_b)$ (sign $-1$), forcing $c(w_a, w^*; w_b) = -M_{a,b}$.
+  \item \emph{Type~III:} $((1, w^*); \{w_a, w_b\})$ ($2 \le a < b \le m$). Its only cofaces in $Y \setminus X$ are $(w_a, w^*; w_b)$ ($+1$) and $(w_b, w^*; w_a)$ ($+1$). Vanishing gives $c(w_a, w^*; w_b) + c(w_b, w^*; w_a) = 0$; by Type~II, $M_{b,a} = -M_{a,b}$ (skew-symmetry).
+  \item \emph{Type~IV:} $((1, w_b); \{0, w^*\})$ ($b \in \{2, \dots, m\}$). Its cofaces in $Y \setminus X$ are $(w_a, w_b; w^*)$ for all $a \in \{2, \dots, m\} \setminus \{b\}$ (all with sign $-1$). Vanishing gives $\sum_{a=2}^m M_{a,b} = 0$ (zero column sums, hence by skew-symmetry zero row sums).
+\end{itemize}
+The remaining four $1$-cell types in $Y \setminus X$, namely $((0, w_a); \{1, w^*\})$, $((0, w^*); \{w_a, w_b\})$, $((0, w^*); \{1, w_c\})$, and $((1, w^*); \{0, w_c\})$, impose only zero row sums and skew-symmetry already implied by Types~I--IV. Since every $2$-cell of $Y \setminus X$ contains $w^*$ in one of its three slots, Types~I--II determine $z$ uniquely from~$M$. Thus $z \mapsto M$ embeds $H_2(Y, X; \mathbb{Q})$ linearly into the space $\mathfrak{so}_0(m-1)$ of $(m-1) \times (m-1)$ skew-symmetric matrices with zero row and column sums. Every $M \in \mathfrak{so}_0(m-1)$ is determined uniquely by its entries $M_{a,b}$ ($3 \le a < b \le m$) via $M_{2,b} = -\sum_{a=3}^m M_{a,b}$, so $\dim \mathfrak{so}_0(m-1) = \binom{m-2}{2}$.
+
+For each pair $3 \le a < b \le m$, take the closed integral $2$-cycle $[\Sigma_3(\{2, a, b, w^*\})] \in Z_2(Y; \mathbb{Z})$ from Part~(2a). Its image matrix $E^{(a,b)} \in \mathfrak{so}_0(m-1)$ is supported only on $\{2, a, b\}^2$, with unique strictly upper-triangular entry in $\{3, \dots, m\}^2$ equal to $E^{(a,b)}_{a,b} = \sgn(a, b, w^*, 2) = +1$ (up to fixed sign). Hence these $\binom{m-2}{2}$ closed cycles map to a basis of $\mathfrak{so}_0(m-1)$. Therefore $H_2(Y; \mathbb{Q}) \to H_2(Y, X; \mathbb{Q})$ is surjective, with $\dim H_2(Y, X; \mathbb{Q}) = \binom{m-2}{2}$. By the long exact sequence of $(Y, X)$, the connecting map $\delta : H_2(Y, X; \mathbb{Q}) \to H_1(X; \mathbb{Q})$ is zero, so $H_1(X; \mathbb{Q}) \hookrightarrow H_1(Y; \mathbb{Q})$ is injective and induction gives $\beta_2(\UD_3(K_{2,m}); \mathbb{Q}) = \sum_{j=4}^m \binom{j-2}{2} = \binom{m-1}{3}$ (and $\chi = 1 - \binom{m}{2} + \binom{m-1}{3}$ yields $\beta_1 = \binom{m}{2}$).
+
+(3) Dualizing the chain of injections $H_1(\Sigma_3; \mathbb{Q}) \hookrightarrow H_1(\UD_3(K_{2,m}); \mathbb{Q})$ gives a surjection on rational first cohomology $i^* : H^1(\UD_3(K_{2,m}); \mathbb{Q}) \twoheadrightarrow H^1(\Sigma_3; \mathbb{Q})$. Lifting Farber's $4$-tuple from $\Sigma_3$ along~$i^*$ produces a nonzero $4$-fold zero-divisor cup product in $H^4(B_3(\Theta_m)^2; \mathbb{Q})$, proving $\TC(B_3(\Theta_m)) \ge 4 = 2\dim \UD_3(K_{2,m})$. Combining with Part~(1) and Knudsen~\cite{Knu26} ($k \ge 2m(\Theta_m) = 4$) gives $k_0(\Theta_m) = 3$ for every $m \ge 4$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:smallk}]
+(1) Both $\UD_3(K_{2,3})$ ($f = (10, 18, 6)$, $\chi = -2$) and $\UD_2(K_4)$ ($f = (6, 12, 3)$, $\chi = -3$) satisfy the Prue--Scrimshaw subdivision hypotheses~\cite{PS14}; explicit greedy elementary cubical collapse sequences eliminating all $6$ and $3$ squares respectively are certified in Lean~4, yielding wedges of $3$ and $4$ circles and $\TC = 2$ by Farber~\cite{Far03}.
+
+(2) Write $a_i = \lambda_i e + w_i$ with $\lambda_i \in \mathbb{F}$ and $w_i \in W$ ($i = 1, 2, 3, 4$). Since $W \cup W = 0$ and $e^2 = 0$, $a_i \cup a_j = e \cup (\lambda_i w_j - \lambda_j w_i)$. Because $H^{\ge 3} = 0$, expanding $\prod_{i=1}^4 (a_i \otimes 1 - 1 \otimes a_i)$ leaves only terms in $H^2 \otimes H^2$:
+\[
+  (a_1 a_2) \otimes (a_3 a_4) + (a_3 a_4) \otimes (a_1 a_2)
+  - (a_1 a_3) \otimes (a_2 a_4) - (a_2 a_4) \otimes (a_1 a_3)
+  + (a_1 a_4) \otimes (a_2 a_3) + (a_2 a_3) \otimes (a_1 a_4).
+\]
+In any pair of linear coordinates $(p, q)$ on $e \cup W \subset H^2$, writing $x_i = p(e \cup w_i)$ and $y_i = q(e \cup w_i)$, the coordinate is a linear combination of the six terms $c_{ij}(x) c_{k\ell}(y)$ with $c_{ij}(x) = \lambda_i x_j - \lambda_j x_i$, which cancels identically over $\mathbb{Z}$ (and hence over every field $\mathbb{F}$).
+\end{proof}
+
+\section{Computational $\zcl$ Data Points and Scope of Lean~4 Verification}
+
+Table~\ref{tab:zcl} records computational zero-divisor cup-length checks on the \'Swi\k{a}tkowski complex~\cite{Swi01} over $\mathbb{F}_{101}$ (matching $\mathbb{Q}$) and $\mathbb{F}_2$ for small-$k$ Problem~5 test cases. For planar wheels $W_4 = K_4$ and $W_5$ ($k = 3, 4$), direct full-$H^1$ cup-product evaluation confirms that the Abel--Jacobi pullback $W_{\mathrm{AJ}} \subset H^1$ is codimension-$1$ isotropic with $x^2 = 0$ over both $\mathbb{F}_{101}$ and $\mathbb{F}_2$, pinning $\zcl_{\mathbb{Q}} = \zcl_{\mathbb{F}_2} = 3$ by Proposition~\ref{prop:smallk}(2). On non-planar $B_3(K_5)$ and $B_3(K_{3,3})$ ($H_1$ and $2$-torsion known from Ko--Park~\cite{KP12}; $\beta_2$ and cup products computed here on the \'Swi\k{a}tkowski complex), rational cup products vanish ($H^1 \cup H^1 = 0 \implies \zcl_{\mathbb{Q}} = 2$), whereas over $\mathbb{F}_2$ direct evaluation finds nonzero $4$-fold zero-divisor products ($\zcl_{\mathbb{F}_2} = 4$), giving the lower bounds $\TC(B_3(K_5)) \ge 4$ and $\TC(B_3(K_{3,3})) \ge 4$.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Space & $\beta(\mathbb{Q})$ & $\beta(\mathbb{F}_2)$ & $\zcl_{\mathbb{Q}}$ & $\zcl_{\mathbb{F}_2}$ & Consequence (lower bound) \\
+\midrule
+$B_4(\Theta_3)$ & $(1, 3, 1, 0, 0)$ & $(1, 3, 1, 0, 0)$ & $2$ & $2$ & $H^1 \cup H^1 = 0$ ($\TC \in \{2, 3, 4\}$) \\
+$B_3(W_4), B_4(W_4)$ ($W_4 = K_4$) & $(1, 4, 3, 0)$, $(1, 4, 9, 0, 0)$ & same & $3$ & $3$ & $W_{\mathrm{AJ}}$ codim-$1$ isotropic; $\TC \ge 3$ \\
+$B_3(W_5), B_4(W_5)$ & $(1, 5, 8, 0)$, $(1, 5, 22, 0, 0)$ & same & $3$ & $3$ & $W_{\mathrm{AJ}}$ codim-$1$ isotropic; $\TC \ge 3$ \\
+$B_3(K_5)$ ($H_1$: \cite{KP12}; $\beta_2$ here) & $(1, 6, 30, 0)$ & $(1, 7, 31, 0)$ & $2$ & $4$ & $\mathbb{F}_2$ jump $\implies \TC(B_3(K_5)) \ge 4$ \\
+$B_3(K_{3,3})$ ($H_1$: \cite{KP12}; $\beta_2$ here) & $(1, 4, 8, 0)$ & $(1, 5, 9, 0)$ & $2$ & $4$ & $\mathbb{F}_2$ jump $\implies \TC(B_3(K_{3,3})) \ge 4$ \\
+\bottomrule
+\end{tabular}
+\caption{Computational $\zcl$ lower-bound data points for small-$k$ unordered graph configuration spaces (reduced convention).}\label{tab:zcl}
+\end{table}
+
+\paragraph{Lean~4 vs.\ paper scope.}
+The accompanying Lean~4 file \texttt{UnorderedGraphTC.lean} (Lean~4.35, \texttt{Init} only, zero \texttt{sorry}, axioms \texttt{\{propext, Quot.sound\}} only) kernel-verifies exactly four theorems, in three groups: (i)~finite elementary cubical collapses of $\UD_2(K_4)$, $\UD_2(K_{2,3})$, and $\UD_3(K_{2,3})$ to $1$-dimensional graphs (\texttt{UD2\_K4\_collapses\_1D}, \texttt{UD2\_UD3\_Theta3\_collapse\_1D}); (ii)~cell counts $(20, 48, 24)$, $\chi = -4$, and edge degree~$2$ for $\UD_3(K_{2,4})$ (\texttt{UD3\_Theta4\_closed\_surface\_Sigma3}); and (iii)~the scalar identity \texttt{codim1\_isotropic\_zd4\_zero} over $\mathbb{Z}$ underlying Proposition~\ref{prop:smallk}(2). Independent Python computations check vertex links and orientability of $\UD_3(K_{2,4})$, $m = 4, 5, 6, 7$ relative-cycle surjectivity, and the full-$H^1$ $\zcl$ values in Table~\ref{tab:zcl}. The following steps are proved on paper only and are not formalized in Lean: the Prue--Scrimshaw subdivision equivalence~\cite{PS14}, the $m \ge 3$ simultaneous collapse of $\UD_2(K_{2,m})$, the manifold vertex-link and orientability checks for $\Sigma_3$, the all-$m \ge 5$ relative-cycle surjectivity proof and $4$-fold zero-divisor lift (Theorem~\ref{thm:banana}(2b)--(3)), Farber's theorem, and Knudsen's $k \ge 4$ bound.
+
+\begin{thebibliography}{15}\footnotesize
+\setlength{\itemsep}{1pt}
+
+\bibitem{Abr00}
+A.~Abrams,
+\emph{Configuration spaces and braid groups of graphs},
+Ph.D.\ thesis, University of California, Berkeley (2000).
+
+\bibitem{ADK20}
+B.~H.~An, G.~C.~Drummond-Cole, and B.~Knudsen,
+\emph{Edge stabilization in the homology of graph braid groups},
+Geom.\ Topol.\ \textbf{24} (2020), 421--469, \texttt{arXiv:1806.05585}.
+
+\bibitem{App24}
+E.~Appiah, P.~Dani, Y.~Ge, S.~Hudson, A.~Jain, J.~Lemoine, C.~Murphy, E.~Murray, S.~Pandikkadan, K.~Schreve, and H.~Vo,
+\emph{Higher dimensional graph braid groups},
+preprint, \texttt{arXiv:2403.08623} (2024).
+
+\bibitem{CL18}
+S.~Chettih and D.~L\"utgehetmann,
+\emph{The homology of configuration spaces of trees with loops},
+Algebr.\ Geom.\ Topol.\ \textbf{18} (2018), 2443--2469, \texttt{arXiv:1612.08290}.
+
+\bibitem{Far03}
+M.~Farber,
+\emph{Topological complexity of motion planning},
+Discrete Comput.\ Geom.\ \textbf{29} (2003), 211--221.
+
+\bibitem{Gen19}
+A.~Genevois,
+\emph{Negative curvature in graph braid groups},
+preprint, \texttt{arXiv:1912.10674} (2019).
+
+\bibitem{GG24}
+E.~J.~Gonz\'alez and J.~Gonz\'alez,
+\emph{An algorithmic discrete gradient field and the cohomology algebra of configuration spaces of two points on complete graphs},
+Algebr.\ Geom.\ Topol.\ \textbf{24} (2024), 3719--3760, \texttt{arXiv:2207.07046}.
+
+\bibitem{JS25}
+K.~Jankiewicz and K.~Schreve,
+\emph{Products of free groups inside graph braid groups},
+Math.\ Z.\ \textbf{311} (2025), \texttt{arXiv:2404.08863}.
+
+\bibitem{Knu24}
+B.~Knudsen,
+\emph{Farber's conjecture and beyond},
+EMS Ser.\ Ind.\ Appl.\ Math.\ \textbf{4} (2024), \texttt{arXiv:2402.03022}.
+
+\bibitem{Knu26}
+B.~Knudsen,
+\emph{On the stabilization of the topological complexity of graph braid groups},
+J.~Appl.\ Comput.\ Topol.\ (2026), \texttt{arXiv:2302.04346}.
+
+\bibitem{KP12}
+K.~H.~Ko and H.~W.~Park,
+\emph{Characteristics of graph braid groups},
+Discrete Comput.\ Geom.\ \textbf{48} (2012), 915--963, \texttt{arXiv:1101.2648}.
+
+\bibitem{LRM21}
+D.~L\"utgehetmann and D.~Recio-Mitter,
+\emph{Topological complexity of configuration spaces of fully articulated graphs and banana graphs},
+Discrete Comput.\ Geom.\ \textbf{65} (2021), 1070--1104, \texttt{arXiv:1806.00659}.
+
+\bibitem{MS18}
+T.~Maci\k{a}\.zek and A.~Sawicki,
+\emph{Non-abelian quantum statistics on graphs},
+Commun.\ Math.\ Phys.\ \textbf{371} (2019), 921--973, \texttt{arXiv:1806.02846}.
+
+\bibitem{PS14}
+P.~Prue and T.~Scrimshaw,
+\emph{Abrams's stable equivalence for graph braid groups},
+Topology Appl.\ \textbf{178} (2014), 136--145, \texttt{arXiv:0909.5511}.
+
+\bibitem{Sch20}
+S.~Scheirer,
+\emph{Topological complexity of unordered configuration spaces of certain graphs},
+Topology Appl.\ \textbf{285} (2020), 107382, \texttt{arXiv:1905.12838}.
+
+\bibitem{Swi01}
+J.~\'Swi\k{a}tkowski,
+\emph{Estimates for homological dimension of configuration spaces of graphs},
+Colloq.\ Math.\ \textbf{89} (2001), 69--79.
+
+\bibitem{WG17}
+J.~D.~Wiltshire-Gordon,
+\emph{Models for configuration space in a simplicial complex},
+Colloq.\ Math.\ \textbf{155} (2019), 127--139, \texttt{arXiv:1706.06626}.
+
+\end{thebibliography}
+
+\end{document}

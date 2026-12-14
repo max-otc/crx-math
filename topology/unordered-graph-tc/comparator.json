@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "UnorderedGraphTC",
+  "theorem_names": [
+    "UnorderedGraphTC.UD2_K4_collapses_1D",
+    "UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D",
+    "UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3",
+    "UnorderedGraphTC.codim1_isotropic_zd4_zero"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

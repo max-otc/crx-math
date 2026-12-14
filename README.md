@@ -43,8 +43,14 @@ Third-party Lean files are not copied. `fetch-alpoge.sh` downloads L. Alpöge's 
 
 ## Topology
 
-Each folder under `topology/` holds a note (PDF and TeX source), a Python verifier and Lean 4 checks, as in the source repository. Author and credits: the folder's README.
+Each folder under `topology/` holds a note (PDF and TeX source), a Python verifier and Lean 4 checks. Author and credits: the folder's README.
 
 | Result | Folder | Source repository |
 |---|---|---|
 | Counterexample to Alpert–Manin Theorem 9.7 for odd primes | [`topology/alpert-manin-thm97/`](topology/alpert-manin-thm97/) | [max-otc/alpert-manin-thm97-note](https://github.com/max-otc/alpert-manin-thm97-note) |
+| Homology of hard spheres in a narrow cylinder, 2 ≤ D < 1 + 2/√3 | [`topology/hard-spheres-cylinder/`](topology/hard-spheres-cylinder/) | this folder |
+| Topological complexity of three unordered points on a banana graph: TC(B₃(Θₘ)) = 4 for m ≥ 5 | [`topology/unordered-graph-tc/`](topology/unordered-graph-tc/) | this folder |
+
+## Licence
+
+Apache-2.0 ([`LICENSE`](LICENSE)). Each folder keeps its own `LICENSE` where it has one.
