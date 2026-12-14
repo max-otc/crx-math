@@ -125,14 +125,14 @@ In any pair of linear coordinates $(p, q)$ on $e \cup W \subset H^2$, writing $x
 
 \section{Computational $\zcl$ Data Points and Scope of Lean~4 Verification}
 
-Table~\ref{tab:zcl} records computational zero-divisor cup-length checks on the \'Swi\k{a}tkowski complex~\cite{Swi01} over $\mathbb{F}_{101}$ (matching $\mathbb{Q}$) and $\mathbb{F}_2$ for small-$k$ Problem~5 test cases. For planar wheels $W_4 = K_4$ and $W_5$ ($k = 3, 4$), direct full-$H^1$ cup-product evaluation confirms that the Abel--Jacobi pullback $W_{\mathrm{AJ}} \subset H^1$ is codimension-$1$ isotropic with $x^2 = 0$ over both $\mathbb{F}_{101}$ and $\mathbb{F}_2$, pinning $\zcl_{\mathbb{Q}} = \zcl_{\mathbb{F}_2} = 3$ by Proposition~\ref{prop:smallk}(2). On non-planar $B_3(K_5)$ and $B_3(K_{3,3})$ ($H_1$ and $2$-torsion known from Ko--Park~\cite{KP12}; $\beta_2$ and cup products computed here on the \'Swi\k{a}tkowski complex), rational cup products vanish ($H^1 \cup H^1 = 0 \implies \zcl_{\mathbb{Q}} = 2$), whereas over $\mathbb{F}_2$ direct evaluation finds nonzero $4$-fold zero-divisor products ($\zcl_{\mathbb{F}_2} = 4$), giving the lower bounds $\TC(B_3(K_5)) \ge 4$ and $\TC(B_3(K_{3,3})) \ge 4$.
+Table~\ref{tab:zcl} records computational zero-divisor cup-length checks on the \'Swi\k{a}tkowski complex~\cite{Swi01} over $\mathbb{F}_{101}$ and $\mathbb{F}_2$ for small-$k$ Problem~5 test cases. For planar wheels $W_4 = K_4$ and $W_5$ ($k = 3, 4$), direct full-$H^1$ cup-product evaluation confirms that the Abel--Jacobi pullback $W_{\mathrm{AJ}} \subset H^1$ is codimension-$1$ isotropic with $x^2 = 0$ over both $\mathbb{F}_{101}$ and $\mathbb{F}_2$, pinning $\zcl_{\mathbb{F}_{101}} = \zcl_{\mathbb{F}_2} = 3$ by Proposition~\ref{prop:smallk}(2). On non-planar $B_3(K_5)$ and $B_3(K_{3,3})$ ($H_1$ and $2$-torsion known from Ko--Park~\cite{KP12}; $\beta_2$ and cup products computed here on the \'Swi\k{a}tkowski complex), cup products vanish over $\mathbb{F}_{101}$ ($H^1 \cup H^1 = 0 \implies \zcl_{\mathbb{F}_{101}} = 2$), whereas over $\mathbb{F}_2$ direct evaluation finds nonzero $4$-fold zero-divisor products ($\zcl_{\mathbb{F}_2} = 4$), giving the lower bounds $\TC(B_3(K_5)) \ge 4$ and $\TC(B_3(K_{3,3})) \ge 4$.
 
 \begin{table}[h]
 \centering
 \footnotesize
 \begin{tabular}{@{}llllll@{}}
 \toprule
-Space & $\beta(\mathbb{Q})$ & $\beta(\mathbb{F}_2)$ & $\zcl_{\mathbb{Q}}$ & $\zcl_{\mathbb{F}_2}$ & Consequence (lower bound) \\
+Space & $\beta(\mathbb{F}_{101})$ & $\beta(\mathbb{F}_2)$ & $\zcl_{\mathbb{F}_{101}}$ & $\zcl_{\mathbb{F}_2}$ & Consequence (lower bound) \\
 \midrule
 $B_4(\Theta_3)$ & $(1, 3, 1, 0, 0)$ & $(1, 3, 1, 0, 0)$ & $2$ & $2$ & $H^1 \cup H^1 = 0$ ($\TC \in \{2, 3, 4\}$) \\
 $B_3(W_4), B_4(W_4)$ ($W_4 = K_4$) & $(1, 4, 3, 0)$, $(1, 4, 9, 0, 0)$ & same & $3$ & $3$ & $W_{\mathrm{AJ}}$ codim-$1$ isotropic; $\TC \ge 3$ \\
@@ -158,7 +158,7 @@ Ph.D.\ thesis, University of California, Berkeley (2000).
 \bibitem{ADK20}
 B.~H.~An, G.~C.~Drummond-Cole, and B.~Knudsen,
 \emph{Edge stabilization in the homology of graph braid groups},
-Geom.\ Topol.\ \textbf{24} (2020), 421--469, \texttt{arXiv:1806.05585}.
+Geom.\ Topol.\ \textbf{24} (2020), 421--469, \href{https://doi.org/10.2140/gt.2020.24.421}{\texttt{doi:10.2140/gt.2020.24.421}}, \texttt{arXiv:1806.05585}.
 
 \bibitem{App24}
 E.~Appiah, P.~Dani, Y.~Ge, S.~Hudson, A.~Jain, J.~Lemoine, C.~Murphy, E.~Murray, S.~Pandikkadan, K.~Schreve, and H.~Vo,
@@ -168,72 +168,72 @@ preprint, \texttt{arXiv:2403.08623} (2024).
 \bibitem{CL18}
 S.~Chettih and D.~L\"utgehetmann,
 \emph{The homology of configuration spaces of trees with loops},
-Algebr.\ Geom.\ Topol.\ \textbf{18} (2018), 2443--2469, \texttt{arXiv:1612.08290}.
+Algebr.\ Geom.\ Topol.\ \textbf{18} (2018), 2443--2469, \href{https://doi.org/10.2140/agt.2018.18.2443}{\texttt{doi:10.2140/agt.2018.18.2443}}, \texttt{arXiv:1612.08290}.
 
 \bibitem{Far03}
 M.~Farber,
 \emph{Topological complexity of motion planning},
-Discrete Comput.\ Geom.\ \textbf{29} (2003), 211--221.
+Discrete Comput.\ Geom.\ \textbf{29} (2003), 211--221, \href{https://doi.org/10.1007/s00454-002-0760-9}{\texttt{doi:10.1007/s00454-002-0760-9}}.
 
 \bibitem{Gen19}
 A.~Genevois,
 \emph{Negative curvature in graph braid groups},
-preprint, \texttt{arXiv:1912.10674} (2019).
+Internat.\ J.\ Algebra Comput.\ \textbf{31} (2021), 81--116, \texttt{arXiv:1912.10674}, \href{https://doi.org/10.1142/s0218196721500053}{\texttt{doi:10.1142/s0218196721500053}}.
 
 \bibitem{GG24}
 E.~J.~Gonz\'alez and J.~Gonz\'alez,
 \emph{An algorithmic discrete gradient field and the cohomology algebra of configuration spaces of two points on complete graphs},
-Algebr.\ Geom.\ Topol.\ \textbf{24} (2024), 3719--3760, \texttt{arXiv:2207.07046}.
+Algebr.\ Geom.\ Topol.\ \textbf{24} (2024), 3719--3758, \href{https://doi.org/10.2140/agt.2024.24.3719}{\texttt{doi:10.2140/agt.2024.24.3719}}, \texttt{arXiv:2207.07046}.
 
 \bibitem{JS25}
 K.~Jankiewicz and K.~Schreve,
 \emph{Products of free groups inside graph braid groups},
-Math.\ Z.\ \textbf{311} (2025), \texttt{arXiv:2404.08863}.
+Math.\ Z.\ \textbf{311} (2025), \href{https://doi.org/10.1007/s00209-025-03871-y}{\texttt{doi:10.1007/s00209-025-03871-y}}, \texttt{arXiv:2404.08863}.
 
 \bibitem{Knu24}
 B.~Knudsen,
 \emph{Farber's conjecture and beyond},
-EMS Ser.\ Ind.\ Appl.\ Math.\ \textbf{4} (2024), \texttt{arXiv:2402.03022}.
+EMS Ser.\ Ind.\ Appl.\ Math.\ \textbf{4} (2024), \href{https://doi.org/10.4171/esiam/4/12}{\texttt{doi:10.4171/esiam/4/12}}, \texttt{arXiv:2402.03022}.
 
 \bibitem{Knu26}
 B.~Knudsen,
 \emph{On the stabilization of the topological complexity of graph braid groups},
-J.~Appl.\ Comput.\ Topol.\ (2026), \texttt{arXiv:2302.04346}.
+J.~Appl.\ Comput.\ Topol.\ (2026), \href{https://doi.org/10.1007/s41468-026-00232-4}{\texttt{doi:10.1007/s41468-026-00232-4}}, \texttt{arXiv:2302.04346}.
 
 \bibitem{KP12}
 K.~H.~Ko and H.~W.~Park,
 \emph{Characteristics of graph braid groups},
-Discrete Comput.\ Geom.\ \textbf{48} (2012), 915--963, \texttt{arXiv:1101.2648}.
+Discrete Comput.\ Geom.\ \textbf{48} (2012), 915--963, \href{https://doi.org/10.1007/s00454-012-9459-8}{\texttt{doi:10.1007/s00454-012-9459-8}}, \texttt{arXiv:1101.2648}.
 
 \bibitem{LRM21}
 D.~L\"utgehetmann and D.~Recio-Mitter,
 \emph{Topological complexity of configuration spaces of fully articulated graphs and banana graphs},
-Discrete Comput.\ Geom.\ \textbf{65} (2021), 1070--1104, \texttt{arXiv:1806.00659}.
+Discrete Comput.\ Geom.\ \textbf{65} (2021), 693--712, \href{https://doi.org/10.1007/s00454-019-00105-x}{\texttt{doi:10.1007/s00454-019-00105-x}}, \texttt{arXiv:1806.00659}.
 
 \bibitem{MS18}
 T.~Maci\k{a}\.zek and A.~Sawicki,
 \emph{Non-abelian quantum statistics on graphs},
-Commun.\ Math.\ Phys.\ \textbf{371} (2019), 921--973, \texttt{arXiv:1806.02846}.
+Commun.\ Math.\ Phys.\ \textbf{371} (2019), 921--973, \href{https://doi.org/10.1007/s00220-019-03583-5}{\texttt{doi:10.1007/s00220-019-03583-5}}, \texttt{arXiv:1806.02846}.
 
 \bibitem{PS14}
 P.~Prue and T.~Scrimshaw,
 \emph{Abrams's stable equivalence for graph braid groups},
-Topology Appl.\ \textbf{178} (2014), 136--145, \texttt{arXiv:0909.5511}.
+Topology Appl.\ \textbf{178} (2014), 136--145, \href{https://doi.org/10.1016/j.topol.2014.09.009}{\texttt{doi:10.1016/j.topol.2014.09.009}}, \texttt{arXiv:0909.5511}.
 
 \bibitem{Sch20}
 S.~Scheirer,
 \emph{Topological complexity of unordered configuration spaces of certain graphs},
-Topology Appl.\ \textbf{285} (2020), 107382, \texttt{arXiv:1905.12838}.
+Topology Appl.\ \textbf{285} (2020), 107382, \href{https://doi.org/10.1016/j.topol.2020.107382}{\texttt{doi:10.1016/j.topol.2020.107382}}, \texttt{arXiv:1905.12838}.
 
 \bibitem{Swi01}
 J.~\'Swi\k{a}tkowski,
 \emph{Estimates for homological dimension of configuration spaces of graphs},
-Colloq.\ Math.\ \textbf{89} (2001), 69--79.
+Colloq.\ Math.\ \textbf{89} (2001), 69--79, \href{https://doi.org/10.4064/cm89-1-5}{\texttt{doi:10.4064/cm89-1-5}}.
 
 \bibitem{WG17}
 J.~D.~Wiltshire-Gordon,
 \emph{Models for configuration space in a simplicial complex},
-Colloq.\ Math.\ \textbf{155} (2019), 127--139, \texttt{arXiv:1706.06626}.
+Colloq.\ Math.\ \textbf{155} (2019), 127--139, \href{https://doi.org/10.4064/cm7331-5-2018}{\texttt{doi:10.4064/cm7331-5-2018}}, \texttt{arXiv:1706.06626}.
 
 \end{thebibliography}
 

@@ -13,7 +13,7 @@ Run: python3 -I verify.py (Python 3.8+, standard library only, about 11 s). Each
 3.  Abrams complexes: Theta_3, k=4, sub=3 over F_3: beta = (1, 3, 1, 0, 0), every H^1 cup is 0, so zcl from
     H^1 classes = 2. K_4, k=3, sub=2: beta(F_5) = (1, 4, 3, 0), 6 of 6 H^1 pair cups nonzero, zcl from H^1
     zero-divisors = 3 over F_5 and over F_2.
-4a-4g. Swiatkowski complex of the graph, over F_101 (for Q) and F_2, each value asserted against Table 1:
+4a-4g. Swiatkowski complex of the graph, over F_101 and F_2, each value asserted against Table 1:
     Betti numbers; H^1 and H^2 bases; cup H^1 x H^1 -> H^2 (Serre cubical formula, checked to give cocycles
     and to be graded-commutative); exact zcl = longest nonzero product of zero-divisors y(x)1 - 1(x)y, searched
     over all basis classes of H^1 and H^2 (H^{>=3} = 0 is asserted). Rows: B_4(Theta_3), B_3 and B_4 of
@@ -564,7 +564,7 @@ def main():
     assert b_k43_5 == [1, 4, 3, 0] and np_k43_5 == 6 and z_k43_5 == 3 and z_k43_2 == 3
     print("[PASS] 3. Theta_3 k=4 (betti=[1,3,1], cup=0, zcl=2) and K_4 k=3 (betti=[1,4,3], all 6 cups nonzero, Pfaffian syzygy => exact zcl=3) verified.")
 
-    # 4. Swiatkowski complex: every Table 1 value of NOTE.tex, computed over F_101 (for Q) and F_2
+    # 4. Swiatkowski complex: every Table 1 value of NOTE.tex, computed over F_101 and F_2
     K4_E = [(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
     W5_E = [(0,1),(0,2),(0,3),(0,4),(1,2),(2,3),(3,4),(1,4)]
     K5_E = [(0,1),(0,2),(0,3),(0,4),(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)]
@@ -572,7 +572,7 @@ def main():
     graphs = {"Theta_3": ([0,1], [(0,1)]*3, ()), "K_4": ([0,1,2,3], K4_E, (3,4,5)),
               "W_5": ([0,1,2,3,4], W5_E, (4,5,6,7)), "K_5": ([0,1,2,3,4], K5_E, ()),
               "K_{3,3}": ([0,1,2,3,4,5], K33_E, ())}
-    # (label, graph, k, beta(Q), beta(F_2), zcl_Q, zcl_F2, kind) as in Table 1
+    # (label, graph, k, beta(F_101), beta(F_2), zcl_F101, zcl_F2, kind) as in Table 1
     table1 = [
         ("4a", "Theta_3", 4, [1,3,1,0,0], [1,3,1,0,0], 2, 2, "cup0-both"),
         ("4b", "K_4", 3, [1,4,3,0], [1,4,3,0], 3, 3, "wheel"),

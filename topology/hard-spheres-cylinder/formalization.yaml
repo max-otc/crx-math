@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Homology of Hard Spheres in a Narrow Cylinder, 2 ≤ D < 1 + 2/√3"
+  description: "For unit-diameter hard spheres in the infinite cylinder ℝ × B²(D/2) with 2 ≤ D < 1 + 2/√3 and every n ≥ 0: the unordered configuration space of n spheres is acyclic over every field of characteristic not 2, its reduced integral homology is a direct sum of copies of ℤ/2, and its 𝔽₂-Betti numbers sum to (2^(n+1) + (−1)^n)/3; the ordered configuration space has torsion-free integral homology with exponential generating function G/(1 − t²x²G/2), where G is the Björner–Welker series of the no-3-equal spaces. The proof is on paper (NOTE.pdf, Theorem 2). The Lean 4 file (Init only, no Mathlib) checks the integer form of the three-sphere gap identity (Lemma 3), the identities ∂² = 0 and ∂h + h∂ = 2 on the integral chain model over words in 1, a, b with ∂b = 2a, and the word count 3J(n) = 2^(n+1) + (−1)^n. It does not formalize the configuration spaces."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.AT"
+    - "math.MG"
+  msc2020:
+    - "55R80"
+    - "52C17"
+sources:
+  - title: "Homology of Hard Spheres in a Narrow Cylinder, 2 ≤ D < 1 + 2/√3"
+    authors:
+      - "Max Guillabert"
+    type: "original-proof"
+    id: "NOTE.pdf"
+    location: "Theorem 2; Lemma 3"
+    relationship: "formalizes"
+    note: "The theorem is first presented in this note (13 December 2026). The Lean file formalizes the algebraic steps listed in README §5: Lemma 3 in integer form, the chain model of Theorem 2(2), the chain homotopy of Theorem 2(3)–(4) and the word count of Theorem 2(4). The real form of Lemma 3, Proposition 1, Theorem 4, Corollary 5, the ordered generating function and the passage from the chain homotopy to homology are on paper."
+  - title: "Configuration spaces of disks in an infinite strip"
+    authors:
+      - "Hannah Alpert"
+      - "Matthew Kahle"
+      - "Robert MacPherson"
+    type: "article"
+    id: "https://doi.org/10.1007/s41468-021-00070-6"
+    relationship: "background"
+    note: "J. Appl. Comput. Topol. 5 (2021); arXiv:1908.04241. Nearest prior work: disks in a 2D strip. At width 2 the unordered strip space has large rational homology; the cylinder space is rationally acyclic."
+  - title: "Configuration spaces of disks in a strip, twisted algebras, persistence, and other stories"
+    authors:
+      - "Hannah Alpert"
+      - "Fedor Manin"
+    type: "article"
+    id: "https://doi.org/10.2140/gt.2024.28.641"
+    location: "Open questions, item 1"
+    relationship: "background"
+    note: "Geom. Topol. 28 (2024); arXiv:2107.04574. Nearest posed question: configurations in a bundle E → B with at most w points per fibre. This result is a hard-sphere case with base ℝ and disk fibre."
+  - title: "Min-type Morse theory for configuration spaces of hard spheres"
+    authors:
+      - "Yuliy Baryshnikov"
+      - "Peter Bubenik"
+      - "Matthew Kahle"
+    type: "article"
+    id: "https://doi.org/10.1093/imrn/rnt012"
+    relationship: "background"
+    note: "Int. Math. Res. Not. IMRN (2014); arXiv:1108.3061. Hard spheres in bounded regions."
+  - title: "Configuration spaces of hard spheres"
+    authors:
+      - "O. B. Eriçok"
+      - "K. Ganesan"
+      - "J. K. Mason"
+    type: "article"
+    id: "https://doi.org/10.1103/physreve.104.055304"
+    relationship: "background"
+    note: "Phys. Rev. E 104 (2021), 055304; arXiv:2106.10315. Hard spheres in the 3-torus."
+  - title: "The homology of “k-equal” manifolds and related partition lattices"
+    authors:
+      - "A. Björner"
+      - "V. Welker"
+    type: "article"
+    id: "https://doi.org/10.1006/aima.1995.1012"
+    relationship: "background"
+    note: "Adv. Math. 110 (1995). The no-3-equal series G, used on paper for the ordered generating function. Not formalized."
+  - title: "Topological hypercovers and 𝔸¹-realizations"
+    authors:
+      - "Daniel Dugger"
+      - "Daniel C. Isaksen"
+    type: "article"
+    id: "https://doi.org/10.1007/s00209-003-0607-y"
+    relationship: "background"
+    note: "Math. Z. 246 (2004). Homotopy colimits of open covers, used on paper in Theorem 4. Not formalized."
+  - title: "Hard sphere packings within cylinders"
+    authors:
+      - "Lin Fu"
+      - "William Steinhardt"
+      - "Hao Zhao"
+      - "Joshua E. S. Socolar"
+      - "Patrick Charbonneau"
+    type: "article"
+    id: "https://doi.org/10.1039/c5sm02875b"
+    relationship: "background"
+    note: "Soft Matter 12 (2016); arXiv:1511.08472. The threshold 1 + 2/√3 in cylinder packings."
+  - title: "A solid-state theory for dense cylindrical packings of balls"
+    authors:
+      - "L. K. Davis"
+      - "A. R. Klotz"
+    type: "preprint"
+    id: "arXiv:2608.17850"
+    relationship: "background"
+    note: "August 2026. The threshold 1 + 2/√3 in cylinder packings. No DOI at the time of this release."
+related_formalizations:
+  - id: "https://github.com/leanprover/lean4"
+    relationship: "builds-on"
+    note: "Lean 4.35.0, Init only. No Mathlib and no other library."
+status:
+  scope: "The algebraic steps of NOTE.pdf, Theorem 2: the integer gap identity, the integral chain model identities and the word count. The configuration spaces, the open cover, the homotopy colimit, the equivariant cellular model and the passage to homology over each field are on paper and are not formalized."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  main_results:
+    - declaration: "HardSpheresCylinder.jung_three_points_sq_sum"
+      file: "HardSpheresCylinder.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "HardSpheresCylinder.three_spheres_z_gap_sq"
+      file: "HardSpheresCylinder.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "HardSpheresCylinder.d_sq_zero"
+      file: "HardSpheresCylinder.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "HardSpheresCylinder.homotopy_eq_two_id"
+      file: "HardSpheresCylinder.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "HardSpheresCylinder.jacobsthal_closed_form"
+      file: "HardSpheresCylinder.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: "other"
+      tool_setup: "AI systems. The statement, the proof, the Lean file and verify.py were drafted with an AI system. The literature search was run with AI tools on 13 December 2026. A second, different AI system re-read the proof, recomputed the cell models and checked prior work."
+  notes: "No human mathematician has yet checked the proof."
+fidelity:
+  divergences: "Lemma 3 is checked in integer form, on squared distances over Int, not over the reals. The chain model is checked on integer chains over words in 1, a, b; its identification with the cellular chains of the configuration space (Theorem 4) is on paper. J is defined by J(n+2) = J(n+1) + 2J(n), and 3J(n) = 2^(n+1) + (−1)^n is proved for every n; its equality with the number of words of weight n is checked for n ≤ 6 in Tests.lean and proved on paper. The literature results (Björner–Welker, Dugger–Isaksen) enter only the paper steps; no main result in this file depends on them."
+review:
+  status: "self-assessed"
+  notes: "lake comparator (Lean 4.35.0, bubblewrap sandbox, comparator.log): 5 of 5 theorems accepted; a copy of Challenge.lean with one statement changed is rejected. Independent kernel replay (kernel-replay.log, 14 December 2026): nanoda 0.4.19 type-checks 59,448 declarations with no error (the 58,015 lean4export entries of the module and its imports, with constructors and recursors counted separately, less the skipped sorryAx); lean4checker replays the module, and with --fresh its whole import closure. Tests.lean: 14 must-hold and 10 must-fail checks against the definitions (tests.log); a copy with one value changed is rejected. A second AI system re-read the proof (README §7). No human referee has reviewed the proof."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

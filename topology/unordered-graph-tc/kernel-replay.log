@@ -1,0 +1,192 @@
+# kernel-replay.log: unordered-graph-tc
+date_utc: 2026-12-14T06:44:05Z
+uname -m: aarch64
+lean --version: Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+limits: LEAN_NUM_THREADS=1; systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0
+
+## tools (all from the Lean 4.35.0 toolchain, leanprover/lean4 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc)
+nanoda_bin --help | head -1: nanoda_bin 0.4.19   (independent type checker in Rust, github.com/ammkrn/nanoda_lib)
+leanexport: {"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"eb6cafb7290e8bd5f2937522d8d804f58f02bafc","version":"4.35.0"}}}
+leanchecker: lean4checker as shipped in the toolchain (replays declarations into a fresh environment)
+$ sha256sum <toolchain>/bin/{nanoda_bin,leanexport,leanchecker}
+c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610  nanoda_bin
+51fbcd9a90f152d4a166984fe03416a007ba0e69ecd45352dbd1cc269225e5d2  leanexport
+525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c  leanchecker
+
+$ sha256sum Challenge.lean UnorderedGraphTC.lean lakefile.toml lean-toolchain comparator.json   (same as comparator.log)
+5bf2bbfbe5b1fb4ab9433909ad710b642e9a63c95c689c0a88d61ba79f8ee4c8  Challenge.lean
+9b6507ba293b17f56e48734aa931460b7bd3a030bac3f062ae5485b3343b31b7  UnorderedGraphTC.lean
+72a20b1d109eb183db6082a1fea5ef4fa6c8dc0e045145bc11e880dcb7691585  lakefile.toml
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+0f3bfbf053782972c8b736cce80ee5b78c223686793456d20ff98d93c6634f11  comparator.json
+
+$ lake build UnorderedGraphTC
+Build completed successfully (3 jobs).
+rc=0
+
+## 1. nanoda: export the module with its import closure, type-check every declaration, print the compared statements back
+$ cat nanoda.json
+{
+  "export_file_path": "./UnorderedGraphTC.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "unpermitted_axiom_hard_error": false,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": ["UnorderedGraphTC.UD2_K4_collapses_1D", "UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D", "UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3", "UnorderedGraphTC.codim1_isotropic_zd4_zero"],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}
+
+$ lake env leanexport UnorderedGraphTC > UnorderedGraphTC.ndjson
+rc=0
+lines: 6460679; sha256: a5929113b4eaa33807d86c2ab1704cbd59d9ea2f48add249fe52561f4f40e0f1
+declarations in the export by kind:
+      4 {"axiom"
+  15174 {"def"
+    604 {"inductive"
+    244 {"opaque"
+      4 {"quot"
+  41931 {"thm"
+declarations in the export, total: 57961
+compared theorems (comparator.json): name component present in the export
+  UnorderedGraphTC.UD2_K4_collapses_1D: 1
+  UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D: 1
+  UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3: 1
+  UnorderedGraphTC.codim1_isotropic_zd4_zero: 1
+
+$ nanoda_bin nanoda.json
+theorem UnorderedGraphTC.UD2_K4_collapses_1D :
+  let v0 : List UnorderedGraphTC.Cell0 := UnorderedGraphTC.ud0 (OfNat.ofNat 4) (OfNat.ofNat 2);
+  let e1 : List UnorderedGraphTC.Cell1 :=
+    UnorderedGraphTC.ud1 (OfNat.ofNat 4) UnorderedGraphTC.K4_edges (OfNat.ofNat 2);
+  let q2 : List UnorderedGraphTC.Cell2 :=
+    UnorderedGraphTC.ud2 (OfNat.ofNat 4) UnorderedGraphTC.K4_edges (OfNat.ofNat 2);
+  And (Eq (List.length v0) (OfNat.ofNat 6))
+    (And (Eq (List.length e1) (OfNat.ofNat 12))
+      (And (Eq (List.length q2) (OfNat.ofNat 3))
+        (Eq (UnorderedGraphTC.canCollapseAllSquares (OfNat.ofNat 5) q2) Bool.true))) :=
+  _
+
+theorem UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D :
+  let q2 : List UnorderedGraphTC.Cell2 :=
+    UnorderedGraphTC.ud2 (OfNat.ofNat 5) UnorderedGraphTC.K23_edges (OfNat.ofNat 2);
+  let q3 : List UnorderedGraphTC.Cell2 :=
+    UnorderedGraphTC.ud2 (OfNat.ofNat 5) UnorderedGraphTC.K23_edges (OfNat.ofNat 3);
+  And (Eq (List.length (UnorderedGraphTC.ud0 (OfNat.ofNat 5) (OfNat.ofNat 2))) (OfNat.ofNat 10))
+    (And
+      (Eq (List.length (UnorderedGraphTC.ud1 (OfNat.ofNat 5) UnorderedGraphTC.K23_edges (OfNat.ofNat 2)))
+        (OfNat.ofNat 18))
+      (And (Eq (List.length q2) (OfNat.ofNat 6))
+        (And (Eq (UnorderedGraphTC.canCollapseAllSquares (OfNat.ofNat 10) q2) Bool.true)
+          (And (Eq (List.length (UnorderedGraphTC.ud0 (OfNat.ofNat 5) (OfNat.ofNat 3))) (OfNat.ofNat 10))
+            (And
+              (Eq (List.length (UnorderedGraphTC.ud1 (OfNat.ofNat 5) UnorderedGraphTC.K23_edges (OfNat.ofNat 3)))
+                (OfNat.ofNat 18))
+              (And (Eq (List.length q3) (OfNat.ofNat 6))
+                (Eq (UnorderedGraphTC.canCollapseAllSquares (OfNat.ofNat 10) q3) Bool.true))))))) :=
+  _
+
+theorem UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3 :
+  let v0 : List UnorderedGraphTC.Cell0 := UnorderedGraphTC.ud0 (OfNat.ofNat 6) (OfNat.ofNat 3);
+  let e1 : List UnorderedGraphTC.Cell1 :=
+    UnorderedGraphTC.ud1 (OfNat.ofNat 6) UnorderedGraphTC.K24_edges (OfNat.ofNat 3);
+  let q2 : List UnorderedGraphTC.Cell2 :=
+    UnorderedGraphTC.ud2 (OfNat.ofNat 6) UnorderedGraphTC.K24_edges (OfNat.ofNat 3);
+  let allF : List UnorderedGraphTC.Cell1 := List.flatMap UnorderedGraphTC.sqFaces q2;
+  And (Eq (List.length v0) (OfNat.ofNat 20))
+    (And (Eq (List.length e1) (OfNat.ofNat 48))
+      (And (Eq (List.length q2) (OfNat.ofNat 24))
+        (And
+          (Eq
+            (HAdd.hAdd (HSub.hSub (Int.ofNat (List.length v0)) (Int.ofNat (List.length e1)))
+              (Int.ofNat (List.length q2))) (Neg.neg (OfNat.ofNat 4)))
+          (Eq
+            (List.all e1
+              (fun (e : UnorderedGraphTC.Cell1) =>
+              BEq.beq
+                (List.length
+                  (List.filter
+                    (fun (x._@.UnorderedGraphTC.2024486409._hygCtx._hyg.81 : UnorderedGraphTC.Cell1) =>
+                    BEq.beq x._@.UnorderedGraphTC.2024486409._hygCtx._hyg.81 e) allF)) (OfNat.ofNat 2)))
+            Bool.true)))) :=
+  _
+
+theorem UnorderedGraphTC.codim1_isotropic_zd4_zero (l1 l2 l3 l4 x1 x2 x3 x4 y1 y2 y3 y4 : Int) :
+  let c : Int → Int → Int → Int → Int :=
+    fun (la lb xa xb : Int) => HSub.hSub (HMul.hMul la xb) (HMul.hMul lb xa);
+  Eq
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HSub.hSub
+          (HSub.hSub (HAdd.hAdd (HMul.hMul (c l1 l2 x1 x2) (c l3 l4 y3 y4)) (HMul.hMul (c l3 l4 x3 x4) (c l1 l2 y1 y2)))
+            (HMul.hMul (c l1 l3 x1 x3) (c l2 l4 y2 y4))) (HMul.hMul (c l2 l4 x2 x4) (c l1 l3 y1 y3)))
+        (HMul.hMul (c l1 l4 x1 x4) (c l2 l3 y2 y3))) (HMul.hMul (c l2 l3 x2 x3) (c l1 l4 y1 y4))) (OfNat.ofNat 0) :=
+  _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 59390 declarations with no errors, skipping exported but unpermitted axioms ["sorryAx"]
+rc=0
+wall_s: 24.5
+
+## 1b. must-fail control: the same export with propext removed from permitted_axioms
+$ diff nanoda.json nanoda-control.json
+4c4
+<   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+---
+>   "permitted_axioms": ["Quot.sound", "Classical.choice"],
+8,9d7
+<   "pp_declars": ["UnorderedGraphTC.UD2_K4_collapses_1D", "UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D", "UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3", "UnorderedGraphTC.codim1_isotropic_zd4_zero"],
+<   "pp_to_stdout": true,
+$ nanoda_bin nanoda-control.json
+
+thread 'main' (163606) panicked at src/tc.rs:230:13:
+declaration not found in infer_const, propext
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+rc=101
+
+## 2. leanchecker (lean4checker): replay the module's declarations, then the whole closure
+$ lake env leanchecker UnorderedGraphTC
+
+rc=0
+
+$ lake env leanchecker --fresh UnorderedGraphTC
+
+rc=0
+wall_s: 24.1
+
+## declaration count (Lean environment)
+$ lake env lean --run Count.lean UnorderedGraphTC
+UnorderedGraphTC: 50 declarations in the module (11 theorems)
+UnorderedGraphTC: 66022 declarations in the module and its imports
+rc=0
+
+SUMMARY nanoda_rc=0 nanoda_control_rc=101 control_rejected=yes leanchecker_rc=0 leanchecker_fresh_rc=0
+end_utc: 2026-12-14T06:45:08Z
+
+## notes
+sorryAx is declared in Init and therefore present in the export; nanoda skips it as unpermitted. No compared theorem depends on it (axiom lists in comparator.log).
+The nanoda version line comes from `nanoda_bin --help` (line 1); `--version` reads its argument as a configuration path.
+Declaration counts: nanoda counts each constructor and recursor of an inductive type as its own declaration: 57,961 export entries + 824 constructors + 606 recursors - 1 skipped sorryAx = 59,390 checked.
+The replay command runs inside the project environment (`lake env nanoda_bin nanoda.json`); outside `lake env` the binary is not on the path (rc 127).
+
+## appendix: Count.lean (scratch file used above, not part of the folder)
+import Lean
+open Lean
+
+/-- Print the number of declarations in a module and in its import closure. -/
+def main (args : List String) : IO Unit := do
+  let mod := args.head!.toName
+  initSearchPath (← findSysroot)
+  let env ← importModules #[{ module := mod }] {} 0
+  let some idx := env.getModuleIdx? mod | throw <| IO.userError s!"module {mod} not found"
+  let names := env.header.moduleData[idx.toNat]!.constNames
+  let thms := names.filter fun n => (env.find? n).any (·.isTheorem)
+  IO.println s!"{mod}: {names.size} declarations in the module ({thms.size} theorems)"
+  let total := env.constants.fold (fun k _ _ => k + 1) 0
+  IO.println s!"{mod}: {total} declarations in the module and its imports"

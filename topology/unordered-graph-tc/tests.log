@@ -1,0 +1,52 @@
+# tests.log: unordered-graph-tc
+date_utc: 2026-12-14T07:30:34Z
+uname -m: aarch64
+lean --version: Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+limits: LEAN_NUM_THREADS=1; systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0
+
+$ sha256sum Tests.lean
+fd654b33f3ccfd9d2d2b687f83217c1572ef8c7152336f26319cb43adceb5f80  Tests.lean
+
+$ lake build UnorderedGraphTC
+Build completed successfully (3 jobs).
+rc=0
+
+$ lake env lean Tests.lean
+rc=0
+wall_s: 0.76
+
+$ lake env lean -DwarningAsError=true Tests.lean
+rc=0
+
+$ grep -c "^example" Tests.lean
+21
+$ grep -cE "^/-- Must hold" Tests.lean; grep -cE "^/-- Must fail" Tests.lean
+13
+8
+$ grep -nE "sorry|native_decide|admit" Tests.lean
+rc=1 (1 = no match)
+
+## must-fail control: Tests.lean copy outside the folder (../control/unordered-graph-tc), one must-hold value changed
+
+$ diff -u Tests.lean ../control/unordered-graph-tc/Tests.lean
+--- Tests.lean
++++ ../control/unordered-graph-tc/Tests.lean
+@@ -33,7 +33,7 @@
+ 
+ /-- Must hold: the subset counts of a 6-set are the binomial coefficients. -/
+ example : (List.range 7).map (fun k => (chooseSubsets k (List.range 6)).length) =
+-    [1, 6, 15, 20, 15, 6, 1] := by decide
++    [1, 6, 15, 21, 15, 6, 1] := by decide
+ 
+ /-- Must fail: `{0, 1, 2}` has three 2-subsets, not four. -/
+ example : ¬ (chooseSubsets 2 [0, 1, 2]).length = 4 := by decide
+rc=1
+
+$ lake env lean ../control/unordered-graph-tc/Tests.lean
+../control/unordered-graph-tc/Tests.lean:36:35: error: Tactic `decide` proved that the proposition
+  List.map (fun k => (chooseSubsets k (List.range 6)).length) (List.range 7) = [1, 6, 15, 21, 15, 6, 1]
+is false
+rc=1
+
+SUMMARY tests_rc=0 control_rc=1 control_rejected=yes
+end_utc: 2026-12-14T07:30:37Z

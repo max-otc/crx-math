@@ -1,0 +1,218 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Topological Complexity of Three Unordered Points on a Banana Graph: TC(B_3(Θ_m)) = 4 for m ≥ 5"
+  description: "Let Θ_m be the banana graph (two vertices joined by m edges) and B_k(Θ_m) its unordered configuration space of k points. With reduced topological complexity, TC(B_3(Θ_m)) = 4 for every m ≥ 5. With known results this gives, for every m ≥ 4, TC(B_k(Θ_m)) = 2 for k = 1, 2 and 4 for k ≥ 3, so the unordered stable range of Θ_m starts at k = 3. The proof is on paper (NOTE.pdf, Theorem 1): the discrete model UD_3(K_{2,m}) has dimension 2, so TC ≤ 4; explicit integral genus-3 surface cycles span H_2(Y, X; ℚ) for X = UD_3(K_{2,m−1}) ⊂ Y = UD_3(K_{2,m}), so Farber's zero-divisor product lifts and TC ≥ 4. The Lean 4 file (Init only, no Mathlib) checks cell counts, three finite collapses and one integer identity. The case m ≥ 5 is not in Lean."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.AT"
+    - "math.GR"
+  msc2020:
+    - "55M30"
+    - "55R80"
+    - "20F36"
+sources:
+  - title: "Topological Complexity of Three Unordered Points on a Banana Graph: TC(B_3(Θ_m)) = 4 for m ≥ 5"
+    authors:
+      - "Max Guillabert"
+    type: "original-proof"
+    id: "NOTE.pdf"
+    location: "Theorem 1; Proposition 2"
+    relationship: "formalizes"
+    note: "The theorem is first presented in this note (13 December 2026). The Lean file formalizes the finite steps listed in README §5: the collapses of UD_2(K_4), UD_2(K_{2,3}) and UD_3(K_{2,3}) (Proposition 2(1)), the cell counts and edge-square incidence of UD_3(K_{2,4}) (Theorem 1(2a)) and the integer identity of Proposition 2(2). The relative-cycle argument for every m ≥ 5 and the lift of the zero-divisor product are on paper."
+  - title: "Characteristics of graph braid groups"
+    authors:
+      - "Ki Hyoung Ko"
+      - "Hyo Won Park"
+    type: "article"
+    id: "https://doi.org/10.1007/s00454-012-9459-8"
+    location: "Example 4.3"
+    relationship: "background"
+    note: "Discrete Comput. Geom. 48 (2012); arXiv:1101.2648. UD_3(Θ_4) is the closed orientable surface of genus 3. Used on paper for the case m = 4 of the corollary."
+  - title: "Topological complexity of motion planning"
+    authors:
+      - "Michael Farber"
+    type: "article"
+    id: "https://doi.org/10.1007/s00454-002-0760-9"
+    relationship: "background"
+    note: "Discrete Comput. Geom. 29 (2003). The zero-divisor cup-length lower bound and the dimension upper bound, used on paper. Not formalized."
+  - title: "Abrams's stable equivalence for graph braid groups"
+    authors:
+      - "Paul Prue"
+      - "Travis Scrimshaw"
+    type: "article"
+    id: "https://doi.org/10.1016/j.topol.2014.09.009"
+    relationship: "background"
+    note: "Topology Appl. 178 (2014); arXiv:0909.5511. The subdivision bound k − 1: UD_k(K_{2,m}) is homotopy equivalent to B_k(Θ_m) for k ≤ 3. Used on paper. Not formalized."
+  - title: "On the stabilization of the topological complexity of graph braid groups"
+    authors:
+      - "Ben Knudsen"
+    type: "article"
+    id: "https://doi.org/10.1007/s41468-026-00232-4"
+    relationship: "background"
+    note: "J. Appl. Comput. Topol. (2026); arXiv:2302.04346. The stable range; gives the case k ≥ 4 of the corollary. Used on paper. Not formalized."
+  - title: "Farber's conjecture and beyond"
+    authors:
+      - "Ben Knudsen"
+    type: "article"
+    id: "https://doi.org/10.4171/esiam/4/12"
+    relationship: "background"
+    note: "EMS Ser. Ind. Appl. Math. 4 (2024); arXiv:2402.03022. Survey, §6. This result gives data for its Problems 4 (stable threshold) and 5 (small k)."
+  - title: "Products of free groups inside graph braid groups"
+    authors:
+      - "Kasia Jankiewicz"
+      - "Kevin Schreve"
+    type: "article"
+    id: "https://doi.org/10.1007/s00209-025-03871-y"
+    relationship: "background"
+    note: "Math. Z. 311 (2025); arXiv:2404.08863. The stable range."
+  - title: "Topological complexity of configuration spaces of fully articulated graphs and banana graphs"
+    authors:
+      - "Daniel Lütgehetmann"
+      - "David Recio-Mitter"
+    type: "article"
+    id: "https://doi.org/10.1007/s00454-019-00105-x"
+    location: "Theorem B"
+    relationship: "background"
+    note: "Discrete Comput. Geom. 65 (2021); arXiv:1806.00659. The ordered threshold 3."
+  - title: "Edge stabilization in the homology of graph braid groups"
+    authors:
+      - "Byung Hee An"
+      - "Gabriel Drummond-Cole"
+      - "Ben Knudsen"
+    type: "article"
+    id: "https://doi.org/10.2140/gt.2020.24.421"
+    relationship: "background"
+    note: "Geom. Topol. 24 (2020); arXiv:1806.05585. Betti numbers of B_k(Θ_m)."
+  - title: "The homology of configuration spaces of trees with loops"
+    authors:
+      - "Safia Chettih"
+      - "Daniel Lütgehetmann"
+    type: "article"
+    id: "https://doi.org/10.2140/agt.2018.18.2443"
+    relationship: "background"
+    note: "Algebr. Geom. Topol. 18 (2018); arXiv:1612.08290. With Wiltshire-Gordon: Conf_3(Θ_4) is S_3-equivalent to the closed surface of genus 13."
+  - title: "Models for configuration space in a simplicial complex"
+    authors:
+      - "John D. Wiltshire-Gordon"
+    type: "article"
+    id: "https://doi.org/10.4064/cm7331-5-2018"
+    relationship: "background"
+    note: "Colloq. Math. 155 (2019); arXiv:1706.06626. With Chettih–Lütgehetmann: Conf_3(Θ_4) is S_3-equivalent to the closed surface of genus 13."
+  - title: "Non-abelian quantum statistics on graphs"
+    authors:
+      - "Tomasz Maciążek"
+      - "Adam Sawicki"
+    type: "article"
+    id: "https://doi.org/10.1007/s00220-019-03583-5"
+    relationship: "background"
+    note: "Commun. Math. Phys. 371 (2019); arXiv:1806.02846. Betti numbers of B_3(Θ_m), with An–Drummond-Cole–Knudsen."
+  - title: "Higher dimensional graph braid groups"
+    authors:
+      - "E. Appiah"
+      - "P. Dani"
+      - "Y. Ge"
+      - "S. Hudson"
+      - "A. Jain"
+      - "J. Lemoine"
+      - "C. Murphy"
+      - "E. Murray"
+      - "S. Pandikkadan"
+      - "K. Schreve"
+      - "H. Vo"
+    type: "preprint"
+    id: "arXiv:2403.08623"
+    relationship: "background"
+    note: "2024. §5.1: the f-vector (20, 48, 24) of UD_3(Θ_4). No DOI at the time of this release."
+  - title: "Configuration spaces and braid groups of graphs"
+    authors:
+      - "A. Abrams"
+    type: "thesis"
+    id: "Ph.D. thesis, University of California, Berkeley (2000)"
+    relationship: "background"
+    note: "Abrams' k + 1 path bound for the discrete model, refined by Prue–Scrimshaw."
+  - title: "Negative curvature in graph braid groups"
+    authors:
+      - "Anthony Genevois"
+    type: "article"
+    id: "https://doi.org/10.1142/s0218196721500053"
+    relationship: "background"
+    note: "Internat. J. Algebra Comput. 31 (2021); arXiv:1912.10674. B_2(Θ_m) is homotopy equivalent to a wedge of circles."
+  - title: "An algorithmic discrete gradient field and the cohomology algebra of configuration spaces of two points on complete graphs"
+    authors:
+      - "Emilio J. González"
+      - "Jesús González"
+    type: "article"
+    id: "https://doi.org/10.2140/agt.2024.24.3719"
+    relationship: "background"
+    note: "Algebr. Geom. Topol. 24 (2024); arXiv:2207.07046. The cohomology ring of Conf_2(K_m); all its topological complexities are maximal for m ≥ 4."
+  - title: "Topological complexity of unordered configuration spaces of certain graphs"
+    authors:
+      - "Steven Scheirer"
+    type: "article"
+    id: "https://doi.org/10.1016/j.topol.2020.107382"
+    relationship: "background"
+    note: "Topology Appl. 285 (2020), 107382; arXiv:1905.12838. Stable unordered theory."
+  - title: "Estimates for homological dimension of configuration spaces of graphs"
+    authors:
+      - "Jacek Świątkowski"
+    type: "article"
+    id: "https://doi.org/10.4064/cm89-1-5"
+    relationship: "background"
+    note: "Colloq. Math. 89 (2001). The Świątkowski complex, used in verify.py for the zero-divisor cup-length checks of Table 1."
+related_formalizations:
+  - id: "https://github.com/leanprover/lean4"
+    relationship: "builds-on"
+    note: "Lean 4.35.0, Init only. No Mathlib and no other library."
+status:
+  scope: "Finite steps of NOTE.pdf, Theorem 1 and Proposition 2: three collapses, the cell counts and edge-square incidence of UD_3(K_{2,4}), and one integer identity. The case m ≥ 5, the Prue–Scrimshaw equivalence, the vertex links and orientability of the genus-3 surface, the relative-cycle proof, the lift of the zero-divisor product, Farber's theorem and Knudsen's theorem are on paper and are not formalized."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  main_results:
+    - declaration: "UnorderedGraphTC.UD2_K4_collapses_1D"
+      file: "UnorderedGraphTC.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "UnorderedGraphTC.UD2_UD3_Theta3_collapse_1D"
+      file: "UnorderedGraphTC.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "UnorderedGraphTC.UD3_Theta4_closed_surface_Sigma3"
+      file: "UnorderedGraphTC.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "UnorderedGraphTC.codim1_isotropic_zd4_zero"
+      file: "UnorderedGraphTC.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: "other"
+      tool_setup: "AI systems. The statement, the proof, the Lean file and verify.py were drafted with an AI system. The literature search was run with AI tools on 13 December 2026. A second, different AI system re-read the proof, recomputed the Betti numbers and cup-lengths and checked prior work."
+  notes: "No human mathematician has yet checked the proof."
+fidelity:
+  divergences: "The Lean file checks finite instances only; the case m ≥ 5 is not in Lean. For UD_3(K_{2,4}) Lean checks the f-vector (20, 48, 24), χ = −4 and that every edge lies in exactly 2 squares; the vertex links and orientability are checked in verify.py, not in Lean. The relative cycles are checked in verify.py for m ≤ 7 and proved on paper for every m ≥ 5. The literature results (Prue–Scrimshaw, Farber, Ko–Park, Knudsen) enter only the paper steps; no main result in this file depends on them."
+review:
+  status: "self-assessed"
+  notes: "lake comparator (Lean 4.35.0, bubblewrap sandbox, comparator.log): 4 of 4 theorems accepted; a copy of Challenge.lean with one statement changed is rejected. Independent kernel replay (kernel-replay.log, 14 December 2026): nanoda 0.4.19 type-checks 59,390 declarations with no error (the 57,961 lean4export entries of the module and its imports, with constructors and recursors counted separately, less the skipped sorryAx); lean4checker replays the module, and with --fresh its whole import closure. Tests.lean: 13 must-hold and 8 must-fail checks against the definitions (tests.log); a copy with one value changed is rejected. A second AI system re-read the proof (README §7). No human referee has reviewed the proof."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

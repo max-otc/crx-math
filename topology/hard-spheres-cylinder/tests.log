@@ -1,0 +1,52 @@
+# tests.log: hard-spheres-cylinder
+date_utc: 2026-12-14T07:36:25Z
+uname -m: aarch64
+lean --version: Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+limits: LEAN_NUM_THREADS=1; systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0
+
+$ sha256sum Tests.lean
+1694c90de00a8cd0fda9428c03fd165ccd69f78612ceebfaac58370cd9718856  Tests.lean
+
+$ lake build HardSpheresCylinder
+Build completed successfully (3 jobs).
+rc=0
+
+$ lake env lean Tests.lean
+rc=0
+wall_s: 0.35
+
+$ lake env lean -DwarningAsError=true Tests.lean
+rc=0
+
+$ grep -c "^example" Tests.lean
+24
+$ grep -cE "^/-- Must hold" Tests.lean; grep -cE "^/-- Must fail" Tests.lean
+14
+10
+$ grep -nE "sorry|native_decide|admit" Tests.lean
+rc=1 (1 = no match)
+
+## must-fail control: Tests.lean copy outside the folder (../control/hard-spheres-cylinder), one must-hold value changed
+
+$ diff -u Tests.lean ../control/hard-spheres-cylinder/Tests.lean
+--- Tests.lean
++++ ../control/hard-spheres-cylinder/Tests.lean
+@@ -121,7 +121,7 @@
+ /-! ## `jacobsthal`: values and the word count -/
+ 
+ /-- Must hold: the first eight values. -/
+-example : (List.range 8).map jacobsthal = [1, 1, 3, 5, 11, 21, 43, 85] := by decide
++example : (List.range 8).map jacobsthal = [1, 1, 3, 5, 11, 21, 43, 86] := by decide
+ 
+ /-- Must fail: `jacobsthal 5` is not `22`. -/
+ example : ¬ jacobsthal 5 = 22 := by decide
+rc=1
+
+$ lake env lean ../control/hard-spheres-cylinder/Tests.lean
+../control/hard-spheres-cylinder/Tests.lean:124:77: error: Tactic `decide` proved that the proposition
+  List.map jacobsthal (List.range 8) = [1, 1, 3, 5, 11, 21, 43, 86]
+is false
+rc=1
+
+SUMMARY tests_rc=0 control_rc=1 control_rejected=yes
+end_utc: 2026-12-14T07:36:26Z

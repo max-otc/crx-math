@@ -26,6 +26,9 @@ The proof is on paper ([`NOTE.pdf`](NOTE.pdf), Theorem 1). Lean checks cell coun
 | [`Challenge.lean`](Challenge.lean), [`comparator.json`](comparator.json) | Main statements with `sorry`; theorem names and permitted axioms for `lake comparator` |
 | [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json) | Lake package, no dependencies |
 | [`comparator.log`](comparator.log) | Log of the `lake comparator` run (§4) |
+| [`Tests.lean`](Tests.lean), [`tests.log`](tests.log) | Must-hold and must-fail checks on the Lean definitions; log of their run |
+| [`kernel-replay.log`](kernel-replay.log) | Second-kernel replay of every declaration (nanoda, lean4checker) |
+| [`formalization.yaml`](formalization.yaml) | Sources with DOIs, files, axioms and comparator settings (schema v0.4) |
 
 ## 3. Summary
 
@@ -102,13 +105,13 @@ Novelty check (2026-12-13 14:38 ET): a targeted search of arXiv TeX sources, arX
 
 Prior work:
 
-- **Ko and Park** (`arXiv:1101.2648`, Example 4.3): $\mathrm{UD}_3(\Theta_4)$ is the closed orientable surface of genus 3; with **Farber** (*Discrete Comput. Geom.* 29 (2003)) this gives $\operatorname{TC}(B_3(\Theta_4)) = 4$. Also Chettih–Lütgehetmann (`arXiv:1612.08290`), Wiltshire-Gordon (`arXiv:1706.06626`), Maciążek–Sawicki (`arXiv:1806.02846`), Appiah et al. (`arXiv:2403.08623`, $f$-vector) and Jain–Vo (`arXiv:2603.07807`).
-- **An, Drummond-Cole and Knudsen** (`arXiv:1806.05585`): Betti numbers of $B_k(\Theta_m)$.
-- **Lütgehetmann and Recio-Mitter** (`arXiv:1806.00659`, Theorem B): the ordered threshold 3.
-- **Knudsen** (`arXiv:2302.04346`) and **Jankiewicz and Schreve** (`arXiv:2404.08863`): the stable range.
-- **Prue and Scrimshaw** (`arXiv:0909.5511`): the subdivision bound $k - 1$.
+- **Ko and Park** (`arXiv:1101.2648`, doi:[10.1007/s00454-012-9459-8](https://doi.org/10.1007/s00454-012-9459-8), Example 4.3): $\mathrm{UD}_3(\Theta_4)$ is the closed orientable surface of genus 3; with **Farber** (*Discrete Comput. Geom.* 29 (2003), doi:[10.1007/s00454-002-0760-9](https://doi.org/10.1007/s00454-002-0760-9)) this gives $\operatorname{TC}(B_3(\Theta_4)) = 4$. Also Chettih–Lütgehetmann (`arXiv:1612.08290`, doi:[10.2140/agt.2018.18.2443](https://doi.org/10.2140/agt.2018.18.2443)), Wiltshire-Gordon (`arXiv:1706.06626`, doi:[10.4064/cm7331-5-2018](https://doi.org/10.4064/cm7331-5-2018)), Maciążek–Sawicki (`arXiv:1806.02846`, doi:[10.1007/s00220-019-03583-5](https://doi.org/10.1007/s00220-019-03583-5)), Appiah et al. (`arXiv:2403.08623`, $f$-vector) and Jain–Vo (`arXiv:2603.07807`).
+- **An, Drummond-Cole and Knudsen** (`arXiv:1806.05585`, doi:[10.2140/gt.2020.24.421](https://doi.org/10.2140/gt.2020.24.421)): Betti numbers of $B_k(\Theta_m)$.
+- **Lütgehetmann and Recio-Mitter** (`arXiv:1806.00659`, doi:[10.1007/s00454-019-00105-x](https://doi.org/10.1007/s00454-019-00105-x), Theorem B): the ordered threshold 3.
+- **Knudsen** (`arXiv:2302.04346`, doi:[10.1007/s41468-026-00232-4](https://doi.org/10.1007/s41468-026-00232-4)) and **Jankiewicz and Schreve** (`arXiv:2404.08863`, doi:[10.1007/s00209-025-03871-y](https://doi.org/10.1007/s00209-025-03871-y)): the stable range.
+- **Prue and Scrimshaw** (`arXiv:0909.5511`, doi:[10.1016/j.topol.2014.09.009](https://doi.org/10.1016/j.topol.2014.09.009)): the subdivision bound $k - 1$.
 
-Credits: Abrams (thesis, 2000), Genevois (`arXiv:1912.10674`), González–González (`arXiv:2207.07046`), Scheirer (`arXiv:1905.12838`) and Świątkowski (*Colloq. Math.* 89 (2001)).
+Credits: Abrams (thesis, 2000), Genevois (`arXiv:1912.10674`, doi:[10.1142/s0218196721500053](https://doi.org/10.1142/s0218196721500053)), González–González (`arXiv:2207.07046`, doi:[10.2140/agt.2024.24.3719](https://doi.org/10.2140/agt.2024.24.3719)), Scheirer (`arXiv:1905.12838`, doi:[10.1016/j.topol.2020.107382](https://doi.org/10.1016/j.topol.2020.107382)) and Świątkowski (*Colloq. Math.* 89 (2001), doi:[10.4064/cm89-1-5](https://doi.org/10.4064/cm89-1-5)).
 
 ## 7. AI Role and Responsibility
 

@@ -14,7 +14,7 @@ Let $\operatorname{Conf}_n^{\mathrm{cyl}}(D)$ and $\operatorname{UConf}_n^{\math
 
 Full statement, with the integral chain model and the torsion-rank generating function: [`NOTE.pdf`](NOTE.pdf), Theorem 2. For $1 \le D < 2$ the unordered space is contractible (Proposition 1). Both results hold verbatim in the finite cylinder $[0, \ell] \times B^2(D/2)$ with flat ends for $\ell \ge n$, and in the half-infinite cylinder (Corollary 5).
 
-The proof is on paper. Lean checks the integer gap identity, the chain-level identities and the word count (§5); it does not formalise the configuration spaces.
+The proof is on paper. Lean checks the integer gap identity, the chain-level identities and the closed form of $J(n)$ (§5), and the word count for $n \le 6$; it does not formalise the configuration spaces.
 
 ## 2. Files
 
@@ -27,6 +27,9 @@ The proof is on paper. Lean checks the integer gap identity, the chain-level ide
 | [`Challenge.lean`](Challenge.lean), [`comparator.json`](comparator.json) | Main statements with `sorry`; theorem names and permitted axioms for `lake comparator` |
 | [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json) | Lake package, no dependencies |
 | [`comparator.log`](comparator.log) | Log of the `lake comparator` run (§4) |
+| [`Tests.lean`](Tests.lean), [`tests.log`](tests.log) | Must-hold and must-fail checks on the Lean definitions; log of their run |
+| [`kernel-replay.log`](kernel-replay.log) | Second-kernel replay of every declaration (nanoda, lean4checker) |
+| [`formalization.yaml`](formalization.yaml) | Sources with DOIs, files, axioms and comparator settings (schema v0.4) |
 | [`LIFT-LOG.md`](LIFT-LOG.md) | Extensions tried after the proof: the one that holds (Corollary 5) and why the others fail |
 
 ## 3. Summary
@@ -101,11 +104,11 @@ Novelty check (2026-12-13 14:38 ET): a targeted search of arXiv TeX sources, Ope
 
 Nearest prior work:
 
-- **Alpert, Kahle and MacPherson** (`arXiv:1908.04241`) and **Alpert and Manin** (`arXiv:2107.04574`): disks in a 2D strip. At width 2 the unordered strip space has large rational homology; the cylinder is rationally acyclic.
-- **Ericok, Ganesan and Mason** (`arXiv:2106.10315`): hard spheres in the 3-torus.
-- **Baryshnikov, Bubenik and Kahle** (`arXiv:1108.3061`): hard spheres in bounded regions.
+- **Alpert, Kahle and MacPherson** (`arXiv:1908.04241`, doi:[10.1007/s41468-021-00070-6](https://doi.org/10.1007/s41468-021-00070-6)) and **Alpert and Manin** (`arXiv:2107.04574`, doi:[10.2140/gt.2024.28.641](https://doi.org/10.2140/gt.2024.28.641)): disks in a 2D strip. At width 2 the unordered strip space has large rational homology; the cylinder is rationally acyclic.
+- **Ericok, Ganesan and Mason** (`arXiv:2106.10315`, doi:[10.1103/physreve.104.055304](https://doi.org/10.1103/physreve.104.055304)): hard spheres in the 3-torus.
+- **Baryshnikov, Bubenik and Kahle** (`arXiv:1108.3061`, doi:[10.1093/imrn/rnt012](https://doi.org/10.1093/imrn/rnt012)): hard spheres in bounded regions.
 
-Credits: Björner–Welker (*Adv. Math.* 110 (1995)) for the no-3-equal series; Dugger–Isaksen (*Math. Z.* 246 (2004)) for homotopy colimits of covers; Fu, Steinhardt, Zhao, Socolar and Charbonneau (`arXiv:1511.08472`) and Davis–Klotz (`arXiv:2608.17850`) for the threshold $1 + 2/\sqrt{3}$ in cylinder packings.
+Credits: Björner–Welker (*Adv. Math.* 110 (1995), doi:[10.1006/aima.1995.1012](https://doi.org/10.1006/aima.1995.1012)) for the no-3-equal series; Dugger–Isaksen (*Math. Z.* 246 (2004), doi:[10.1007/s00209-003-0607-y](https://doi.org/10.1007/s00209-003-0607-y)) for homotopy colimits of covers; Fu, Steinhardt, Zhao, Socolar and Charbonneau (`arXiv:1511.08472`, doi:[10.1039/c5sm02875b](https://doi.org/10.1039/c5sm02875b)) and Davis–Klotz (`arXiv:2608.17850`) for the threshold $1 + 2/\sqrt{3}$ in cylinder packings.
 
 ## 7. AI Role and Responsibility
 
