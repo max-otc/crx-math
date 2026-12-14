@@ -41,6 +41,9 @@ name = "Schanuel"
 name = "PrimeReciprocals"
 
 [[lean_lib]]
+name = "Logs"
+
+[[lean_lib]]
 name = "Challenge"
 
 [[lean_lib]]

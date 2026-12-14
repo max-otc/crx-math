@@ -1,0 +1,83 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 20 from the fixed-base sunflower theorem"
+  description: "A Lean 4 proof of Erdős Problem 20 in its formal-conjectures form: with f n k the least m such that every family of at least m sets of size n contains a k-sunflower, there is c with f n k < (c k)^n for all n > 0 and all k. The proof restates the fixed-base Erdős–Rado sunflower theorem proved in openai/math by OpenAI (for each r ≥ 3 there is C such that every family of more than C^k sets of size k contains r sets with a common pairwise intersection) for families of sets in an arbitrary type."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D05"
+sources:
+  - title: "OpenAI math: the Erdős–Rado sunflower conjecture with a fixed base"
+    authors:
+      - "OpenAI"
+    type: "web page"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/Sunflower"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "`OAI.Combinatorics.Sunflower.erdosRadoSunflower`: for each r ≥ 3 there is C ≥ 1 such that every family of more than C^k sets of size k contains r sets with a common pairwise intersection. Transfer.lean derives the formal-conjectures statement from this theorem; Solution.lean applies it. The import closure of `OAI.Combinatorics.Sunflower.FixedBase` is under OAI/, Lemmata/ and FixedPointTheorems/, in module form (OAI/PATCHES.md)."
+  - title: "Intersection theorems for systems of sets"
+    authors:
+      - "P. Erdős"
+      - "R. Rado"
+    type: "article"
+    id: "J. London Math. Soc. 35 (1960), 85-90"
+    relationship: "background"
+    note: "Source of the problem and of the bound f n k ≤ (k - 1)^n n! + 1."
+  - title: "Erdős Problem 20"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/20"
+    relationship: "background"
+    note: "Problem page."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/20.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 80b5e12): `Erdos20.f` and `Erdos20.erdos_20`, with `IsSunflowerWithKernel` and `IsSunflower` from FormalConjecturesForMathlib/Combinatorics/SetFamily/Sunflower.lean. The definitions and the compared statement are copied from these files."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): the 7,272 files of the import closure of `OAI.Combinatorics.Sunflower.FixedBase`, under OAI/ with SHA256SUMS, SHA256SUMS.upstream, PATCHES.md and LICENSE."
+  - id: "https://github.com/ZIB-IOL/lemmata/tree/a2dd430f283febd755a6ee6932d0b0fdabfb330c/lean/Lemmata/FockCircuits"
+    relationship: "builds-on"
+    note: "Lemmata entry crossing-decomposition by Kirill Khoruzhii (CC BY 4.0): 37 files that openai/math imports, under Lemmata/ with openai/math's Lean v4.34.1 patch."
+  - id: "https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838"
+    relationship: "builds-on"
+    note: "Brouwer's fixed-point theorem (MIT): 5 files that openai/math imports, under FixedPointTheorems/ with openai/math's Lean v4.34.1 patch."
+status:
+  scope: "Erdős Problem 20 in its formal-conjectures form (`erdos_20`), unconditional."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos20.erdos_20"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5-5"
+      framework: "Codex and Claude Code"
+      tool_setup: "The derivation from the sunflower theorem and the Lean packaging were written by AI systems (GPT models, OpenAI; Claude models, Anthropic) in a research process run by CRX. The sunflower theorem and its import closure are from openai/math."
+  notes: "No human mathematician has yet checked the proofs."
+fidelity:
+  divergences: "`erdos_20` is the formal-conjectures statement, verbatim. `IsSunflowerWithKernel`, `IsSunflower` and `Erdos20.f` are copied from formal-conjectures into Challenge.lean and, with the same text and imports, into Defs.lean. The formal-conjectures `category` attributes and the `FormalConjecturesUtil` import are dropped; Challenge.lean imports Mathlib."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build on Lean v4.35.0-rc2 with Mathlib 06535612 of the full import closure, and an axiom check of the compared theorem (propext, Classical.choice, Quot.sound). Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

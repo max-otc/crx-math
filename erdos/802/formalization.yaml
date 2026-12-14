@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
   name: "Erdős Problem 802"
-  description: "A Lean 4 proof of Erdős Problem 802 in its formal-conjectures form: for every r there is c > 0 such that every K_r-free graph on n vertices with average degree t has an independent set of size at least c·(log t / t)·n. The bound is the openai/math theorem OAI.CliqueFreeLog.logarithmic_independence_bound (family 184, commit 0a7d702) for r ≥ 4 and average degree at least 2. The Lean here transfers it: it applies the theorem with max(r, 4), identifies the rational and real average degrees, and handles average degree below 2 by Turán's theorem on the complement (an independent set of size at least n/3)."
+  description: "A Lean 4 proof of Erdős Problem 802 in its formal-conjectures form: for every r there is c > 0 such that every K_r-free graph on n vertices with average degree t has an independent set of size at least c·(log t / t)·n. The formula log t / t applies for t > 0; at t = 0 (edgeless graphs, the empty graph included) the Lean lower bound is defined to be 0. The bound is the openai/math theorem OAI.CliqueFreeLog.logarithmic_independence_bound (family 184, commit 0a7d702) for r ≥ 4 and average degree at least 2. The Lean here transfers it: it applies the theorem with max(r, 4), identifies the rational and real average degrees, and handles average degree below 2 by Turán's theorem on the complement (an independent set of size at least n/3)."
   authors:
     - "Max Guillabert"
   license: "Apache-2.0"
@@ -81,6 +81,6 @@ automation:
 fidelity:
   divergences: "None: the statement is formal-conjectures `Erdos802.erdos_802`, verbatim, without its attributes."
 review:
-  status: "agent-reviewed"
+  status: "self-assessed: Lean build, axiom check, vendored-file compare"
   notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: `Erdos802.erdos_802` depends only on propext, Classical.choice and Quot.sound. The 31 files under OAI/ match openai/math commit 0a7d702 except the header changes in OAI/PATCHES.md. Palomar's Comparator check follows submission. No human referee has reviewed the transfer."
 acknowledgements: "Research process run by CRX (https://crxfx.com)."

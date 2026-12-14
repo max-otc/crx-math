@@ -1,0 +1,116 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 535 from the fixed-base sunflower theorem"
+  description: "A Lean 4 proof of Erdős Problem 535 and two of its variants in their formal-conjectures form. With f r N the largest size of a subset of {1, ..., N} with no r elements of constant pairwise greatest common divisor, the proof shows: (1) for every r ≥ 3 there is c > 0 with f r N ≤ N^(c / log log N) for all large N; (2) the same bound for r = 3; (3) the auxiliary statement: for r ≥ 3 there is c_r > 0 such that a set of positive integers with exactly k prime factors each, counted with multiplicity, and no r elements with constant pairwise gcd d and quotients coprime to d, has at most c_r^k elements. The input is the fixed-base Erdős–Rado sunflower theorem proved in openai/math by OpenAI: for each r ≥ 3 there is C such that every family of more than C^k sets of size k contains r sets with a common pairwise intersection."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "05D05"
+    - "11B75"
+    - "11A05"
+sources:
+  - title: "OpenAI math: the Erdős–Rado sunflower conjecture with a fixed base"
+    authors:
+      - "OpenAI"
+    type: "web page"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/Sunflower"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "`OAI.Combinatorics.Sunflower.erdosRadoSunflower`: for each r ≥ 3 there is C ≥ 1 such that every family of more than C^k sets of size k contains r sets with a common pairwise intersection. Transfer.lean derives the three statements from this theorem; Solution.lean applies it. The import closure of `OAI.Combinatorics.Sunflower.FixedBase` is under OAI/, Lemmata/ and FixedPointTheorems/, in module form (OAI/PATCHES.md)."
+  - title: "On a problem in elementary number theory and a combinatorial problem"
+    authors:
+      - "P. Erdős"
+    type: "article"
+    id: "Math. Comp. 18 (1964), 644-646"
+    relationship: "background"
+    note: "Source of the problem; proves f 3 N > N^(c / log log N) for some c > 0."
+  - title: "An extremal problem in number theory"
+    authors:
+      - "H. L. Abbott"
+      - "D. Hanson"
+    type: "article"
+    id: "Bull. London Math. Soc. 2 (1970), 324-326"
+    relationship: "background"
+    note: "The bound f r N ≤ N^(1/2 + o(1))."
+  - title: "Problems and results on combinatorial number theory"
+    authors:
+      - "P. Erdős"
+    type: "book chapter"
+    id: "A Survey of Combinatorial Theory, North-Holland, 1973"
+    relationship: "background"
+    note: "The auxiliary sunflower statement with Ω, after a remark of Abbott."
+  - title: "Erdős Problem 535"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/535"
+    relationship: "background"
+    note: "Problem page."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/535.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 80b5e12): `NoConstantPairwiseGcdCoprimeSubsets`, `AllBigOmega`, `f`, `Erdos535.erdos_535`, `Erdos535.erdos_535.variants.first_open_case` and `Erdos535.erdos_535.variants.sunflower_strong`. The definitions and the compared statements are copied from this file."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): the 7,272 files of the import closure of `OAI.Combinatorics.Sunflower.FixedBase`, under OAI/ with SHA256SUMS, SHA256SUMS.upstream, PATCHES.md and LICENSE."
+  - id: "https://github.com/ZIB-IOL/lemmata/tree/a2dd430f283febd755a6ee6932d0b0fdabfb330c/lean/Lemmata/FockCircuits"
+    relationship: "builds-on"
+    note: "Lemmata entry crossing-decomposition by Kirill Khoruzhii (CC BY 4.0): 37 files that openai/math imports, under Lemmata/ with openai/math's Lean v4.34.1 patch."
+  - id: "https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838"
+    relationship: "builds-on"
+    note: "Brouwer's fixed-point theorem (MIT): 5 files that openai/math imports, under FixedPointTheorems/ with openai/math's Lean v4.34.1 patch."
+status:
+  scope: "Erdős Problem 535 in its formal-conjectures form: `erdos_535`, its case r = 3 (`erdos_535.variants.first_open_case`) and the auxiliary statement `erdos_535.variants.sunflower_strong`, unconditional."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos535.erdos_535"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos535.erdos_535.variants.first_open_case"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos535.erdos_535.variants.sunflower_strong"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon-high"
+        - "claude-opus-5-5"
+      framework: "Antigravity and Claude Code"
+      tool_setup: "The derivation from the sunflower theorem and the Lean packaging were written by AI systems (Gemini models, Google; Claude models, Anthropic) in a research process run by CRX. The sunflower theorem and its import closure are from openai/math."
+  notes: "No human mathematician has yet checked the proofs."
+fidelity:
+  divergences: "The three compared theorems are the formal-conjectures statements, verbatim. The definitions `NoConstantPairwiseGcdCoprimeSubsets`, `AllBigOmega` and `f` are copied from the same file into Challenge.lean and, with the same text and imports, into Defs.lean. The formal-conjectures `category` attributes and the `FormalConjecturesUtil` import are dropped; Challenge.lean imports Mathlib."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build on Lean v4.35.0-rc2 with Mathlib 06535612 of the full import closure, and an axiom check of every compared theorem (propext, Classical.choice, Quot.sound). The copied definitions are pinned to formal-conjectures 80b5e12 by `rfl` checks, and a variant of the derivation with C^k in place of C^(2k) fails to check. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."

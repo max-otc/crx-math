@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
-  name: "Erdős Problem 291, two variants, from Schanuel's conjecture"
-  description: "A Lean 4 proof of two variants of Erdős Problem 291 in their formal-conjectures form. With L(n) the least common multiple of 1, ..., n and a(n)/L(n) the n-th harmonic number, the proof shows: (1) the Wu-Yan variant: if the numbers 1/log p over the primes p are linearly independent over ℚ, the set of n with gcd(a(n), L(n)) > 1 has upper density 1; (2) the same conclusion from Schanuel's conjecture over ℂ; (3) from Schanuel's conjecture, the number of n ≤ x with gcd(a(n), L(n)) = 1 is not of order x / log x, the negation of the Shiu heuristic asymptotic. Bad intervals of Wolstenholme type are stacked end to end by Kronecker's theorem. The independence of 1/log p is derived from Schanuel's conjecture through the rational independence of prime logarithms in openai/math. Results (2) and (3) are conditional on Schanuel's conjecture, which is a hypothesis of the theorems."
+  name: "Erdős Problem 291, two variants"
+  description: "A Lean 4 proof of two variants of Erdős Problem 291 in their formal-conjectures form. With L(n) the least common multiple of 1, ..., n and a(n)/L(n) the n-th harmonic number, the proof shows: (1) the set of n with gcd(a(n), L(n)) > 1 has upper density 1, the Wu-Yan variant without its hypothesis; (2) the number of n ≤ x with gcd(a(n), L(n)) = 1 is not of order x / log x, the negation of the Shiu heuristic asymptotic. Bad intervals of Wolstenholme type are stacked end to end by Kronecker's theorem. The linear independence of 1/log p over ℚ comes from the Lean proof of Schanuel's conjecture in openai/math, built here from its import closure. Part (i) of the problem is open."
   authors:
     - "Max Guillabert"
   license: "Apache-2.0"
@@ -29,14 +29,14 @@ sources:
     type: "web page"
     id: "https://itsdavis.com/solved-conjectures/results/shiu-harmonic-denominators/proof/"
     relationship: "other"
-    note: "A different written proof that disproves the Shiu order estimate, through Emsalem's hyperplane bound. It is not formalized and the Lean proof does not use it."
+    note: "A different written proof that disproves the Shiu order estimate, through Emsalem's hyperplane bound. It is not formalized, the Lean proof does not use it, and this repository makes no priority claim over it."
   - title: "OpenAI math, Schanuel's conjecture (family 382)"
     authors:
       - "OpenAI"
     type: "web page"
     id: "https://github.com/openai/math/tree/0a7d702"
     relationship: "background"
-    note: "OpenAI's paper proof of Schanuel's conjecture. The Lean theorems here keep Schanuel's conjecture as a hypothesis."
+    note: "OpenAI's Lean 4 proof of Schanuel's conjecture over ℂ, `OAI.NumberTheory.Transcendence.schanuel`. The Lean theorems here use it to derive the linear independence of 1/log p over ℚ."
   - title: "The denominators of harmonic numbers"
     authors:
       - "P. Shiu"
@@ -52,12 +52,12 @@ sources:
     relationship: "background"
     note: "Source of the problem."
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/291.lean"
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/291.lean"
     relationship: "other"
-    note: "formal-conjectures (commit 599cfdf): `L`, `a`, `Erdos291.erdos_291.variants.wu_yan` and `Erdos291.erdos_291.variants.shiu_heuristic_asymptotic`. The definitions and the compared statements are copied from this file."
+    note: "formal-conjectures (commit f606af1): `L`, `a`, `Erdos291.erdos_291.variants.wu_yan` and `Erdos291.erdos_291.variants.shiu_heuristic_asymptotic`. Copied from this file: the definitions `L` and `a`, the statement of `wu_yan` without its hypothesis `h_indep`, and the statement of `shiu_heuristic_asymptotic`, negated as `not_shiu_heuristic_asymptotic`."
   - id: "https://github.com/openai/math/tree/0a7d702/lean/OAI/NumberTheory/Transcendence"
     relationship: "builds-on"
-    note: "openai/math (commit 0a7d702): the rational independence of prime logarithms. The five files of its import closure are under `OAI/`, unchanged, with their SHA256SUMS and license."
+    note: "openai/math (commit 0a7d702): the Lean proof of Schanuel's conjecture. The import closure of `OAI.NumberTheory.Transcendence.Schanuel` (5,984 files) is under `OAI/`, with SHA256SUMS and license. `OAI/PATCHES.patch` lists the edits in 26 files for Lean v4.35.0-rc2; they add no sorry or axiom and leave the statement of `schanuel` unchanged."
   - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000053"
     relationship: "other"
     note: "Palomar entry PALOMAR-2026-11-28-000053 (8xp4jtb47i5h/erdos291-lean): a different variant of Erdős Problem 291, Steinerberger's criterion (Erdos291.erdos_291.variants.steinerberger_generalization). Not formalized here."

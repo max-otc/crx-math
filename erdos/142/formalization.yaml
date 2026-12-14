@@ -1,0 +1,87 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 142, lower variant, from the quasipolynomial Szemerédi bound"
+  description: "A Lean 4 proof of the formal-conjectures statement erdos_142.variants.lower: with r k N the largest size of a subset of {1, ..., N} with no non-trivial k-term arithmetic progression, r k N = o(N / log N) for every k > 1. The input is the quantitative density theorem for progression-free sets proved in openai/math by OpenAI: for each k ≥ 3 there are C, c, η > 0 such that a subset of {1, ..., N} with no k-term progression has at most C N exp(−c (log log N)^(1+η)) elements for N ≥ 3."
+  authors:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Max Guillabert"
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "11B25"
+    - "05D10"
+sources:
+  - title: "OpenAI math: quasipolynomial bounds for arithmetic progressions"
+    authors:
+      - "OpenAI"
+    type: "web page"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/Progressions"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "`OAI.Erdos3.manuscriptQuantitativeDensityTheorem`: for each k ≥ 3 there are C, c, η > 0 such that every subset of {1, ..., N} with no k-term progression has at most C N exp(−c (log log N)^(1+η)) elements for N ≥ 3. Transfer.lean derives the statement from this theorem; Solution.lean applies it. The import closure of `OAI.Combinatorics.Progressions.Results.Conclusions` is under OAI/, in module form (OAI/PATCHES.md)."
+  - title: "On some sequences of integers"
+    authors:
+      - "P. Erdős"
+      - "P. Turán"
+    type: "article"
+    id: "J. London Math. Soc. 11 (1936), 261-264"
+    relationship: "background"
+    note: "Introduces the largest size of a subset of {1, ..., N} without k-term arithmetic progressions."
+  - title: "On sets of integers containing no k elements in arithmetic progression"
+    authors:
+      - "E. Szemerédi"
+    type: "article"
+    id: "Acta Arith. 27 (1975), 199-245"
+    relationship: "background"
+    note: "Proves r k N = o(N)."
+  - title: "Erdős Problem 142"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web page"
+    id: "https://www.erdosproblems.com/142"
+    relationship: "background"
+    note: "Problem page."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/142.lean"
+    relationship: "other"
+    note: "formal-conjectures (commit 80b5e12): `Erdos142.r` and `Erdos142.erdos_142.variants.lower`; the definitions `Set.IsAPOfLengthWith`, `Set.IsAPOfLength`, `Set.IsAPOfLengthFree` and `Set.IsAPOfLengthFree.maxCard` are from FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean at the same commit. The definitions and the compared statement are copied from these files."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): the 4,136 files of the import closure of `OAI.Combinatorics.Progressions.Results.Conclusions`, under OAI/ with SHA256SUMS, SHA256SUMS.upstream, PATCHES.md and LICENSE."
+status:
+  scope: "The formal-conjectures statement `erdos_142.variants.lower`, unconditional. The main problem `erdos_142` and the variants `isTheta` and `three` are not addressed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos142.erdos_142.variants.lower"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "gemini-4-neon-high"
+        - "claude-opus-5-5"
+      framework: "Codex, Antigravity and Claude Code"
+      tool_setup: "The transfer from the density theorem and the Lean packaging were written by AI systems (GPT models, OpenAI; Gemini models, Google; Claude models, Anthropic) in a research process run by CRX. The density theorem and its import closure are from openai/math."
+  notes: "No human mathematician has yet checked the proofs."
+fidelity:
+  divergences: "The compared theorem is the formal-conjectures statement, verbatim. The definitions `Set.IsAPOfLengthWith`, `Set.IsAPOfLength`, `Set.IsAPOfLengthFree`, `Set.IsAPOfLengthFree.maxCard` and `Erdos142.r` are copied from formal-conjectures into Challenge.lean and, with the same text and imports, into Defs.lean. The formal-conjectures `category` attribute and the `FormalConjecturesUtil` import are dropped; Challenge.lean imports Mathlib."
+review:
+  status: "agent-reviewed"
+  notes: "Lean build on Lean v4.35.0-rc2 with Mathlib 06535612 of the full import closure, and an axiom check of the compared theorem (propext, Classical.choice, Quot.sound). The copied definitions are checked against formal-conjectures 80b5e12 by `rfl`, and a copy of the statement with 0 < k in place of 1 < k fails the statement check. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+acknowledgements: "Research process run by CRX (https://crxfx.com)."
