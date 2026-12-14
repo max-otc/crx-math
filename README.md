@@ -29,10 +29,10 @@ Third-party Lean files are not copied. `fetch-alpoge.sh` downloads L. Alpöge's 
 | [#535](https://www.erdosproblems.com/535) | [`erdos/535/`](erdos/535/) | [max-otc/crx-erdos-535](https://github.com/max-otc/crx-erdos-535) |
 | [#655](https://www.erdosproblems.com/655) | [`erdos/655/`](erdos/655/) | [max-otc/crx-erdos-655](https://github.com/max-otc/crx-erdos-655) |
 | [#770](https://www.erdosproblems.com/770) | [`erdos/770/`](erdos/770/) | [max-otc/crx-erdos-770](https://github.com/max-otc/crx-erdos-770) |
-| [#782](https://www.erdosproblems.com/782) | [`erdos/conditional/782/`](erdos/conditional/782/) | [max-otc/crx-erdos-782](https://github.com/max-otc/crx-erdos-782) |
+| [#782](https://www.erdosproblems.com/782) | [`erdos/782/`](erdos/782/) | [max-otc/crx-erdos-782](https://github.com/max-otc/crx-erdos-782) |
 | [#802](https://www.erdosproblems.com/802) | [`erdos/802/`](erdos/802/) | [max-otc/crx-erdos-802](https://github.com/max-otc/crx-erdos-802) |
 | [#881](https://www.erdosproblems.com/881) | [`erdos/881/`](erdos/881/) | [max-otc/crx-erdos-881](https://github.com/max-otc/crx-erdos-881) |
-| [#885](https://www.erdosproblems.com/885) | [`erdos/conditional/885/`](erdos/conditional/885/) | [max-otc/crx-erdos-885](https://github.com/max-otc/crx-erdos-885) |
+| [#885](https://www.erdosproblems.com/885) | [`erdos/885/`](erdos/885/) | [max-otc/crx-erdos-885](https://github.com/max-otc/crx-erdos-885) |
 | [#886](https://www.erdosproblems.com/886) | [`erdos/886/`](erdos/886/) | [max-otc/crx-erdos-886](https://github.com/max-otc/crx-erdos-886) |
 | [#887](https://www.erdosproblems.com/887) | [`erdos/887/`](erdos/887/) | [max-otc/crx-erdos-887](https://github.com/max-otc/crx-erdos-887) |
 | [#935](https://www.erdosproblems.com/935) | [`erdos/conditional/935/`](erdos/conditional/935/) | [max-otc/crx-erdos-935](https://github.com/max-otc/crx-erdos-935) |
