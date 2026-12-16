@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
-  name: "Erdős Problem 507 (variants: lower, lower_power)"
-  description: "A Lean 4 proof of the formal-conjectures statements erdos_507.variants.lower_power and erdos_507.lower for the Heilbronn triangle problem: there is η > 0 with α(n) ≫ n^(-2+η), where α(n) is the largest possible minimum triangle area of n points in the unit disk; and the answer n ↦ n^(-2+η) satisfies log n / n² = o(answer) and answer ≪ α. The result is OpenAI's [OAI26, Theorem 1.1]; its Lean construction is from openai/math (commit 0a7d702, lean/OAI/Geometry/HeilbronnTriangle). The Lean here moves the construction from the unit square to the unit disk and from prime-indexed sizes to all n."
+  name: "Erdős Problem 507 (variant: lower_power)"
+  description: "A Lean 4 proof of the formal-conjectures statement erdos_507.variants.lower_power for the Heilbronn triangle problem: there is η > 0 with α(n) ≫ n^(-2+η), where α(n) is the largest possible minimum triangle area of n points in the unit disk. The result is OpenAI's [OAI26, Theorem 1.1]; its Lean construction is from openai/math (commit 0a7d702, lean/OAI/Geometry/HeilbronnTriangle). The Lean here moves the construction from the unit square to the unit disk and from prime-indexed sizes to all n."
   authors:
     - "Max Guillabert"
   license: "Apache-2.0"
@@ -49,11 +49,14 @@ related_formalizations:
   - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
     relationship: "builds-on"
     note: "openai/math (commit 0a7d702), Apache-2.0: HeilbronnBase0.lean to HeilbronnBase6.lean hold 192 modules of lean/OAI/Geometry/HeilbronnTriangle in import order. 188 are unchanged apart from imports and module headers; four carry proof-only changes listed in README.md."
+  - id: "https://github.com/pw/erdosproblemaday-verification/blob/fc14c82ce5ab736fefe3cb6c79bebc54cde77e1c/507/openai-heilbronn-power-lower-bound-refereed/bridge/Bridge507.lean"
+    relationship: "independent"
+    note: "pw/erdosproblemaday-verification (commit fc14c82, 25 October 2026): an earlier Lean proof of `Erdos507.erdos_507.lower`, from the same OpenAI result. With its explicit exponent that theorem implies `lower_power`, which the file does not state. This entry does not claim `erdos_507.lower`."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/507.lean"
     relationship: "other"
     note: "formal-conjectures (commit 80b5e12): `Erdos507.erdos_507.lower`, `Erdos507.erdos_507.variants.lower_power`, the answer slot `Erdos507.erdos_507.lower.answer` and the definitions `Erdos507.minTriangleArea`, `Erdos507.α` and `Erdos507.lowerBest`, copied verbatim. `ℝ²`, two instances and `EuclideanGeometry.triangle_area` are copied from FormalConjecturesForMathlib/Geometry/2d.lean; the notation `≫` and `≪` from FormalConjecturesForMathlib/Analysis/Asymptotics/Basic.lean."
 status:
-  scope: "The formal-conjectures statements erdos_507.variants.lower_power and erdos_507.lower, with no hypothesis. The answer slot erdos_507.lower.answer is filled with n ↦ n^(-2+η), η = 2/E, E = 15(3029k + 1) + 1, k = OAI.Problem355.heilbronnK. The upper bounds and the main question erdos_507 are not covered."
+  scope: "The formal-conjectures statement erdos_507.variants.lower_power, with no hypothesis. The proof gives η = 2/E, E = 15(3029k + 1) + 1, k = OAI.Problem355.heilbronnK. The files also prove erdos_507.lower, which this entry does not claim: an earlier Lean proof is listed under related_formalizations. The upper bounds and the main question erdos_507 are not covered."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -62,14 +65,6 @@ status:
     - "Quot.sound"
   main_results:
     - declaration: "Erdos507.erdos_507.variants.lower_power"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Classical.choice"
-        - "Quot.sound"
-      comparator_config: "comparator.json"
-    - declaration: "Erdos507.erdos_507.lower"
       file: "Solution.lean"
       sorry_count: 0
       axioms:
@@ -87,8 +82,8 @@ automation:
       tool_setup: "The Lean argument was written by AI systems (Codex, OpenAI, and Claude, Anthropic) in a research process run by CRX."
   notes: "No human mathematician has yet checked the proofs. The result and its Lean construction are OpenAI's; the Lean here transfers it to the formal-conjectures statements."
 fidelity:
-  divergences: "The statements and definitions are formal-conjectures text, verbatim, without attributes. Challenge.lean imports only Mathlib, so it also copies `ℝ²`, the instances `Module.orientedEuclideanSpaceFinTwo` and `fact_finrank_euclideanSpace_fin_two`, `EuclideanGeometry.triangle_area` and the notation `≫`, `≪` from FormalConjecturesForMathlib. `Erdos507.erdos_507.lower.answer` is an answer slot (`sorry` in formal-conjectures); comparator.json lists it under definition_names."
+  divergences: "The statements and definitions are formal-conjectures text, verbatim, without attributes. Challenge.lean imports only Mathlib, so it also copies `ℝ²`, the instances `Module.orientedEuclideanSpaceFinTwo` and `fact_finrank_euclideanSpace_fin_two`, `EuclideanGeometry.triangle_area` and the notation `≫`, `≪` from FormalConjecturesForMathlib. Challenge.lean also contains `Erdos507.erdos_507.lower` and its answer slot `Erdos507.erdos_507.lower.answer`; comparator.json does not compare them, and the compared statement does not use them."
 review:
   status: "agent-reviewed"
-  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: both theorems depend only on propext, Classical.choice and Quot.sound. The statements were checked against formal-conjectures 80b5e12. The HeilbronnBase files were compared module by module against openai/math commit 0a7d702. Palomar's Comparator check follows submission. No human referee has reviewed the Lean argument."
+  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: the compared theorem depends only on propext, Classical.choice and Quot.sound. The statements were checked against formal-conjectures 80b5e12. The HeilbronnBase files were compared module by module against openai/math commit 0a7d702. Palomar's Comparator check follows submission. No human referee has reviewed the Lean argument."
 acknowledgements: "Research process run by CRX (https://crxfx.com)."
